@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free AI Follow-up Message Generator — Gunjan Mathur</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0A0A0F;--dark:#111118;--card:#16161F;--card2:#1C1C27;
+  --teal:#1DB87A;--teal-dim:#0F6E4A;--teal-glow:rgba(29,184,122,.12);
+  --amber:#F0A500;--amber-dim:rgba(240,165,0,.14);
+  --wa:#25D366;--wa-dim:rgba(37,211,102,.12);
+  --email:#4A90D9;--email-dim:rgba(74,144,217,.12);
+  --sms:#7F77DD;--sms-dim:rgba(127,119,221,.12);
+  --white:#F5F4EF;--muted:#7A7A8A;
+  --border:rgba(255,255,255,.07);--border-teal:rgba(29,184,122,.25);
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:var(--sans);
+  font-size:15px;line-height:1.65;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:.4}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--dark)}
+::-webkit-scrollbar-thumb{background:var(--teal-dim);border-radius:2px}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;background:rgba(10,10,15,.9);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-av{width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal-dim),var(--teal));
+  border:2px solid var(--border-teal);display:flex;align-items:center;
+  justify-content:center;font-family:var(--serif);font-size:12px;
+  font-weight:700;color:var(--black);flex-shrink:0}
+.nav-name{font-family:var(--serif);font-size:16px;font-weight:700;
+  color:var(--white);letter-spacing:-.02em;line-height:1}
+.nav-sub{font-family:var(--mono);font-size:9px;color:var(--teal);
+  letter-spacing:.07em;text-transform:uppercase;opacity:.8;margin-top:2px}
+.nav-back{font-size:13px;font-weight:500;color:var(--muted);
+  text-decoration:none;transition:color .2s}
+.nav-back:hover{color:var(--white)}
+
+/* ── PAGE WRAPPER ── */
+.app{display:grid;grid-template-columns:400px 1fr;
+  min-height:100vh;padding-top:64px;max-width:1300px;margin:0 auto}
+
+/* ── LEFT PANEL ── */
+.left{background:var(--dark);border-right:1px solid var(--border);
+  padding:32px 26px;display:flex;flex-direction:column;
+  position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto}
+.left::-webkit-scrollbar{width:3px}
+.left::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+.panel-eye{font-family:var(--mono);font-size:10px;color:var(--teal);
+  letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.panel-h1{font-family:var(--serif);font-size:22px;font-weight:700;
+  color:var(--white);letter-spacing:-.02em;line-height:1.2;margin-bottom:6px}
+.panel-h1 em{color:var(--teal);font-style:italic}
+.panel-sub{font-size:12px;color:var(--muted);line-height:1.65;
+  font-weight:300;margin-bottom:22px}
+
+/* stats row */
+.stats-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.stat-mini{background:var(--card2);border-radius:9px;padding:10px 12px;text-align:center}
+.stat-mini-num{font-family:var(--serif);font-size:20px;font-weight:700;
+  color:var(--teal);line-height:1}
+.stat-mini-lbl{font-size:10px;color:var(--muted);font-family:var(--mono);
+  letter-spacing:.03em;margin-top:2px}
+
+/* section labels */
+.sec-lbl{font-size:10px;font-weight:500;color:var(--muted);font-family:var(--mono);
+  letter-spacing:.07em;text-transform:uppercase;margin:16px 0 8px;
+  display:flex;align-items:center;gap:8px}
+.sec-lbl::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* CHANNEL TOGGLE */
+.channel-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:4px}
+.ch-btn{
+  background:var(--card);border:1px solid var(--border);border-radius:9px;
+  padding:10px 6px;text-align:center;cursor:pointer;transition:all .2s;
+  user-select:none;
+}
+.ch-btn:hover{border-color:rgba(255,255,255,.15)}
+.ch-btn.active-wa{background:var(--wa-dim);border-color:rgba(37,211,102,.35);color:var(--wa)}
+.ch-btn.active-email{background:var(--email-dim);border-color:rgba(74,144,217,.35);color:var(--email)}
+.ch-btn.active-sms{background:var(--sms-dim);border-color:rgba(127,119,221,.35);color:var(--sms)}
+.ch-icon{font-size:18px;margin-bottom:3px}
+.ch-name{font-size:10px;font-family:var(--mono);letter-spacing:.04em;
+  color:var(--muted);transition:color .2s}
+.ch-btn.active-wa .ch-name{color:var(--wa)}
+.ch-btn.active-email .ch-name{color:var(--email)}
+.ch-btn.active-sms .ch-name{color:var(--sms)}
+
+/* TONE SELECTOR */
+.tone-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tone-btn{
+  background:var(--card);border:1px solid var(--border);border-radius:9px;
+  padding:8px 10px;cursor:pointer;transition:all .2s;user-select:none;
+  display:flex;align-items:center;gap:8px;
+}
+.tone-btn:hover{border-color:rgba(255,255,255,.15)}
+.tone-btn.active{background:var(--teal-glow);border-color:var(--border-teal)}
+.tone-emoji{font-size:14px;flex-shrink:0}
+.tone-text{font-size:11px;color:var(--muted);line-height:1.3;transition:color .2s}
+.tone-name{font-weight:500;color:var(--white);font-size:12px;display:block}
+.tone-btn.active .tone-name{color:var(--teal)}
+.tone-btn.active .tone-text{color:rgba(29,184,122,.7)}
+
+/* FORM FIELDS */
+.field{margin-bottom:12px}
+.f-lbl{display:block;font-size:10px;font-weight:500;color:var(--muted);
+  font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px}
+.f-lbl span{color:#E55555;margin-left:2px}
+.f-inp,.f-sel,.f-ta{
+  width:100%;background:var(--card);border:1px solid var(--border);
+  border-radius:8px;padding:10px 13px;font-family:var(--sans);
+  font-size:13px;color:var(--white);outline:none;
+  transition:border-color .2s,background .2s}
+.f-inp:focus,.f-sel:focus,.f-ta:focus{
+  border-color:var(--border-teal);background:rgba(22,22,31,.9)}
+.f-inp::placeholder,.f-ta::placeholder{color:var(--muted);font-size:12px}
+.f-sel{appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237A7A8A' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 11px center;
+  padding-right:28px}
+.f-sel option{background:var(--card2);color:var(--white)}
+.f-ta{resize:vertical;min-height:68px;line-height:1.6;font-size:12px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* QUICK CHIPS */
+.chips-wrap{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.chip{font-size:10px;padding:3px 9px;border-radius:100px;cursor:pointer;
+  border:1px solid var(--border);background:rgba(255,255,255,.03);
+  color:var(--muted);transition:all .18s;font-family:var(--mono);user-select:none}
+.chip:hover{border-color:var(--border-teal);color:var(--teal);background:var(--teal-glow)}
+
+/* VARIANTS slider */
+.variants-row{display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:4px}
+.variants-val{font-family:var(--serif);font-size:16px;font-weight:700;
+  color:var(--teal)}
+input[type=range]{width:100%;accent-color:var(--teal);cursor:pointer}
+
+/* GENERATE BTN */
+.btn-gen{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:9px;
+  background:var(--teal);color:var(--black);font-family:var(--sans);
+  font-size:14px;font-weight:500;padding:13px;border-radius:9px;
+  border:none;cursor:pointer;transition:all .2s;margin-top:14px;
+}
+.btn-gen:hover{background:#22d48e;transform:translateY(-1px)}
+.btn-gen:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* example scenarios */
+.ex-title{font-size:10px;font-weight:500;color:var(--muted);font-family:var(--mono);
+  letter-spacing:.07em;text-transform:uppercase;margin-bottom:7px}
+.ex-list{display:flex;flex-direction:column;gap:5px}
+.ex-item{
+  display:flex;align-items:center;gap:8px;
+  font-size:11px;color:var(--muted);padding:7px 10px;
+  background:rgba(255,255,255,.03);border:1px solid var(--border);
+  border-radius:7px;cursor:pointer;transition:all .18s;
+}
+.ex-item:hover{border-color:var(--border-teal);color:var(--teal);background:var(--teal-glow)}
+.ex-dot{width:5px;height:5px;border-radius:50%;background:var(--muted);flex-shrink:0;transition:background .2s}
+.ex-item:hover .ex-dot{background:var(--teal)}
+
+/* ── RIGHT PANEL ── */
+.right{padding:32px 36px;min-height:calc(100vh - 64px)}
+
+/* EMPTY STATE */
+.empty{display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;min-height:70vh;gap:14px}
+.empty-anim{
+  width:80px;height:80px;border-radius:50%;
+  background:var(--teal-glow);border:1px solid var(--border-teal);
+  display:flex;align-items:center;justify-content:center;
+  font-size:32px;margin-bottom:4px;
+  animation:float 3s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.empty-h{font-family:var(--serif);font-size:26px;font-weight:700;
+  color:var(--white);letter-spacing:-.02em}
+.empty-h em{color:var(--teal);font-style:italic}
+.empty-p{font-size:13px;color:var(--muted);max-width:380px;line-height:1.7;font-weight:300}
+
+/* GENERATING STATE */
+.generating{display:flex;flex-direction:column;align-items:center;
+  justify-content:center;min-height:70vh;gap:0;text-align:center}
+.gen-ring{
+  width:64px;height:64px;border-radius:50%;
+  border:3px solid var(--border);border-top-color:var(--teal);
+  animation:spin 1s linear infinite;margin-bottom:20px}
+.gen-ring2{
+  position:relative;top:-84px;left:calc(50% - 24px);
+  width:48px;height:48px;border-radius:50%;
+  border:2px solid var(--border);border-bottom-color:rgba(29,184,122,.4);
+  animation:spin 1.6s linear infinite reverse;margin-bottom:-48px;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gen-h{font-family:var(--serif);font-size:20px;font-weight:700;
+  color:var(--white);margin-bottom:6px}
+.gen-p{font-size:13px;color:var(--muted);font-weight:300;margin-bottom:20px}
+.gen-dots{display:flex;gap:6px;justify-content:center}
+.gen-dot{width:7px;height:7px;border-radius:50%;background:var(--border)}
+.gen-dot.a{background:var(--teal);animation:blink 1s infinite}
+.gen-dot.b{background:var(--teal);animation:blink 1s .2s infinite}
+.gen-dot.c{background:var(--teal);animation:blink 1s .4s infinite}
+@keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* RESULTS */
+.results{animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* context bar */
+.context-bar{
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:14px 18px;margin-bottom:20px;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.ctx-tag{font-size:11px;padding:3px 10px;border-radius:100px;
+  font-family:var(--mono);border:1px solid;white-space:nowrap}
+.ctx-wa{background:var(--wa-dim);color:var(--wa);border-color:rgba(37,211,102,.3)}
+.ctx-email{background:var(--email-dim);color:var(--email);border-color:rgba(74,144,217,.3)}
+.ctx-sms{background:var(--sms-dim);color:var(--sms);border-color:rgba(127,119,221,.3)}
+.ctx-teal{background:var(--teal-glow);color:var(--teal);border-color:var(--border-teal)}
+.ctx-muted{background:rgba(255,255,255,.05);color:var(--muted);border-color:var(--border)}
+.ctx-edit{margin-left:auto;font-size:11px;color:var(--muted);cursor:pointer;
+  text-decoration:underline;text-underline-offset:2px;transition:color .2s}
+.ctx-edit:hover{color:var(--teal)}
+
+/* variant tabs */
+.var-tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.var-tab{
+  display:flex;align-items:center;gap:7px;
+  font-size:12px;font-weight:500;padding:8px 16px;border-radius:9px;
+  border:1px solid var(--border);color:var(--muted);
+  cursor:pointer;transition:all .2s;background:transparent;font-family:var(--sans);
+}
+.var-tab:hover{border-color:rgba(255,255,255,.15);color:var(--white)}
+.var-tab.active{background:var(--teal-glow);border-color:var(--border-teal);color:var(--teal)}
+.var-tab-num{
+  width:18px;height:18px;border-radius:50%;
+  background:rgba(255,255,255,.08);display:flex;align-items:center;
+  justify-content:center;font-size:9px;font-family:var(--mono);font-weight:700;
+}
+.var-tab.active .var-tab-num{background:var(--teal);color:var(--black)}
+
+/* message card */
+.msg-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;margin-bottom:0;
+}
+
+/* channel header */
+.msg-channel-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 18px;border-bottom:1px solid var(--border);
+}
+.mcb-left{display:flex;align-items:center;gap:10px}
+.channel-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:600;padding:4px 12px;border-radius:100px;
+  font-family:var(--mono);letter-spacing:.04em;
+}
+.cp-wa{background:var(--wa-dim);color:var(--wa);border:1px solid rgba(37,211,102,.3)}
+.cp-email{background:var(--email-dim);color:var(--email);border:1px solid rgba(74,144,217,.3)}
+.cp-sms{background:var(--sms-dim);color:var(--sms);border:1px solid rgba(127,119,221,.3)}
+.char-count{font-family:var(--mono);font-size:11px;color:var(--muted)}
+.mcb-actions{display:flex;gap:6px}
+.mini-btn{
+  font-size:11px;font-weight:500;color:var(--muted);
+  padding:5px 12px;border-radius:7px;border:1px solid var(--border);
+  background:transparent;cursor:pointer;transition:all .2s;font-family:var(--sans);
+}
+.mini-btn:hover{border-color:var(--border-teal);color:var(--teal)}
+.mini-btn.copied{background:var(--teal-glow);border-color:var(--border-teal);color:var(--teal)}
+
+/* message preview */
+.msg-preview{padding:20px 18px;position:relative}
+
+/* WhatsApp bubble */
+.wa-bubble-wrap{background:#0B1013;border-radius:10px;padding:14px;font-size:13px}
+.wa-header{display:flex;align-items:center;gap:8px;margin-bottom:12px;
+  padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.06)}
+.wa-av{width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal-dim),var(--teal));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:11px;font-weight:700;color:var(--black);flex-shrink:0}
+.wa-contact-name{font-size:13px;font-weight:500;color:#E9EDEF}
+.wa-contact-sub{font-size:11px;color:#8696A0}
+.wa-bubble{
+  background:#1F2C34;border-radius:0 10px 10px 10px;
+  padding:10px 14px;display:inline-block;max-width:90%;
+  font-size:13px;color:#E9EDEF;line-height:1.65;white-space:pre-wrap;
+  word-break:break-word;
+}
+.wa-time{font-size:10px;color:#667781;text-align:right;margin-top:4px}
+
+/* Email preview */
+.email-preview{background:var(--card2);border-radius:10px;overflow:hidden}
+.email-header{padding:14px 16px;border-bottom:1px solid var(--border)}
+.email-field{display:flex;gap:10px;font-size:12px;padding:3px 0}
+.email-field-label{color:var(--muted);min-width:50px}
+.email-field-val{color:var(--white)}
+.email-subject-val{color:var(--white);font-weight:500}
+.email-body{padding:16px;font-size:13px;color:var(--white);
+  line-height:1.75;white-space:pre-wrap;word-break:break-word}
+
+/* SMS preview */
+.sms-preview{background:#1A1A2A;border-radius:10px;padding:14px}
+.sms-bubble{
+  background:#3D3D75;border-radius:18px 18px 18px 4px;
+  padding:10px 14px;display:inline-block;max-width:85%;
+  font-size:13px;color:#fff;line-height:1.65;white-space:pre-wrap;word-break:break-word;
+}
+.sms-meta{font-size:10px;color:var(--muted);margin-top:6px;font-family:var(--mono)}
+
+/* plain text for all */
+.plain-text{
+  font-size:13px;color:var(--white);line-height:1.75;
+  white-space:pre-wrap;word-break:break-word;padding:4px 0;
+}
+
+/* tone badge */
+.tone-badge{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:10px;font-family:var(--mono);letter-spacing:.04em;
+  padding:3px 9px;border-radius:100px;
+  background:rgba(255,255,255,.05);color:var(--muted);border:1px solid var(--border);
+}
+
+/* follow-up sequence banner */
+.sequence-banner{
+  background:linear-gradient(135deg,#080E0B,#0C1810);
+  border:1px solid var(--border-teal);border-radius:14px;
+  padding:22px;margin-top:16px;
+}
+.sb-title{font-family:var(--serif);font-size:16px;font-weight:700;
+  color:var(--white);letter-spacing:-.015em;margin-bottom:4px}
+.sb-sub{font-size:12px;color:var(--muted);margin-bottom:14px;font-weight:300}
+.seq-timeline{display:flex;flex-direction:column;gap:0}
+.seq-item{display:grid;grid-template-columns:60px 1fr;gap:14px;
+  align-items:start;padding:10px 0;border-bottom:1px solid var(--border);
+  position:relative}
+.seq-item:last-child{border-bottom:none}
+.seq-item::before{content:'';position:absolute;left:28px;top:28px;
+  bottom:-10px;width:1px;background:var(--border)}
+.seq-item:last-child::before{display:none}
+.seq-day{text-align:center}
+.seq-day-num{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--white);line-height:1}
+.seq-day-lbl{font-size:9px;color:var(--muted);font-family:var(--mono);letter-spacing:.04em}
+.seq-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);
+  margin:4px auto 0;position:relative;z-index:1}
+.seq-content .seq-action{font-size:12px;font-weight:500;color:var(--white);margin-bottom:2px}
+.seq-content .seq-note{font-size:11px;color:var(--muted);font-weight:300;line-height:1.5}
+
+/* history sidebar */
+.history-wrap{margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
+.hist-title{font-size:11px;font-weight:500;color:var(--muted);font-family:var(--mono);
+  letter-spacing:.07em;text-transform:uppercase;margin-bottom:10px}
+.hist-list{display:flex;flex-direction:column;gap:5px}
+.hist-item{display:flex;align-items:center;gap:9px;padding:9px 12px;
+  background:var(--card2);border:1px solid var(--border);border-radius:8px;
+  cursor:pointer;transition:all .18s}
+.hist-item:hover{border-color:var(--border-teal)}
+.hist-icon{font-size:14px;flex-shrink:0}
+.hist-text{flex:1;overflow:hidden}
+.hist-name{font-size:12px;color:var(--white);font-weight:500;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hist-meta{font-size:10px;color:var(--muted);font-family:var(--mono)}
+.hist-arrow{font-size:12px;color:var(--muted);transition:color .2s}
+.hist-item:hover .hist-arrow{color:var(--teal)}
+
+/* CTA STRIP */
+.cta-strip{
+  background:linear-gradient(135deg,#080E0B,#0C1810);
+  border:1px solid var(--border-teal);border-radius:16px;
+  padding:28px 32px;margin-top:20px;
+  display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;
+}
+.cs-t{font-family:var(--serif);font-size:18px;font-weight:700;
+  color:var(--white);letter-spacing:-.02em;margin-bottom:5px}
+.cs-t em{color:var(--teal);font-style:italic}
+.cs-p{font-size:12px;color:var(--muted);line-height:1.65;font-weight:300}
+.cs-p strong{color:var(--white);font-weight:500}
+.cal-btn{display:inline-flex;align-items:center;gap:8px;
+  background:var(--teal);color:var(--black);font-size:13px;font-weight:500;
+  padding:11px 22px;border-radius:8px;text-decoration:none;
+  white-space:nowrap;transition:all .2s;border:none;cursor:pointer}
+.cal-btn:hover{background:#22d48e;transform:translateY(-1px)}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="gunjan_website_final.html" class="nav-logo">
+    <div class="nav-av">GM</div>
+    <div>
+      <div class="nav-name">Gunjan Mathur</div>
+      <div class="nav-sub">AI-Powered Business Builder</div>
+    </div>
+  </a>
+  <a href="gunjan_website_final.html" class="nav-back">← Back to main site</a>
+</nav>
+
+<div class="app">
+
+  <!-- ══ LEFT PANEL ══ -->
+  <div class="left" id="leftPanel">
+    <div class="panel-eye">Free AI Tool · Instant results</div>
+    <h1 class="panel-h1">Follow-up <em>Message</em> Generator</h1>
+    <p class="panel-sub">Enter the lead details. Get ready-to-send WhatsApp, email, or SMS follow-ups in seconds — personalised, professional, and copy-paste ready.</p>
+
+    <div class="stats-row">
+      <div class="stat-mini">
+        <div class="stat-mini-num" id="msgCount">0</div>
+        <div class="stat-mini-lbl">Messages generated</div>
+      </div>
+      <div class="stat-mini">
+        <div class="stat-mini-num" id="histCount">0</div>
+        <div class="stat-mini-lbl">In history</div>
+      </div>
+    </div>
+
+    <!-- CHANNEL -->
+    <div class="sec-lbl">Channel</div>
+    <div class="channel-row" id="channelRow">
+      <div class="ch-btn active-wa" data-ch="whatsapp" onclick="setChannel('whatsapp',this)">
+        <div class="ch-icon">💬</div><div class="ch-name">WhatsApp</div>
+      </div>
+      <div class="ch-btn" data-ch="email" onclick="setChannel('email',this)">
+        <div class="ch-icon">📧</div><div class="ch-name">Email</div>
+      </div>
+      <div class="ch-btn" data-ch="sms" onclick="setChannel('sms',this)">
+        <div class="ch-icon">📱</div><div class="ch-name">SMS</div>
+      </div>
+    </div>
+
+    <!-- TONE -->
+    <div class="sec-lbl">Tone</div>
+    <div class="tone-grid" id="toneGrid">
+      <div class="tone-btn active" data-tone="friendly" onclick="setTone('friendly',this)">
+        <span class="tone-emoji">😊</span>
+        <div class="tone-text"><span class="tone-name">Friendly</span>Warm & approachable</div>
+      </div>
+      <div class="tone-btn" data-tone="professional" onclick="setTone('professional',this)">
+        <span class="tone-emoji">💼</span>
+        <div class="tone-text"><span class="tone-name">Professional</span>Formal & polished</div>
+      </div>
+      <div class="tone-btn" data-tone="casual" onclick="setTone('casual',this)">
+        <span class="tone-emoji">👋</span>
+        <div class="tone-text"><span class="tone-name">Casual</span>Relaxed & natural</div>
+      </div>
+      <div class="tone-btn" data-tone="urgent" onclick="setTone('urgent',this)">
+        <span class="tone-emoji">⚡</span>
+        <div class="tone-text"><span class="tone-name">Urgent</span>Creates action now</div>
+      </div>
+    </div>
+
+    <!-- LANGUAGE -->
+    <div class="sec-lbl">Language</div>
+    <select class="f-sel" id="f-lang">
+      <option value="english">English</option>
+      <option value="hinglish" selected>Hinglish (Hindi + English)</option>
+      <option value="hindi">Hindi</option>
+    </select>
+
+    <!-- LEAD DETAILS -->
+    <div class="sec-lbl">Lead details</div>
+    <div class="field">
+      <label class="f-lbl">Lead / customer name <span>*</span></label>
+      <input class="f-inp" id="f-name" placeholder="e.g. Rahul Sharma">
+    </div>
+    <div class="field f-row">
+      <div>
+        <label class="f-lbl">Business type</label>
+        <input class="f-inp" id="f-ledbiz" placeholder="e.g. Restaurant">
+      </div>
+      <div>
+        <label class="f-lbl">City</label>
+        <input class="f-inp" id="f-city" placeholder="e.g. Jaipur">
+      </div>
+    </div>
+
+    <!-- CONTEXT -->
+    <div class="sec-lbl">Context</div>
+    <div class="field">
+      <label class="f-lbl">What did they enquire about? <span>*</span></label>
+      <input class="f-inp" id="f-enquiry" placeholder="e.g. Website development, interior design, catering">
+    </div>
+    <div class="field f-row">
+      <div>
+        <label class="f-lbl">Days since last contact <span>*</span></label>
+        <select class="f-sel" id="f-days">
+          <option value="0">Same day</option>
+          <option value="1" selected>1 day</option>
+          <option value="2">2 days</option>
+          <option value="3">3 days</option>
+          <option value="5">5 days</option>
+          <option value="7">1 week</option>
+          <option value="14">2 weeks</option>
+          <option value="30">1 month</option>
+        </select>
+      </div>
+      <div>
+        <label class="f-lbl">Conversation stage</label>
+        <select class="f-sel" id="f-stage">
+          <option value="new">First contact</option>
+          <option value="quoted" selected>Quote sent</option>
+          <option value="demo">Demo done</option>
+          <option value="negotiating">Negotiating</option>
+          <option value="ghosted">Went silent</option>
+          <option value="won">Won — onboarding</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label class="f-lbl">Any specific context? (optional)</label>
+      <textarea class="f-ta" id="f-context" rows="2"
+        placeholder="e.g. They mentioned budget was tight, meeting was good but they need to check with partner, objected on timeline..."></textarea>
+    </div>
+    <div class="field">
+      <label class="f-lbl">Your name / business</label>
+      <input class="f-inp" id="f-sender" placeholder="e.g. Gunjan from Coderlab">
+    </div>
+
+    <!-- QUICK CONTEXT CHIPS -->
+    <div class="chips-wrap">
+      <span class="chip" onclick="addCtx('Budget was discussed')">💰 Budget discussed</span>
+      <span class="chip" onclick="addCtx('They need to check with partner/boss')">👥 Needs approval</span>
+      <span class="chip" onclick="addCtx('They asked for a discount')">🏷 Wants discount</span>
+      <span class="chip" onclick="addCtx('Very interested but busy')">⏰ Busy</span>
+      <span class="chip" onclick="addCtx('Competitor also being considered')">⚔ Has competition</span>
+    </div>
+
+    <!-- VARIANTS -->
+    <div class="sec-lbl">Variants</div>
+    <div class="variants-row">
+      <span style="font-size:12px;color:var(--muted)">Number of message variants</span>
+      <span class="variants-val" id="varVal">3</span>
+    </div>
+    <input type="range" min="1" max="5" value="3" step="1"
+      id="varRange" oninput="document.getElementById('varVal').textContent=this.value">
+
+    <!-- GENERATE -->
+    <button class="btn-gen" id="btnGen" onclick="generate()">
+      <span id="btnTxt">✦ Generate Messages</span>
+    </button>
+    <p style="font-size:10px;color:var(--muted);text-align:center;margin-top:8px">
+      Free · Claude AI · No account needed
+    </p>
+
+    <!-- QUICK EXAMPLES -->
+    <div class="sec-lbl" style="margin-top:20px">Scenario examples</div>
+    <div class="ex-list">
+      <div class="ex-item" onclick="fillEx('quote-followup')"><span class="ex-dot"></span>Quote sent 3 days ago, no reply</div>
+      <div class="ex-item" onclick="fillEx('ghosted')"><span class="ex-dot"></span>Lead went silent after good meeting</div>
+      <div class="ex-item" onclick="fillEx('new-lead')"><span class="ex-dot"></span>Fresh lead from website form</div>
+      <div class="ex-item" onclick="fillEx('discount')"><span class="ex-dot"></span>Asked for discount, waiting</div>
+      <div class="ex-item" onclick="fillEx('won')"><span class="ex-dot"></span>Just won — welcome & next steps</div>
+    </div>
+  </div>
+
+  <!-- ══ RIGHT PANEL ══ -->
+  <div class="right" id="rightPanel">
+
+    <!-- EMPTY -->
+    <div id="stEmpty">
+      <div class="empty">
+        <div class="empty-anim">💬</div>
+        <div class="empty-h">Your messages <em>appear here</em></div>
+        <p class="empty-p">Fill in the lead details on the left and click Generate. Get ready-to-send WhatsApp, email, or SMS messages in seconds.</p>
+        <div class="chips-wrap" style="justify-content:center;margin-top:8px">
+          <span class="chip" onclick="fillEx('quote-followup')">Quote follow-up</span>
+          <span class="chip" onclick="fillEx('ghosted')">Went silent</span>
+          <span class="chip" onclick="fillEx('new-lead')">New lead</span>
+          <span class="chip" onclick="fillEx('won')">Just won</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- GENERATING -->
+    <div id="stGen" style="display:none">
+      <div class="generating">
+        <div class="gen-ring"></div>
+        <div class="gen-ring2"></div>
+        <div class="gen-h">Writing your messages…</div>
+        <p class="gen-p">Claude AI is crafting personalised follow-ups</p>
+        <div class="gen-dots">
+          <div class="gen-dot a"></div>
+          <div class="gen-dot b"></div>
+          <div class="gen-dot c"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESULT -->
+    <div id="stResult" style="display:none"></div>
+
+  </div>
+</div>
+
+<script>
+/* ── STATE ── */
+let channel = 'whatsapp';
+let tone    = 'friendly';
+let history = [];
+let totalGenerated = 0;
+
+/* ── CHANNEL / TONE ── */
+function setChannel(ch, el) {
+  channel = ch;
+  document.querySelectorAll('.ch-btn').forEach(b => b.className = 'ch-btn');
+  el.classList.add('active-' + ch);
+}
+
+function setTone(t, el) {
+  tone = t;
+  document.querySelectorAll('.tone-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+}
+
+/* ── CONTEXT CHIPS ── */
+function addCtx(text) {
+  const ta = document.getElementById('f-context');
+  ta.value = ta.value ? ta.value + '. ' + text : text;
+}
+
+/* ── QUICK EXAMPLES ── */
+const EXAMPLES = {
+  'quote-followup': {
+    name:'Rajesh Sharma', ledbiz:'Interior design studio', city:'Jaipur',
+    enquiry:'Office interior design for 2000 sq ft commercial space',
+    days:'3', stage:'quoted', lang:'hinglish', tone:'friendly',
+    context:'Quote of ₹4.5 lakhs was shared. They seemed interested during the meeting.',
+    sender:'Gunjan from Coderlab'
+  },
+  'ghosted': {
+    name:'Priya Mehta', ledbiz:'E-commerce store', city:'Mumbai',
+    enquiry:'Website development and WhatsApp automation setup',
+    days:'7', stage:'ghosted', lang:'hinglish', tone:'casual',
+    context:'Had a great call, they were very excited. Sent proposal and then no reply.',
+    sender:'Gunjan from Coderlab'
+  },
+  'new-lead': {
+    name:'Amit Verma', ledbiz:'Restaurant chain', city:'Gurugram',
+    enquiry:'AI automation for order management and customer feedback',
+    days:'0', stage:'new', lang:'hinglish', tone:'friendly',
+    context:'',
+    sender:'Gunjan from Coderlab'
+  },
+  'discount': {
+    name:'Sunita Kapoor', ledbiz:'Coaching institute', city:'Pune',
+    enquiry:'CRM and student management system',
+    days:'2', stage:'negotiating', lang:'english', tone:'professional',
+    context:'They asked for a 20% discount. Our price is ₹85,000.',
+    sender:'Gunjan from Coderlab'
+  },
+  'won': {
+    name:'Nikhil Rao', ledbiz:'Manufacturing company', city:'Surat',
+    enquiry:'ERP and production automation system',
+    days:'0', stage:'won', lang:'english', tone:'professional',
+    context:'Deal signed today for ₹2.2 lakhs. Project kickoff scheduled for next Monday.',
+    sender:'Gunjan from Coderlab'
+  }
+};
+
+function fillEx(key) {
+  const ex = EXAMPLES[key]; if (!ex) return;
+  document.getElementById('f-name').value     = ex.name;
+  document.getElementById('f-ledbiz').value   = ex.ledbiz;
+  document.getElementById('f-city').value     = ex.city;
+  document.getElementById('f-enquiry').value  = ex.enquiry;
+  document.getElementById('f-days').value     = ex.days;
+  document.getElementById('f-stage').value    = ex.stage;
+  document.getElementById('f-lang').value     = ex.lang;
+  document.getElementById('f-context').value  = ex.context;
+  document.getElementById('f-sender').value   = ex.sender;
+  // set channel default
+  if (ex.stage === 'won') setChannel('email', document.querySelector('[data-ch="email"]'));
+  else setChannel('whatsapp', document.querySelector('[data-ch="whatsapp"]'));
+  // set tone
+  document.querySelectorAll('.tone-btn').forEach(b => {
+    b.classList.remove('active');
+    if (b.dataset.tone === ex.tone) b.classList.add('active');
+  });
+  tone = ex.tone;
+}
+
+/* ── GENERATE ── */
+async function generate() {
+  const name    = document.getElementById('f-name').value.trim();
+  const enquiry = document.getElementById('f-enquiry').value.trim();
+  const days    = document.getElementById('f-days').value;
+  if (!name)    { alert('Please enter the lead name'); return; }
+  if (!enquiry) { alert('Please enter what they enquired about'); return; }
+
+  const btn = document.getElementById('btnGen');
+  btn.disabled = true;
+  document.getElementById('btnTxt').textContent = 'Generating…';
+
+  showState('gen');
+
+  const params = {
+    name, enquiry, days, channel, tone,
+    ledbiz:  document.getElementById('f-ledbiz').value.trim(),
+    city:    document.getElementById('f-city').value.trim(),
+    stage:   document.getElementById('f-stage').value,
+    context: document.getElementById('f-context').value.trim(),
+    sender:  document.getElementById('f-sender').value.trim() || 'Gunjan',
+    lang:    document.getElementById('f-lang').value,
+    variants:parseInt(document.getElementById('varRange').value)
+  };
+
+  let data;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1200,
+        messages:[{role:'user', content: buildPrompt(params)}]
+      })
+    });
+    const raw  = await res.json();
+    const text = raw.content?.[0]?.text||'';
+    data = JSON.parse(text.replace(/```json|```/g,'').trim());
+  } catch(e) {
+    data = buildFallback(params);
+  }
+
+  // save to history
+  history.unshift({ id: Date.now(), params, data, ts: new Date() });
+  if (history.length > 10) history.pop();
+  totalGenerated += params.variants;
+  document.getElementById('msgCount').textContent  = totalGenerated;
+  document.getElementById('histCount').textContent = history.length;
+
+  renderResult(params, data);
+  showState('result');
+
+  btn.disabled = false;
+  document.getElementById('btnTxt').textContent = '✦ Generate Messages';
+}
+
+/* ── PROMPT ── */
+function buildPrompt(p) {
+  const chLabel = {whatsapp:'WhatsApp', email:'Email', sms:'SMS'}[p.channel];
+  const stageLabel = {
+    new:'first contact / new enquiry',
+    quoted:'quote/proposal already sent',
+    demo:'demo or meeting already done',
+    negotiating:'in price negotiation',
+    ghosted:'lead went silent after good engagement',
+    won:'deal just won, welcoming new client'
+  }[p.stage] || p.stage;
+  const langNote = {
+    english:'Write in English only.',
+    hinglish:'Write in Hinglish — a natural, warm blend of Hindi and English that Indian SME professionals use in WhatsApp messages. Use Hindi words naturally like "aap", "bahut", "hoga", "karte hain" but keep it professional.',
+    hindi:'Write entirely in Hindi.'
+  }[p.lang];
+
+  return `You are an expert sales copywriter for Indian SMEs. Generate ${p.variants} different follow-up message variant(s) for a ${chLabel} message.
+
+LEAD DETAILS:
+- Name: ${p.name}
+- Business: ${p.ledbiz||'not specified'}
+- City: ${p.city||'India'}
+- Enquired about: ${p.enquiry}
+- Days since last contact: ${p.days} day(s)
+- Conversation stage: ${stageLabel}
+- Additional context: ${p.context||'none'}
+
+SENDER: ${p.sender}
+TONE: ${p.tone} — ${p.tone==='friendly'?'warm and approachable':p.tone==='professional'?'formal and business-like':p.tone==='casual'?'relaxed, like chatting with a friend':p.tone==='urgent'?'creates urgency without being pushy, includes a soft deadline or scarcity element':'professional'}
+CHANNEL: ${chLabel}
+LANGUAGE: ${langNote}
+
+CHANNEL-SPECIFIC RULES:
+${p.channel==='whatsapp'?`- WhatsApp: conversational, not too long (under 150 words), use line breaks for readability, include a clear soft CTA like "Kya aap kal 15 minutes nikal sakte hain?" — do NOT use formal letter format
+- Include a relevant emoji or two naturally — not excessive`:''}
+${p.channel==='email'?`- Email: include a subject line that gets opened, professional body, clear single CTA, signature at end
+- Medium length (100-180 words body), structured with greeting, body, CTA, sign-off`:''}
+${p.channel==='sms'?`- SMS: very short (under 160 characters ideally, max 320), punchy, include name and one clear link/call action`:''}
+
+Return ONLY a valid JSON object, no markdown, no backticks:
+{
+  "variants": [
+    {
+      "label": "short label like 'Warm & direct' or 'Value focus' or 'Urgency play'",
+      "subject": "email subject line (leave empty string for whatsapp/sms)",
+      "message": "the complete ready-to-send message",
+      "why": "1 sentence — why this approach works for this specific situation",
+      "best_for": "when to use this variant e.g. 'Use if they seem price-sensitive'"
+    }
+  ],
+  "follow_up_sequence": [
+    { "day": 0, "action": "Send this message today", "note": "brief note" },
+    { "day": 3, "action": "If no reply: send reminder", "note": "brief note" },
+    { "day": 7, "action": "If still no reply: last attempt", "note": "brief note" }
+  ],
+  "quick_tip": "one sentence of specific advice for this lead based on their context"
+}`;
+}
+
+/* ── FALLBACK ── */
+function buildFallback(p) {
+  const msgs = [
+    { label:'Warm & direct',
+      subject: p.channel==='email'?`Following up on ${p.enquiry} — ${p.sender}`:'',
+      message: p.channel==='whatsapp'
+        ? `Hi ${p.name} ji,\n\nHope aap theek hain! 😊\n\n${p.days>0?`${p.days} din pehle`:'Aaj'} aapne ${p.enquiry} ke baare mein baat ki thi. Main check karna chahta tha ki koi sawal hai ya koi clarification chahiye?\n\nHum aapke business ke liye best solution nikaalenge.\n\nKya aap kal 15-20 minutes nikal sakte hain?\n\n${p.sender}`
+        : `Hi ${p.name},\n\nI hope you're doing well. I wanted to follow up on our conversation about ${p.enquiry}.\n\nPlease let me know if you have any questions or need any clarification. I'd love to help find the right solution for your business.\n\nWould you be available for a quick 15-minute call this week?\n\nBest regards,\n${p.sender}`,
+      why: `Direct and warm approach works best when the lead was engaged but needs a gentle nudge.`,
+      best_for: `Use for most situations — especially if the lead seemed genuinely interested.`
+    },
+    { label:'Value focus',
+      subject: p.channel==='email'?`One thing that might help your ${p.ledbiz||'business'} — ${p.sender}`:'',
+      message: p.channel==='whatsapp'
+        ? `${p.name} ji, namaste! 🙏\n\n${p.enquiry} ke baare mein soch raha tha — humne recently ek similar business ke liye ye kaam kiya aur unka time 40% save hua.\n\nSocha share karun in case useful ho.\n\nKab baat kar sakte hain? 5 minutes bhi chalega.\n\n${p.sender}`
+        : `Hi ${p.name},\n\nI was thinking about your requirement for ${p.enquiry}.\n\nWe recently helped a similar business save significant time and cost with the same solution — thought it might be relevant for you too.\n\nWould you be open to a quick 10-minute call to discuss?\n\nWarm regards,\n${p.sender}`,
+      why: `Social proof and value-first approach builds confidence and reduces risk perception.`,
+      best_for: `Use if they seemed hesitant about ROI or value.`
+    }
+  ];
+  return {
+    variants: msgs.slice(0, p.variants),
+    follow_up_sequence: [
+      {day:0, action:'Send your chosen variant today', note:'Best time: 10am-12pm or 4-6pm'},
+      {day:3, action:'If no reply: send a brief "checking in" message', note:'Keep it very short — 1-2 lines only'},
+      {day:7, action:'Final follow-up with a soft close', note:'Respect their decision if still no reply after this'}
+    ],
+    quick_tip: `With ${p.days} days since last contact, a warm and direct approach works best — acknowledge the gap without over-apologising.`
+  };
+}
+
+/* ── RENDER ── */
+function renderResult(p, data) {
+  const chColors = {
+    whatsapp:{ cls:'ctx-wa', pill:'cp-wa', icon:'💬', label:'WhatsApp' },
+    email:   { cls:'ctx-email', pill:'cp-email', icon:'📧', label:'Email' },
+    sms:     { cls:'ctx-sms',   pill:'cp-sms',   icon:'📱', label:'SMS' }
+  };
+  const cc = chColors[p.channel];
+  const toneEmoji = {friendly:'😊',professional:'💼',casual:'👋',urgent:'⚡'}[p.tone]||'';
+  const stageLabel = {
+    new:'New lead', quoted:'Quote sent', demo:'Demo done',
+    negotiating:'Negotiating', ghosted:'Went silent', won:'Just won'
+  }[p.stage]||p.stage;
+
+  let activeVar = 0;
+
+  const varTabsHTML = data.variants.map((v,i) =>
+    `<div class="var-tab${i===0?' active':''}" id="vtab-${i}" onclick="switchVar(${i})">
+      <span class="var-tab-num">${i+1}</span>
+      ${v.label}
+    </div>`
+  ).join('');
+
+  function msgPreviewHTML(v, ch) {
+    const text = v.message;
+    const chars = text.length;
+    if (ch==='whatsapp') return `
+      <div class="wa-bubble-wrap">
+        <div class="wa-header">
+          <div class="wa-av">${p.name.charAt(0).toUpperCase()}</div>
+          <div><div class="wa-contact-name">${p.name}</div>
+               <div class="wa-contact-sub">${p.ledbiz||''} ${p.city?'· '+p.city:''}</div></div>
+        </div>
+        <div class="wa-bubble">${escHtml(text)}</div>
+        <div class="wa-time">${new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}</div>
+      </div>`;
+    if (ch==='email') return `
+      <div class="email-preview">
+        <div class="email-header">
+          <div class="email-field"><span class="email-field-label">To:</span><span class="email-field-val">${p.name}${p.ledbiz?' ('+p.ledbiz+')':''}</span></div>
+          <div class="email-field"><span class="email-field-label">From:</span><span class="email-field-val">${p.sender}</span></div>
+          <div class="email-field"><span class="email-field-label">Subject:</span><span class="email-subject-val">${v.subject||'Following up'}</span></div>
+        </div>
+        <div class="email-body">${escHtml(text)}</div>
+      </div>`;
+    return `
+      <div class="sms-preview">
+        <div class="sms-bubble">${escHtml(text)}</div>
+        <div class="sms-meta">${chars} chars${chars>160?' · '+Math.ceil(chars/160)+' SMS segments':' · 1 SMS'}</div>
+      </div>`;
+  }
+
+  function varCardHTML(v, idx) {
+    const chars = v.message.length;
+    return `<div class="msg-card" id="vcard-${idx}" style="${idx===0?'':'display:none'}">
+      <div class="msg-channel-bar">
+        <div class="mcb-left">
+          <span class="channel-pill ${cc.pill}">${cc.icon} ${cc.label}</span>
+          <span class="tone-badge">${toneEmoji} ${p.tone}</span>
+          <span class="char-count">${chars} chars</span>
+        </div>
+        <div class="mcb-actions">
+          <button class="mini-btn" id="cpbtn-${idx}" onclick="copyMsg(${idx},'${escAttr(v.message)}')">📋 Copy</button>
+          ${p.channel==='whatsapp'?`<button class="mini-btn" onclick="openWhatsApp('${escAttr(v.message)}')">Open in WA</button>`:''}
+        </div>
+      </div>
+      <div class="msg-preview">
+        ${msgPreviewHTML(v, p.channel)}
+        ${v.why||v.best_for?`<div style="margin-top:14px;padding:12px 14px;background:var(--card2);border-radius:9px;display:flex;flex-direction:column;gap:6px">
+          ${v.why?`<div style="font-size:12px;color:var(--muted)"><strong style="color:var(--white)">Why it works:</strong> ${v.why}</div>`:''}
+          ${v.best_for?`<div style="font-size:12px;color:var(--muted)"><strong style="color:var(--white)">Best for:</strong> ${v.best_for}</div>`:''}
+        </div>`:''}
+      </div>
+    </div>`;
+  }
+
+  const seqHTML = (data.follow_up_sequence||[]).map(s => `
+    <div class="seq-item">
+      <div class="seq-day">
+        <div class="seq-day-num">${s.day===0?'Now':'+'+s.day}</div>
+        <div class="seq-day-lbl">${s.day===0?'Today':'days'}</div>
+        <div class="seq-dot"></div>
+      </div>
+      <div class="seq-content">
+        <div class="seq-action">${s.action}</div>
+        <div class="seq-note">${s.note}</div>
+      </div>
+    </div>`).join('');
+
+  const histHTML = history.length > 0 ? `
+    <div class="history-wrap">
+      <div class="hist-title">Recent messages</div>
+      <div class="hist-list">
+        ${history.slice(0,5).map((h,i) => `
+          <div class="hist-item" onclick="loadHistory(${i})">
+            <span class="hist-icon">${{whatsapp:'💬',email:'📧',sms:'📱'}[h.params.channel]||'💬'}</span>
+            <div class="hist-text">
+              <div class="hist-name">${h.params.name} — ${h.params.enquiry.slice(0,30)}${h.params.enquiry.length>30?'…':''}</div>
+              <div class="hist-meta">${h.params.channel} · ${h.params.tone} · ${h.ts.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}</div>
+            </div>
+            <span class="hist-arrow">→</span>
+          </div>`).join('')}
+      </div>
+    </div>` : '';
+
+  document.getElementById('stResult').innerHTML = `
+    <div class="results" id="resultsWrap">
+      <div class="context-bar">
+        <span class="ctx-tag ${cc.cls}">${cc.icon} ${cc.label}</span>
+        <span class="ctx-tag ctx-teal">👤 ${p.name}</span>
+        ${p.ledbiz?`<span class="ctx-tag ctx-muted">🏢 ${p.ledbiz}</span>`:''}
+        <span class="ctx-tag ctx-muted">📅 ${p.days==='0'?'Today':p.days+'d ago'}</span>
+        <span class="ctx-tag ctx-muted">📌 ${stageLabel}</span>
+        <span class="ctx-edit" onclick="document.getElementById('f-name').focus()">Edit details</span>
+      </div>
+
+      ${data.quick_tip?`<div style="background:var(--amber-dim);border:1px solid rgba(240,165,0,.25);border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:var(--amber);line-height:1.6"><strong style="color:var(--amber)">💡 Tip:</strong> ${data.quick_tip}</div>`:''}
+
+      <div class="var-tabs">${varTabsHTML}</div>
+
+      ${data.variants.map((v,i) => varCardHTML(v, i)).join('')}
+
+      <div class="sequence-banner">
+        <div class="sb-title">Recommended follow-up sequence</div>
+        <div class="sb-sub">If no reply — here's when and how to follow up</div>
+        <div class="seq-timeline">${seqHTML}</div>
+      </div>
+
+      ${histHTML}
+
+      <div class="cta-strip">
+        <div>
+          <div class="cs-t">Want to <em>automate</em> these follow-ups?</div>
+          <p class="cs-p">Gunjan can build a system where <strong>follow-ups send automatically</strong> — no manual work, no forgotten leads, no missed conversions. Book a free 30-min call to see how.</p>
+        </div>
+        <a href="https://calendly.com/gunjanmathur/30min" target="_blank" class="cal-btn">Book Free Call →</a>
+      </div>
+    </div>`;
+
+  // expose switchVar to global scope for onclick
+  window.switchVar = function(idx) {
+    activeVar = idx;
+    document.querySelectorAll('.var-tab').forEach((t,i) =>
+      t.classList.toggle('active', i===idx));
+    data.variants.forEach((_,i) => {
+      const card = document.getElementById('vcard-'+i);
+      if (card) card.style.display = i===idx?'block':'none';
+    });
+  };
+
+  window.copyMsg = function(idx, text) {
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('cpbtn-'+idx);
+      if(btn){btn.textContent='✓ Copied!';btn.classList.add('copied');
+        setTimeout(()=>{btn.textContent='📋 Copy';btn.classList.remove('copied')},1800);}
+    });
+  };
+
+  window.openWhatsApp = function(text) {
+    window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');
+  };
+}
+
+/* ── LOAD HISTORY ── */
+window.loadHistory = function(idx) {
+  const h = history[idx]; if(!h) return;
+  renderResult(h.params, h.data);
+  showState('result');
+};
+
+/* ── UI ── */
+function showState(s) {
+  document.getElementById('stEmpty').style.display  = s==='empty'  ? 'block' : 'none';
+  document.getElementById('stGen').style.display    = s==='gen'    ? 'flex'  : 'none';
+  document.getElementById('stResult').style.display = s==='result' ? 'block' : 'none';
+  if(s!=='empty') document.getElementById('rightPanel')
+    .scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ── UTILS ── */
+function escHtml(t){ return t.replace(/&/g,'&amp;').replace(/</g,'&lt;')
+  .replace(/>/g,'&gt;').replace(/\n/g,'<br>') }
+function escAttr(t){ return t.replace(/'/g,"\\'").replace(/\n/g,'\\n') }
+function delay(ms){ return new Promise(r=>setTimeout(r,ms)) }
+</script>
+</body>
+</html>

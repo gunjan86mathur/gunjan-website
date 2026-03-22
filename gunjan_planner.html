@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free 30-Day AI Implementation Planner — Gunjan Mathur</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0A0A0F;--dark:#111118;--card:#16161F;--card2:#1C1C27;
+  --teal:#1DB87A;--teal-dim:#0F6E4A;--teal-glow:rgba(29,184,122,.12);
+  --amber:#F0A500;--amber-dim:rgba(240,165,0,.14);
+  --red:#E55555;--red-dim:rgba(229,85,85,.12);
+  --blue:#4A8EDB;--blue-dim:rgba(74,142,219,.12);
+  --purple:#8B7FE8;--purple-dim:rgba(139,127,232,.12);
+  --white:#F5F4EF;--muted:#7A7A8A;
+  --border:rgba(255,255,255,.07);--border-teal:rgba(29,184,122,.25);
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+
+  /* week colors */
+  --w1:#1DB87A;--w2:#4A8EDB;--w3:#F0A500;--w4:#8B7FE8;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:var(--sans);
+  font-size:15px;line-height:1.65;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:.4}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--dark)}
+::-webkit-scrollbar-thumb{background:var(--teal-dim);border-radius:2px}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:300;height:64px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;background:rgba(10,10,15,.93);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-av{width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal-dim),var(--teal));
+  border:2px solid var(--border-teal);display:flex;align-items:center;
+  justify-content:center;font-family:var(--serif);font-size:12px;
+  font-weight:700;color:var(--black)}
+.nav-name{font-family:var(--serif);font-size:15px;font-weight:700;
+  color:var(--white);letter-spacing:-.02em;line-height:1}
+.nav-sub{font-family:var(--mono);font-size:9px;color:var(--teal);
+  letter-spacing:.07em;text-transform:uppercase;opacity:.8;margin-top:1px}
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav-back{font-size:13px;font-weight:500;color:var(--muted);
+  text-decoration:none;transition:color .2s}
+.nav-back:hover{color:var(--white)}
+.nav-progress-wrap{display:flex;align-items:center;gap:8px}
+.nav-pct{font-family:var(--mono);font-size:11px;color:var(--teal);font-weight:700}
+.nav-pbar{width:80px;height:4px;background:var(--border);
+  border-radius:2px;overflow:hidden}
+.nav-pfill{height:100%;background:var(--teal);border-radius:2px;
+  transition:width .6s ease}
+
+/* ── APP LAYOUT ── */
+.app{display:grid;grid-template-columns:340px 1fr;
+  min-height:100vh;padding-top:64px;max-width:1340px;margin:0 auto}
+
+/* ══════════════ LEFT PANEL ══════════════ */
+.left{background:var(--dark);border-right:1px solid var(--border);
+  padding:28px 24px;display:flex;flex-direction:column;
+  position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto}
+.left::-webkit-scrollbar{width:3px}
+.left::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+.lp-eye{font-family:var(--mono);font-size:10px;color:var(--teal);
+  letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.lp-h1{font-family:var(--serif);font-size:21px;font-weight:700;
+  color:var(--white);letter-spacing:-.02em;line-height:1.2;margin-bottom:6px}
+.lp-h1 em{color:var(--teal);font-style:italic}
+.lp-sub{font-size:12px;color:var(--muted);line-height:1.65;
+  font-weight:300;margin-bottom:20px}
+
+/* overall progress ring */
+.prog-ring-wrap{display:flex;align-items:center;gap:16px;
+  background:var(--card);border-radius:14px;padding:16px;margin-bottom:20px}
+.prog-ring{position:relative;width:68px;height:68px;flex-shrink:0}
+.prog-ring svg{transform:rotate(-90deg)}
+.pr-bg{fill:none;stroke:rgba(255,255,255,.07);stroke-width:6}
+.pr-fill{fill:none;stroke-width:6;stroke-linecap:round;
+  stroke:var(--teal);transition:stroke-dashoffset .8s ease;
+  stroke-dasharray:170;stroke-dashoffset:170}
+.pr-center{position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);text-align:center}
+.pr-pct{font-family:var(--serif);font-size:16px;font-weight:700;
+  color:var(--white);line-height:1}
+.pr-label{font-size:9px;color:var(--muted);font-family:var(--mono)}
+.prog-stats{flex:1}
+.ps-row{display:flex;justify-content:space-between;
+  font-size:12px;padding:2px 0}
+.ps-label{color:var(--muted)}
+.ps-val{color:var(--white);font-weight:500;font-family:var(--mono)}
+
+/* Week nav pills */
+.week-nav{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+.wn-btn{
+  display:flex;align-items:center;gap:10px;padding:10px 14px;
+  border-radius:10px;border:1px solid var(--border);
+  cursor:pointer;transition:all .2s;background:transparent;
+  font-family:var(--sans);
+}
+.wn-btn:hover{border-color:rgba(255,255,255,.15)}
+.wn-btn.active{border-color:var(--wc);background:rgba(var(--wc-rgb),.08)}
+.wn-icon{width:28px;height:28px;border-radius:7px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;flex-shrink:0}
+.wn-text{flex:1;text-align:left}
+.wn-name{font-size:12px;font-weight:500;color:var(--white)}
+.wn-focus{font-size:10px;color:var(--muted);font-family:var(--mono);
+  letter-spacing:.03em;margin-top:1px}
+.wn-pbar-wrap{width:40px;flex-shrink:0}
+.wn-pbar{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.wn-pfill{height:100%;border-radius:2px;transition:width .5s ease}
+.wn-pct{font-size:9px;font-family:var(--mono);color:var(--muted);
+  text-align:right;margin-top:2px}
+
+.sec-sep{height:1px;background:var(--border);margin:16px 0}
+
+/* form fields */
+.f-lbl{display:block;font-size:10px;font-weight:500;color:var(--muted);
+  font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px}
+.f-sel,.f-inp{
+  width:100%;background:var(--card2);border:1px solid var(--border);
+  border-radius:8px;padding:10px 13px;font-family:var(--sans);
+  font-size:13px;color:var(--white);outline:none;margin-bottom:12px;
+  transition:border-color .2s}
+.f-sel:focus,.f-inp:focus{border-color:var(--border-teal)}
+.f-sel{appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237A7A8A' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 11px center;padding-right:28px}
+.f-sel option{background:var(--card2);color:var(--white)}
+
+/* goal chips */
+.goal-chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.gc{font-size:10px;padding:4px 10px;border-radius:100px;cursor:pointer;
+  border:1px solid var(--border);background:rgba(255,255,255,.03);
+  color:var(--muted);transition:all .18s;font-family:var(--mono);user-select:none}
+.gc:hover,.gc.on{border-color:var(--border-teal);color:var(--teal);background:var(--teal-glow)}
+
+/* generate button */
+.btn-gen{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--teal);color:var(--black);font-family:var(--sans);font-size:13px;
+  font-weight:500;padding:12px;border-radius:9px;border:none;cursor:pointer;
+  transition:all .2s;margin-top:4px}
+.btn-gen:hover{background:#22d48e;transform:translateY(-1px)}
+.btn-gen:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* action buttons */
+.side-actions{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.sa-btn{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:500;
+  color:var(--muted);padding:9px 14px;border-radius:8px;
+  border:1px solid var(--border);background:transparent;
+  cursor:pointer;transition:all .2s;font-family:var(--sans);width:100%}
+.sa-btn:hover{border-color:var(--border-teal);color:var(--teal)}
+
+/* ══════════════ RIGHT PANEL ══════════════ */
+.right{padding:28px 32px;min-height:calc(100vh - 64px)}
+
+/* VIEW TOGGLE */
+.view-toggle{display:flex;gap:6px;margin-bottom:24px;align-items:center;
+  justify-content:space-between;flex-wrap:wrap}
+.vt-left{display:flex;gap:6px}
+.vt-btn{font-size:12px;font-weight:500;padding:7px 16px;border-radius:8px;
+  border:1px solid var(--border);color:var(--muted);cursor:pointer;
+  background:transparent;transition:all .2s;font-family:var(--sans)}
+.vt-btn:hover{border-color:rgba(255,255,255,.15);color:var(--white)}
+.vt-btn.active{background:var(--teal-glow);border-color:var(--border-teal);color:var(--teal)}
+.vt-right{display:flex;gap:6px;align-items:center}
+.reset-btn{font-size:11px;color:var(--muted);padding:7px 14px;border-radius:8px;
+  border:1px solid var(--border);background:transparent;cursor:pointer;
+  transition:all .2s;font-family:var(--sans)}
+.reset-btn:hover{border-color:rgba(229,85,85,.4);color:var(--red)}
+
+/* ── EMPTY STATE ── */
+.empty{display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;min-height:65vh;gap:14px}
+.empty-glyph{font-size:56px;opacity:.5;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.empty-h{font-family:var(--serif);font-size:28px;font-weight:700;
+  color:var(--white);letter-spacing:-.02em}
+.empty-h em{color:var(--teal);font-style:italic}
+.empty-p{font-size:14px;color:var(--muted);max-width:400px;
+  line-height:1.7;font-weight:300}
+
+/* ── GENERATING ── */
+.gen-state{display:flex;flex-direction:column;align-items:center;
+  justify-content:center;min-height:65vh;text-align:center}
+.gen-orbit{position:relative;width:80px;height:80px;margin-bottom:24px}
+.go-ring{position:absolute;inset:0;border-radius:50%;
+  border:3px solid transparent;animation:spin 1.2s linear infinite}
+.go-ring.r1{border-top-color:var(--teal);inset:0}
+.go-ring.r2{border-right-color:rgba(29,184,122,.4);inset:10px;
+  animation-direction:reverse;animation-duration:1.8s}
+.go-ring.r3{border-bottom-color:rgba(29,184,122,.2);inset:20px;
+  animation-duration:2.4s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gen-h{font-family:var(--serif);font-size:22px;font-weight:700;
+  color:var(--white);margin-bottom:8px}
+.gen-p{font-size:13px;color:var(--muted);font-weight:300;margin-bottom:24px}
+.gen-weeks{display:flex;gap:10px;justify-content:center}
+.gw{width:44px;height:44px;border-radius:10px;border:1px solid var(--border);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:10px;font-family:var(--mono);color:var(--muted);
+  transition:all .4s}
+.gw.building{animation:weekPulse .8s ease-in-out infinite}
+.gw.done{background:var(--teal-glow);border-color:var(--border-teal);color:var(--teal)}
+@keyframes weekPulse{0%,100%{opacity:.5}50%{opacity:1;border-color:var(--border-teal)}}
+
+/* ── PLAN HEADER BANNER ── */
+.plan-banner{
+  background:linear-gradient(135deg,#080E0B,#0C1810);
+  border:1px solid var(--border-teal);border-radius:18px;
+  padding:28px 32px;margin-bottom:24px;
+  display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;
+}
+.pb-eye{font-family:var(--mono);font-size:10px;color:var(--teal);
+  letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.pb-title{font-family:var(--serif);font-size:24px;font-weight:700;
+  color:var(--white);letter-spacing:-.02em;margin-bottom:6px}
+.pb-title em{color:var(--teal);font-style:italic}
+.pb-meta{display:flex;gap:10px;flex-wrap:wrap}
+.pb-tag{font-size:11px;padding:3px 10px;border-radius:100px;
+  font-family:var(--mono);border:1px solid;white-space:nowrap}
+.pbt-teal{background:var(--teal-glow);color:var(--teal);border-color:var(--border-teal)}
+.pbt-gray{background:rgba(255,255,255,.05);color:var(--muted);border-color:var(--border)}
+.pb-right{text-align:right}
+.pb-done-num{font-family:var(--serif);font-size:36px;font-weight:700;
+  color:var(--white);line-height:1}
+.pb-done-num span{color:var(--teal)}
+.pb-done-lbl{font-size:11px;color:var(--muted);font-family:var(--mono)}
+.overall-bar{height:6px;background:var(--border);border-radius:3px;
+  overflow:hidden;margin-top:8px;width:100px;margin-left:auto}
+.overall-fill{height:100%;background:var(--teal);border-radius:3px;
+  transition:width .8s ease}
+
+/* ── WEEK SECTIONS ── */
+.week-section{margin-bottom:24px;border-radius:16px;
+  border:1px solid var(--border);overflow:hidden;
+  transition:box-shadow .3s}
+.week-section:hover{box-shadow:0 4px 24px rgba(0,0,0,.2)}
+
+.week-header{padding:18px 22px;display:flex;align-items:center;
+  justify-content:space-between;cursor:pointer;user-select:none;
+  transition:background .2s}
+.week-header:hover{background:rgba(255,255,255,.02)}
+.wh-left{display:flex;align-items:center;gap:12px}
+.wh-num{width:36px;height:36px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:16px;font-weight:700;flex-shrink:0}
+.wh-info{}
+.wh-title{font-family:var(--serif);font-size:17px;font-weight:700;
+  color:var(--white);letter-spacing:-.015em;line-height:1.2}
+.wh-focus{font-size:11px;color:var(--muted);font-family:var(--mono);
+  letter-spacing:.03em;margin-top:2px}
+.wh-right{display:flex;align-items:center;gap:12px}
+.wh-pct{font-family:var(--mono);font-size:12px;font-weight:700}
+.wh-ring{position:relative;width:36px;height:36px;flex-shrink:0}
+.wh-ring svg{transform:rotate(-90deg)}
+.whr-bg{fill:none;stroke:rgba(255,255,255,.08);stroke-width:4}
+.whr-fill{fill:none;stroke-width:4;stroke-linecap:round;
+  transition:stroke-dashoffset .8s ease;stroke-dasharray:101}
+.wh-chevron{font-size:12px;color:var(--muted);transition:transform .25s}
+.week-section.collapsed .wh-chevron{transform:rotate(-90deg)}
+
+/* week body */
+.week-body{padding:0 22px 18px}
+.week-section.collapsed .week-body{display:none}
+
+/* week intro */
+.week-intro{font-size:13px;color:var(--muted);line-height:1.7;
+  font-weight:300;padding:14px 0 16px;border-bottom:1px solid var(--border)}
+.week-intro strong{color:var(--white);font-weight:500}
+
+/* DAY CARDS */
+.days-grid{display:flex;flex-direction:column;gap:8px;padding-top:14px}
+.day-card{
+  display:grid;grid-template-columns:48px 1fr auto;
+  align-items:start;gap:14px;padding:14px 16px;
+  background:var(--card2);border-radius:11px;
+  border:1px solid transparent;transition:all .25s;
+}
+.day-card:hover{border-color:var(--border);background:rgba(28,28,39,.9)}
+.day-card.done{background:rgba(29,184,122,.06);border-color:rgba(29,184,122,.15)}
+.dc-num-wrap{text-align:center}
+.dc-day-num{font-family:var(--serif);font-size:18px;font-weight:700;
+  color:var(--muted);line-height:1;transition:color .3s}
+.day-card.done .dc-day-num{color:var(--teal)}
+.dc-day-lbl{font-size:9px;color:var(--muted);font-family:var(--mono);
+  letter-spacing:.04em;text-transform:uppercase;margin-top:1px}
+.dc-body{}
+.dc-task{font-size:13px;font-weight:500;color:var(--white);
+  margin-bottom:4px;line-height:1.45;transition:color .3s}
+.day-card.done .dc-task{color:rgba(29,184,122,.8);text-decoration:line-through;
+  text-decoration-color:rgba(29,184,122,.4)}
+.dc-detail{font-size:12px;color:var(--muted);line-height:1.6;
+  font-weight:300;margin-bottom:6px}
+.dc-tags{display:flex;gap:5px;flex-wrap:wrap}
+.dc-tag{font-size:10px;padding:2px 7px;border-radius:100px;
+  font-family:var(--mono);border:1px solid}
+.dct-time{background:var(--amber-dim);color:var(--amber);
+  border-color:rgba(240,165,0,.28)}
+.dct-tool{background:var(--teal-glow);color:var(--teal);border-color:var(--border-teal)}
+.dct-type{background:rgba(255,255,255,.05);color:var(--muted);border-color:var(--border)}
+.dc-check{width:24px;height:24px;border-radius:6px;
+  border:2px solid var(--border);cursor:pointer;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .25s;margin-top:2px;background:transparent}
+.dc-check:hover{border-color:var(--teal);background:var(--teal-glow)}
+.day-card.done .dc-check{background:var(--teal);border-color:var(--teal)}
+.dc-check.checked::after{content:'✓';font-size:12px;
+  color:var(--black);font-weight:700}
+
+/* ── CALENDAR VIEW ── */
+.cal-view{display:none}
+.cal-view.active{display:block}
+.cal-month-header{display:grid;grid-template-columns:repeat(7,1fr);
+  gap:6px;margin-bottom:6px}
+.cal-day-header{font-family:var(--mono);font-size:10px;color:var(--muted);
+  letter-spacing:.05em;text-align:center;padding:6px 0}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-cell{min-height:80px;background:var(--card);border:1px solid var(--border);
+  border-radius:10px;padding:8px;cursor:pointer;transition:all .2s}
+.cal-cell:hover{border-color:rgba(255,255,255,.15)}
+.cal-cell.has-task.done{background:rgba(29,184,122,.07);
+  border-color:rgba(29,184,122,.2)}
+.cal-cell.has-task.pending{border-color:rgba(255,255,255,.12)}
+.cal-cell.empty{background:rgba(255,255,255,.02);cursor:default}
+.cc-num{font-family:var(--mono);font-size:12px;font-weight:700;
+  color:var(--muted);margin-bottom:5px}
+.cal-cell.has-task .cc-num{color:var(--white)}
+.cal-cell.done .cc-num{color:var(--teal)}
+.cc-task{font-size:10px;color:var(--muted);line-height:1.4;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical}
+.cal-cell.has-task .cc-task{color:rgba(245,244,239,.7)}
+.cc-dot{width:6px;height:6px;border-radius:50%;
+  margin-top:4px;background:var(--muted)}
+.cal-cell.done .cc-dot{background:var(--teal)}
+.cal-cell.has-task.pending .cc-dot{background:var(--amber)}
+
+/* ── WEEK MILESTONE BANNER ── */
+.milestone-banner{
+  background:linear-gradient(135deg,rgba(29,184,122,.08),rgba(29,184,122,.04));
+  border:1px solid var(--border-teal);border-radius:12px;
+  padding:14px 18px;margin-top:12px;display:flex;align-items:center;gap:12px
+}
+.mb-icon{font-size:20px;flex-shrink:0}
+.mb-title{font-family:var(--serif);font-size:14px;font-weight:700;
+  color:var(--white);letter-spacing:-.01em;margin-bottom:2px}
+.mb-sub{font-size:12px;color:var(--muted);font-weight:300}
+
+/* ── CTA STRIP ── */
+.cta-strip{
+  background:linear-gradient(135deg,#080E0B,#0C1810);
+  border:2px solid var(--border-teal);border-radius:18px;
+  padding:32px 36px;margin-top:24px;
+  display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center
+}
+.cs-t{font-family:var(--serif);font-size:20px;font-weight:700;
+  color:var(--white);letter-spacing:-.02em;margin-bottom:6px}
+.cs-t em{color:var(--teal);font-style:italic}
+.cs-p{font-size:13px;color:var(--muted);line-height:1.65;font-weight:300}
+.cs-p strong{color:var(--white);font-weight:500}
+.cal-btn{display:inline-flex;align-items:center;gap:8px;
+  background:var(--teal);color:var(--black);font-size:13px;font-weight:500;
+  padding:12px 24px;border-radius:9px;text-decoration:none;
+  white-space:nowrap;transition:all .2s;border:none;cursor:pointer}
+.cal-btn:hover{background:#22d48e;transform:translateY(-1px)}
+
+/* ── CONFETTI (completion) ── */
+.confetti-piece{position:fixed;width:8px;height:8px;border-radius:2px;
+  pointer-events:none;z-index:9998;animation:confettiFall 1.5s ease forwards}
+@keyframes confettiFall{
+  0%{transform:translateY(-20px) rotate(0deg);opacity:1}
+  100%{transform:translateY(100vh) rotate(720deg);opacity:0}
+}
+
+/* PRINT */
+@media print{
+  nav,.left,.view-toggle,.cta-strip,.side-actions,.btn-gen,
+  .reset-btn,.vt-right,.wh-chevron,.dc-check{display:none!important}
+  .app{grid-template-columns:1fr;padding-top:0}
+  .right{padding:16px}
+  .week-section.collapsed .week-body{display:block!important}
+  body::before{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="gunjan_website_final.html" class="nav-logo">
+    <div class="nav-av">GM</div>
+    <div>
+      <div class="nav-name">Gunjan Mathur</div>
+      <div class="nav-sub">AI-Powered Business Builder</div>
+    </div>
+  </a>
+  <div class="nav-right">
+    <div class="nav-progress-wrap" id="navProgress" style="display:none">
+      <span class="nav-pct" id="navPct">0%</span>
+      <div class="nav-pbar"><div class="nav-pfill" id="navPfill" style="width:0%"></div></div>
+    </div>
+    <a href="gunjan_website_final.html" class="nav-back">← Home</a>
+  </div>
+</nav>
+
+<div class="app">
+
+<!-- ══ LEFT PANEL ══ -->
+<div class="left" id="leftPanel">
+  <div class="lp-eye">Free AI Tool · Personalised plan</div>
+  <h1 class="lp-h1">Your <em>30-Day</em><br>AI Planner</h1>
+  <p class="lp-sub">Answer 4 questions. Get a daily action plan personalised for your business — with specific tools, time estimates, and week-by-week goals.</p>
+
+  <!-- Overall progress (shown after plan generated) -->
+  <div class="prog-ring-wrap" id="progWrap" style="display:none">
+    <div class="prog-ring">
+      <svg viewBox="0 0 68 68" width="68" height="68">
+        <circle class="pr-bg" cx="34" cy="34" r="27"/>
+        <circle class="pr-fill" id="prFill" cx="34" cy="34" r="27"/>
+      </svg>
+      <div class="pr-center">
+        <div class="pr-pct" id="prPct">0%</div>
+        <div class="pr-label">done</div>
+      </div>
+    </div>
+    <div class="prog-stats">
+      <div class="ps-row"><span class="ps-label">Completed</span><span class="ps-val" id="psDone">0 / 0</span></div>
+      <div class="ps-row"><span class="ps-label">This week</span><span class="ps-val" id="psWeek">—</span></div>
+      <div class="ps-row"><span class="ps-label">Streak</span><span class="ps-val" id="psStreak">—</span></div>
+    </div>
+  </div>
+
+  <!-- Week nav (after plan) -->
+  <div class="week-nav" id="weekNav" style="display:none">
+    <div class="wn-btn" id="wn-0" onclick="scrollToWeek(0)" style="--wc:#1DB87A;--wc-rgb:29,184,122">
+      <div class="wn-icon" style="background:rgba(29,184,122,.15);color:#1DB87A">🚀</div>
+      <div class="wn-text">
+        <div class="wn-name">Week 1</div>
+        <div class="wn-focus" id="wf-0">Foundation</div>
+      </div>
+      <div class="wn-pbar-wrap">
+        <div class="wn-pbar"><div class="wn-pfill" id="wpf-0" style="width:0%;background:#1DB87A"></div></div>
+        <div class="wn-pct" id="wpc-0">0%</div>
+      </div>
+    </div>
+    <div class="wn-btn" id="wn-1" onclick="scrollToWeek(1)" style="--wc:#4A8EDB;--wc-rgb:74,142,219">
+      <div class="wn-icon" style="background:rgba(74,142,219,.15);color:#4A8EDB">⚙️</div>
+      <div class="wn-text">
+        <div class="wn-name">Week 2</div>
+        <div class="wn-focus" id="wf-1">Build</div>
+      </div>
+      <div class="wn-pbar-wrap">
+        <div class="wn-pbar"><div class="wn-pfill" id="wpf-1" style="width:0%;background:#4A8EDB"></div></div>
+        <div class="wn-pct" id="wpc-1">0%</div>
+      </div>
+    </div>
+    <div class="wn-btn" id="wn-2" onclick="scrollToWeek(2)" style="--wc:#F0A500;--wc-rgb:240,165,0">
+      <div class="wn-icon" style="background:rgba(240,165,0,.15);color:#F0A500">📈</div>
+      <div class="wn-text">
+        <div class="wn-name">Week 3</div>
+        <div class="wn-focus" id="wf-2">Refine</div>
+      </div>
+      <div class="wn-pbar-wrap">
+        <div class="wn-pbar"><div class="wn-pfill" id="wpf-2" style="width:0%;background:#F0A500"></div></div>
+        <div class="wn-pct" id="wpc-2">0%</div>
+      </div>
+    </div>
+    <div class="wn-btn" id="wn-3" onclick="scrollToWeek(3)" style="--wc:#8B7FE8;--wc-rgb:139,127,232">
+      <div class="wn-icon" style="background:rgba(139,127,232,.15);color:#8B7FE8">🏆</div>
+      <div class="wn-text">
+        <div class="wn-name">Week 4</div>
+        <div class="wn-focus" id="wf-3">Scale</div>
+      </div>
+      <div class="wn-pbar-wrap">
+        <div class="wn-pbar"><div class="wn-pfill" id="wpf-3" style="width:0%;background:#8B7FE8"></div></div>
+        <div class="wn-pct" id="wpc-3">0%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-sep"></div>
+
+  <!-- INPUT FORM -->
+  <div id="inputForm">
+    <label class="f-lbl">Business type <span style="color:#E55555">*</span></label>
+    <select class="f-sel" id="f-biz">
+      <option value="" disabled selected>Select your business</option>
+      <option>Service / Consulting / Agency</option>
+      <option>Manufacturing / Production</option>
+      <option>E-commerce / Retail</option>
+      <option>Healthcare / Clinic</option>
+      <option>Real Estate</option>
+      <option>Education / Coaching</option>
+      <option>Restaurant / Food</option>
+      <option>IT / Software</option>
+      <option>Other</option>
+    </select>
+
+    <label class="f-lbl">Team size</label>
+    <select class="f-sel" id="f-size">
+      <option value="" disabled selected>How many people?</option>
+      <option>Solo / Just me</option>
+      <option>2–5 people</option>
+      <option>6–15 people</option>
+      <option>16–50 people</option>
+      <option>50+ people</option>
+    </select>
+
+    <label class="f-lbl">Current tech comfort</label>
+    <select class="f-sel" id="f-tech">
+      <option value="" disabled selected>How tech-savvy are you?</option>
+      <option>Beginner — I use WhatsApp and Excel</option>
+      <option>Intermediate — I use some tools and apps</option>
+      <option>Advanced — I'm comfortable with new software</option>
+    </select>
+
+    <label class="f-lbl">Top 2 goals for next 30 days</label>
+    <div class="goal-chips" id="goalChips">
+      <span class="gc" data-v="Save time on follow-ups">💬 Follow-ups</span>
+      <span class="gc" data-v="Automate invoicing">💰 Invoicing</span>
+      <span class="gc" data-v="Build automated reporting">📊 Reporting</span>
+      <span class="gc" data-v="Automate lead capture">🎯 Lead capture</span>
+      <span class="gc" data-v="Set up AI customer support">🤖 AI support</span>
+      <span class="gc" data-v="Create SOPs for team">📋 SOPs</span>
+      <span class="gc" data-v="Automate social media posting">📱 Social media</span>
+      <span class="gc" data-v="Reduce data entry work">⌨️ Data entry</span>
+    </div>
+
+    <button class="btn-gen" id="btnGen" onclick="generatePlan()">
+      <span id="btnTxt">✦ Generate My 30-Day Plan</span>
+    </button>
+    <p style="font-size:10px;color:var(--muted);text-align:center;margin-top:7px">
+      Free · Claude AI · Saves progress automatically
+    </p>
+  </div>
+
+  <!-- SIDE ACTIONS (shown after plan) -->
+  <div class="side-actions" id="sideActions" style="display:none">
+    <button class="sa-btn" onclick="window.print()">🖨 Print planner</button>
+    <button class="sa-btn" onclick="exportPlan()">⬇ Export as text</button>
+    <button class="sa-btn" onclick="regenerate()">↻ Regenerate plan</button>
+  </div>
+</div>
+
+<!-- ══ RIGHT PANEL ══ -->
+<div class="right" id="rightPanel">
+
+  <!-- VIEW TOGGLE (hidden initially) -->
+  <div class="view-toggle" id="viewToggle" style="display:none">
+    <div class="vt-left">
+      <button class="vt-btn active" onclick="setView('list',this)">☰ List</button>
+      <button class="vt-btn" onclick="setView('calendar',this)">📅 Calendar</button>
+    </div>
+    <div class="vt-right">
+      <button class="reset-btn" onclick="confirmReset()">↺ Reset progress</button>
+    </div>
+  </div>
+
+  <!-- STATES -->
+  <div id="stEmpty">
+    <div class="empty">
+      <div class="empty-glyph">🗓</div>
+      <div class="empty-h">Your <em>30-day plan</em><br>appears here</div>
+      <p class="empty-p">Fill in your business details on the left. Claude AI will generate a personalised day-by-day implementation plan — with specific tools, time estimates, and week-by-week goals.</p>
+    </div>
+  </div>
+
+  <div id="stGen" style="display:none">
+    <div class="gen-state">
+      <div class="gen-orbit">
+        <div class="go-ring r1"></div>
+        <div class="go-ring r2"></div>
+        <div class="go-ring r3"></div>
+      </div>
+      <div class="gen-h">Building your plan…</div>
+      <p class="gen-p">Claude AI is writing your personalised 30-day roadmap</p>
+      <div class="gen-weeks">
+        <div class="gw" id="gw0">W1</div>
+        <div class="gw" id="gw1">W2</div>
+        <div class="gw" id="gw2">W3</div>
+        <div class="gw" id="gw3">W4</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="stPlan" style="display:none">
+    <!-- Plan content injected here -->
+  </div>
+
+</div>
+</div>
+
+<script>
+/* ═══════════════ STATE ═══════════════ */
+const WEEK_COLORS  = ['#1DB87A','#4A8EDB','#F0A500','#8B7FE8'];
+const WEEK_ICONS   = ['🚀','⚙️','📈','🏆'];
+const WEEK_BG_DIMS = ['rgba(29,184,122,.08)','rgba(74,142,219,.08)',
+                      'rgba(240,165,0,.08)','rgba(139,127,232,.08)'];
+let plan       = null;   // { biz, size, tech, goals, weeks:[] }
+let checked    = {};     // { "w0d0": true }
+let currentView = 'list';
+
+const STORAGE_KEY = 'gm_30day_plan_v2';
+
+/* ═══════════════ INIT ═══════════════ */
+window.addEventListener('DOMContentLoaded', () => {
+  loadFromStorage();
+  setupGoalChips();
+});
+
+function setupGoalChips() {
+  document.querySelectorAll('.gc').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const selected = [...document.querySelectorAll('.gc.on')];
+      if (!chip.classList.contains('on') && selected.length >= 2) return;
+      chip.classList.toggle('on');
+    });
+  });
+}
+
+function loadFromStorage() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return;
+    const data = JSON.parse(saved);
+    plan    = data.plan;
+    checked = data.checked || {};
+    if (plan) { renderPlan(); showState('plan'); }
+  } catch(e) {}
+}
+
+function saveToStorage() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ plan, checked })); } catch(e) {}
+}
+
+/* ═══════════════ GENERATE ═══════════════ */
+async function generatePlan() {
+  const biz   = document.getElementById('f-biz').value;
+  const size  = document.getElementById('f-size').value;
+  const tech  = document.getElementById('f-tech').value;
+  const goals = [...document.querySelectorAll('.gc.on')].map(c => c.dataset.v);
+  if (!biz)          { alert('Please select your business type.'); return; }
+  if (goals.length < 1) { alert('Please select at least 1 goal.'); return; }
+
+  showState('gen');
+  document.getElementById('btnGen').disabled = true;
+  document.getElementById('btnTxt').textContent = 'Generating…';
+
+  // Animate week indicators
+  const gwIds = ['gw0','gw1','gw2','gw3'];
+  gwIds.forEach((id,i) => setTimeout(() => {
+    document.getElementById(id).classList.add('building');
+  }, i * 700));
+
+  const prompt = buildPrompt(biz, size, tech, goals);
+  let data;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514', max_tokens:2000,
+        messages:[{role:'user',content:prompt}]
+      })
+    });
+    const raw  = await res.json();
+    const text = raw.content?.[0]?.text||'';
+    data = JSON.parse(text.replace(/```json|```/g,'').trim());
+  } catch(e) {
+    data = buildFallback(biz, size, tech, goals);
+  }
+
+  gwIds.forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.remove('building'); el.classList.add('done');
+  });
+
+  await delay(600);
+
+  plan    = { biz, size, tech, goals, ...data };
+  checked = {};
+  saveToStorage();
+  renderPlan();
+  showState('plan');
+
+  document.getElementById('btnGen').disabled = false;
+  document.getElementById('btnTxt').textContent = '✦ Regenerate Plan';
+}
+
+/* ═══════════════ PROMPT ═══════════════ */
+function buildPrompt(biz, size, tech, goals) {
+  const goalStr = goals.join(', ');
+  const techNote = tech.includes('Beginner') ? 'complete beginner with tech'
+    : tech.includes('Intermediate') ? 'intermediate tech user comfortable with apps'
+    : 'advanced, comfortable with new software quickly';
+
+  return `You are Gunjan Mathur's AI assistant. Generate a personalised 30-day AI implementation plan for an Indian SME owner.
+
+BUSINESS: ${biz}
+TEAM SIZE: ${size}
+TECH LEVEL: ${techNote}
+GOALS: ${goalStr}
+
+Create a realistic, specific 30-day plan. Each week should have a clear theme and 7 daily tasks (Day 1-30 across 4 weeks).
+
+Tasks should be:
+- Specific to their business type (not generic)
+- Achievable given their tech level
+- Ordered from easiest/foundational to more complex
+- Include specific tools, estimated time, and task type
+- Written in simple, actionable language
+- Mix of: setup tasks, learning, implementation, testing, and review
+
+Return ONLY a valid JSON object, no markdown, no backticks:
+{
+  "plan_title": "short personalised title e.g. '30 Days to AI-Powered Consulting' ",
+  "overview": "2 sentences — what this person will achieve by day 30, specific to their business and goals",
+  "weeks": [
+    {
+      "week": 1,
+      "theme": "short theme e.g. 'Foundation & Setup'",
+      "focus": "10-word focus statement",
+      "color_index": 0,
+      "milestone": "what they will have working by end of week 1",
+      "intro": "2 sentences motivating them for this week — specific to their goals",
+      "days": [
+        {
+          "day": 1,
+          "task": "short task title — 6-10 words",
+          "detail": "1-2 sentences — specific instruction on what to do and how",
+          "time_est": "e.g. 30 min",
+          "tool": "specific tool name or 'No tool needed'",
+          "task_type": "Setup / Learn / Build / Test / Review / Automate"
+        }
+      ]
+    },
+    { "week": 2, "color_index": 1, ... 7 days ... },
+    { "week": 3, "color_index": 2, ... 7 days ... },
+    { "week": 4, "color_index": 3, ... 7 days ... }
+  ]
+}
+
+Make Day 1 extremely easy (5-10 min, no tool needed). Increase complexity gradually. Day 30 should be an automation running completely on its own.`;
+}
+
+/* ═══════════════ FALLBACK ═══════════════ */
+function buildFallback(biz, size, tech, goals) {
+  const w1days = [
+    {day:1,task:'Watch: What is Make.com and why it matters for your business',detail:'Watch the official Make.com 5-minute intro video on YouTube. Just watch — do not sign up yet. Take one note on what excites you.',time_est:'10 min',tool:'YouTube',task_type:'Learn'},
+    {day:2,task:'Create your free Make.com account',detail:'Go to make.com and sign up with your business email. Choose the free plan. Explore the dashboard for 10 minutes without clicking anything — just look.',time_est:'15 min',tool:'Make.com',task_type:'Setup'},
+    {day:3,task:'Map your most time-consuming manual task on paper',detail:'Write out every single step of your most repeated manual task. Do not type it — draw it as a flowchart on paper. This becomes your first automation target.',time_est:'20 min',tool:'No tool needed',task_type:'Plan'},
+    {day:4,task:'Set up your Google Sheets automation log',detail:'Create a Google Sheet called "Automation Tracker". Columns: Task name, Hours saved/week, Status, Tool. Add your first task from yesterday.',time_est:'20 min',tool:'Google Sheets',task_type:'Setup'},
+    {day:5,task:'Connect your first trigger in Make.com',detail:'Create a new Make scenario. Add Google Sheets as the trigger module. Connect it to your tracker sheet. Do not build the full automation yet — just the trigger.',time_est:'30 min',tool:'Make.com + Google Sheets',task_type:'Build'},
+    {day:6,task:'Test your trigger by adding a row to your sheet',detail:'Add a test row to your Google Sheet and check if Make.com detects it. Fix any connection errors. Celebrate when it works — this is your first automation step.',time_est:'20 min',tool:'Make.com',task_type:'Test'},
+    {day:7,task:'Week 1 review — what worked, what did not',detail:'Spend 15 minutes writing answers to: What did I learn? What took longer than expected? What am I most excited to automate? Save this for your Week 4 comparison.',time_est:'15 min',tool:'Google Docs',task_type:'Review'}
+  ];
+  const w2days = [
+    {day:8,task:'Build your first complete Make.com scenario',detail:'Take the trigger you built in Week 1 and add an action — send a WhatsApp notification via Twilio or email via Gmail when a new row is added. Run it once.',time_est:'45 min',tool:'Make.com + Gmail',task_type:'Build'},
+    {day:9,task:'Set up ChatGPT API key and test it',detail:'Go to platform.openai.com, create an account, generate an API key. Do not worry about cost — free tier gives you enough to test. Run one test prompt.',time_est:'30 min',tool:'ChatGPT API',task_type:'Setup'},
+    {day:10,task:'Add AI text generation to your Make.com scenario',detail:'Add an OpenAI module to your existing scenario. Have it generate a personalised message based on the data in your sheet. Check the output.',time_est:'45 min',tool:'Make.com + ChatGPT API',task_type:'Build'},
+    {day:11,task:'Build your lead capture automation',detail:'Connect your website contact form (or a Google Form) to Make.com. When someone submits, automatically add to your sheet and send you a WhatsApp alert.',time_est:'60 min',tool:'Make.com + Google Forms',task_type:'Automate'},
+    {day:12,task:'Test lead capture with 5 real form submissions',detail:'Submit the form 5 times with test data. Check that every submission appears in your sheet and you receive a WhatsApp notification each time.',time_est:'20 min',tool:'Make.com',task_type:'Test'},
+    {day:13,task:'Build automated follow-up sequence — message 1',detail:'Extend your lead capture automation. When a new lead comes in, automatically send them a WhatsApp welcome message using your template from Day 10.',time_est:'45 min',tool:'Make.com + WhatsApp API',task_type:'Build'},
+    {day:14,task:'Week 2 review and document what you built',detail:'Update your Automation Tracker with status "Live" for completed items. Calculate how many hours/week this saves. Share a win on LinkedIn.',time_est:'20 min',tool:'Google Sheets + LinkedIn',task_type:'Review'}
+  ];
+  const w3days = [
+    {day:15,task:'Set up automated invoice generation',detail:'Connect your CRM or sheet to an invoice template. When a deal is marked "Won", automatically generate a PDF invoice and email it to the client.',time_est:'60 min',tool:'Make.com + Zoho Invoice or Wave',task_type:'Automate'},
+    {day:16,task:'Build payment reminder automation',detail:'Set up a Make.com scenario that checks your invoice sheet daily. If any invoice is overdue by 7 days, auto-send a polite WhatsApp reminder.',time_est:'45 min',tool:'Make.com + WhatsApp',task_type:'Build'},
+    {day:17,task:'Create your AI-powered weekly report automation',detail:'Build a scenario that runs every Friday at 6pm, pulls data from your sheets, generates an AI summary using ChatGPT, and sends it to your WhatsApp.',time_est:'60 min',tool:'Make.com + ChatGPT + WhatsApp',task_type:'Automate'},
+    {day:18,task:'Test all 3 automations end-to-end',detail:'Create a test lead, mark it as Won, and check that the lead capture, invoice, and weekly report all fire correctly. Fix any errors.',time_est:'40 min',tool:'Make.com',task_type:'Test'},
+    {day:19,task:'Set up client onboarding automation',detail:'When a new client is added to your sheet, automatically send a welcome email, create a project folder in Google Drive, and add tasks to your project tracker.',time_est:'60 min',tool:'Make.com + Google Drive',task_type:'Build'},
+    {day:20,task:'Build an AI FAQ responder for common queries',detail:'Create a Make.com scenario that uses ChatGPT to answer common customer questions automatically via email or WhatsApp — based on your own FAQ document.',time_est:'45 min',tool:'Make.com + ChatGPT',task_type:'Automate'},
+    {day:21,task:'Week 3 review — calculate your real savings',detail:'Count every automation you have live. Calculate total hours/week saved × your hourly rate. This is your ROI. Update your tracker. Celebrate.',time_est:'20 min',tool:'Google Sheets',task_type:'Review'}
+  ];
+  const w4days = [
+    {day:22,task:'Audit all automations — fix errors and edge cases',detail:'Run each automation manually with edge-case data. What breaks? What gives wrong output? Fix all issues and add error handling in Make.com.',time_est:'60 min',tool:'Make.com',task_type:'Test'},
+    {day:23,task:'Document all your automations as SOPs',detail:'Use the Gunjan Mathur SOP Generator to document each automation. Print one and put it where your team can see it.',time_est:'45 min',tool:'Gunjan SOP Tool',task_type:'Document'},
+    {day:24,task:'Train your first team member on the new systems',detail:'Walk one team member through all automations. Have them trigger each one themselves. Note their questions — these reveal gaps in your documentation.',time_est:'60 min',tool:'No tool needed',task_type:'Train'},
+    {day:25,task:'Build your second follow-up message in the sequence',detail:'Extend your follow-up automation. If a lead has not replied in 3 days, automatically send a second WhatsApp message with a different angle.',time_est:'30 min',tool:'Make.com',task_type:'Build'},
+    {day:26,task:'Set up a simple AI chatbot on your website',detail:'Use Tidio or ManyChat free plan. Connect it to your FAQ document. Have it answer common questions and capture leads automatically.',time_est:'60 min',tool:'Tidio or ManyChat',task_type:'Setup'},
+    {day:27,task:'Connect your social media to your content calendar',detail:'Use Make.com to auto-post to LinkedIn and Instagram from a Google Sheet. When you add a row to the sheet, it posts at the scheduled time.',time_est:'45 min',tool:'Make.com + Buffer',task_type:'Automate'},
+    {day:28,task:'Build your monthly business health report',detail:'Create a Make.com scenario that runs on the 1st of every month, pulls all key metrics from your sheets, and generates an AI report sent to your WhatsApp.',time_est:'60 min',tool:'Make.com + ChatGPT',task_type:'Build'},
+    {day:29,task:'Run a full system stress test',detail:'Simulate a full week of business activity: new leads, new clients, invoices, follow-ups — and check that every automation fires correctly. Fix anything broken.',time_est:'60 min',tool:'Make.com',task_type:'Test'},
+    {day:30,task:'Day 30 celebration and plan for next 30 days',detail:'Count your automations, calculate your hours saved, and compare to Week 1. Book a free 30-min call with Gunjan to plan your next level of automation.',time_est:'30 min',tool:'calendly.com/gunjanmathur',task_type:'Review'}
+  ];
+  return {
+    plan_title:`30 Days to AI-Powered ${biz}`,
+    overview:`By Day 30, you will have 6+ working automations live in your ${biz.toLowerCase()} — saving at minimum 8-12 hours per week. You will go from zero AI experience to having a system that runs without your manual involvement.`,
+    weeks:[
+      {week:1,theme:'Foundation & Setup',focus:'Learn the tools and build your first trigger',color_index:0,milestone:'First Make.com trigger connected and tested',intro:`This week is about building confidence, not perfection. Your only job is to understand the tools and get comfortable with Make.com. By Day 7 you will have your first automation connection live.`,days:w1days},
+      {week:2,theme:'First Automations Live',focus:'Build lead capture and follow-up systems',color_index:1,milestone:'Lead capture → WhatsApp notification running automatically',intro:`Week 2 is where it gets real. You will build your first complete automation that does something useful in your actual business. By Friday, new leads will trigger automatic responses without you touching anything.`,days:w2days},
+      {week:3,theme:'Automate Core Operations',focus:'Invoicing, reporting, and client onboarding',color_index:2,milestone:'Invoice + weekly report + client onboarding all automated',intro:`This is the high-value week. The automations you build this week will directly save money and time. By Day 21 you should be able to calculate your real ROI — most founders are shocked at how quickly it adds up.`,days:w3days},
+      {week:4,theme:'Refine, Scale & Celebrate',focus:'Fix edge cases, train team, add more automations',color_index:3,milestone:'Full system running with team trained and documented',intro:`Week 4 is about making everything bulletproof and expanding. You are not building from scratch anymore — you are refining a system. By Day 30 your business will run in a way it never has before.`,days:w4days}
+    ]
+  };
+}
+
+/* ═══════════════ RENDER ═══════════════ */
+function renderPlan() {
+  if (!plan) return;
+
+  // Show UI elements
+  document.getElementById('progWrap').style.display  = 'flex';
+  document.getElementById('weekNav').style.display   = 'flex';
+  document.getElementById('sideActions').style.display = 'flex';
+  document.getElementById('viewToggle').style.display = 'flex';
+  document.getElementById('navProgress').style.display = 'flex';
+
+  // Update week nav labels
+  plan.weeks.forEach((w,i) => {
+    const el = document.getElementById('wf-'+i);
+    if (el) el.textContent = w.theme;
+  });
+
+  renderListView();
+  renderCalendarView();
+  updateProgress();
+}
+
+function renderListView() {
+  const el = document.getElementById('stPlan');
+  const biz = plan.biz || '';
+  const goals = (plan.goals||[]).join(', ');
+
+  let html = `
+    <div class="plan-banner">
+      <div>
+        <div class="pb-eye">Your personalised 30-day AI plan</div>
+        <div class="pb-title"><em>${plan.plan_title||'30-Day AI Plan'}</em></div>
+        <div class="pb-meta">
+          <span class="pb-tag pbt-teal">🏢 ${biz}</span>
+          <span class="pb-tag pbt-gray">👥 ${plan.size||''}</span>
+          <span class="pb-tag pbt-gray">🎯 ${goals}</span>
+        </div>
+      </div>
+      <div class="pb-right">
+        <div class="pb-done-num" id="bannerDone">0<span>/30</span></div>
+        <div class="pb-done-lbl">tasks done</div>
+        <div class="overall-bar"><div class="overall-fill" id="overallFill" style="width:0%"></div></div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:24px;font-weight:300;padding:0 4px">
+      ${plan.overview||''}
+    </p>`;
+
+  // Week sections
+  plan.weeks.forEach((w,wi) => {
+    const col    = WEEK_COLORS[w.color_index ?? wi];
+    const bgDim  = WEEK_BG_DIMS[w.color_index ?? wi];
+    const icon   = WEEK_ICONS[w.color_index ?? wi];
+    const wDays  = w.days || [];
+    const totalD = wDays.length;
+    const circ   = 101;
+
+    html += `
+    <div class="week-section" id="ws-${wi}" style="background:var(--card)">
+      <div class="week-header" onclick="toggleWeek(${wi})">
+        <div class="wh-left">
+          <div class="wh-num" style="background:${bgDim};color:${col}">${icon}</div>
+          <div class="wh-info">
+            <div class="wh-title">Week ${w.week}: ${w.theme}</div>
+            <div class="wh-focus">${w.focus||''}</div>
+          </div>
+        </div>
+        <div class="wh-right">
+          <span class="wh-pct" id="wpct-${wi}" style="color:${col}">0%</span>
+          <div class="wh-ring">
+            <svg viewBox="0 0 36 36" width="36" height="36">
+              <circle class="whr-bg" cx="18" cy="18" r="16"/>
+              <circle class="whr-fill" id="wring-${wi}" cx="18" cy="18" r="16"
+                stroke="${col}" stroke-dashoffset="${circ}"/>
+            </svg>
+          </div>
+          <span class="wh-chevron">▾</span>
+        </div>
+      </div>
+      <div class="week-body">
+        ${w.intro?`<div class="week-intro">${w.intro}</div>`:''}
+        <div class="days-grid">
+          ${wDays.map((d) => {
+            const key = `w${wi}d${d.day-1}`;
+            const isDone = !!checked[key];
+            const typeColors = {
+              'Setup':'rgba(74,142,219,.12)|rgba(74,142,219,.4)',
+              'Learn':'rgba(139,127,232,.12)|rgba(139,127,232,.4)',
+              'Build':'rgba(29,184,122,.12)|rgba(29,184,122,.4)',
+              'Test':'rgba(240,165,0,.12)|rgba(240,165,0,.4)',
+              'Review':'rgba(255,255,255,.06)|rgba(255,255,255,.2)',
+              'Automate':'rgba(29,184,122,.12)|rgba(29,184,122,.4)',
+              'Plan':'rgba(127,119,221,.12)|rgba(127,119,221,.4)',
+              'Document':'rgba(240,165,0,.12)|rgba(240,165,0,.4)',
+              'Train':'rgba(74,142,219,.12)|rgba(74,142,219,.4)',
+            };
+            const [tbg,tbc] = (typeColors[d.task_type]||'rgba(255,255,255,.06)|rgba(255,255,255,.2)').split('|');
+            return `<div class="day-card${isDone?' done':''}" id="dc-${key}">
+              <div class="dc-num-wrap">
+                <div class="dc-day-num">${d.day}</div>
+                <div class="dc-day-lbl">Day</div>
+              </div>
+              <div class="dc-body">
+                <div class="dc-task">${escHtml(d.task)}</div>
+                <div class="dc-detail">${escHtml(d.detail)}</div>
+                <div class="dc-tags">
+                  <span class="dc-tag dct-time">⏱ ${d.time_est}</span>
+                  ${d.tool&&d.tool!=='No tool needed'?`<span class="dc-tag dct-tool">🔧 ${escHtml(d.tool)}</span>`:''}
+                  <span class="dc-tag dct-type" style="background:${tbg};border-color:${tbc}">${d.task_type}</span>
+                </div>
+              </div>
+              <div class="dc-check${isDone?' checked':''}" id="chk-${key}"
+                onclick="toggleCheck('${key}',${wi})" title="Mark as done"></div>
+            </div>`;
+          }).join('')}
+        </div>
+        ${w.milestone?`<div class="milestone-banner">
+          <span class="mb-icon">🏁</span>
+          <div>
+            <div class="mb-title">Week ${w.week} milestone</div>
+            <div class="mb-sub">${escHtml(w.milestone)}</div>
+          </div>
+        </div>`:''}
+      </div>
+    </div>`;
+  });
+
+  html += `
+    <div class="cta-strip">
+      <div>
+        <div class="cs-t">Need help <em>implementing</em> any of these?</div>
+        <p class="cs-p">Book a free 30-min call with Gunjan. He'll review your plan, answer questions on any specific day's task, and help you get unstuck — <strong>completely free</strong>.</p>
+      </div>
+      <a href="https://calendly.com/gunjanmathur/30min" target="_blank" class="cal-btn">Book Free Call →</a>
+    </div>`;
+
+  el.innerHTML = html;
+}
+
+function renderCalendarView() {
+  // Calendar view — 5 rows × 6 cols (Mon–Sun across 4 weeks + padding)
+  const allDays = [];
+  plan.weeks.forEach((w,wi) => {
+    (w.days||[]).forEach(d => allDays.push({ ...d, wi }));
+  });
+
+  // Find all days and arrange in 5-week calendar (Mon–Sun)
+  const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  let calHTML = `<div class="cal-view" id="calView">
+    <div class="cal-month-header">
+      ${DAYS.map(d=>`<div class="cal-day-header">${d}</div>`).join('')}
+    </div>
+    <div class="cal-grid">`;
+
+  for (let i = 0; i < 35; i++) {
+    const dayData = allDays[i];
+    if (dayData) {
+      const key   = `w${dayData.wi}d${dayData.day-1}`;
+      const isDone = !!checked[key];
+      const col   = WEEK_COLORS[dayData.wi];
+      calHTML += `
+        <div class="cal-cell has-task${isDone?' done':' pending'}" onclick="toggleCheck('${key}',${dayData.wi})">
+          <div class="cc-num" style="color:${col}">Day ${dayData.day}</div>
+          <div class="cc-task">${escHtml(dayData.task)}</div>
+          <div class="cc-dot" style="${isDone?`background:${col}`:``}"></div>
+        </div>`;
+    } else {
+      calHTML += `<div class="cal-cell empty"></div>`;
+    }
+  }
+  calHTML += `</div></div>`;
+
+  // Append to stPlan
+  document.getElementById('stPlan').insertAdjacentHTML('beforeend', calHTML);
+}
+
+/* ═══════════════ INTERACTIONS ═══════════════ */
+function toggleCheck(key, wi) {
+  checked[key] = !checked[key];
+  saveToStorage();
+
+  // Update card
+  const card = document.getElementById('dc-' + key);
+  const chk  = document.getElementById('chk-' + key);
+  if (card) card.classList.toggle('done', checked[key]);
+  if (chk)  chk.classList.toggle('checked', checked[key]);
+
+  // Update calendar cell
+  const calCells = document.querySelectorAll(`[onclick="toggleCheck('${key}',${wi})"]`);
+  calCells.forEach(c => {
+    if (c.classList.contains('cal-cell')) {
+      c.classList.toggle('done', checked[key]);
+      c.classList.toggle('pending', !checked[key]);
+    }
+  });
+
+  updateProgress();
+  if (checked[key]) tryConfetti();
+}
+
+function toggleWeek(wi) {
+  const sec = document.getElementById('ws-' + wi);
+  if (sec) sec.classList.toggle('collapsed');
+  // Update week nav active state
+  document.querySelectorAll('.wn-btn').forEach((btn,i) => {
+    btn.classList.toggle('active', i === wi);
+  });
+}
+
+function scrollToWeek(wi) {
+  const el = document.getElementById('ws-' + wi);
+  if (el) {
+    // Ensure expanded
+    el.classList.remove('collapsed');
+    setTimeout(() => el.scrollIntoView({ behavior:'smooth', block:'start' }), 50);
+  }
+  document.querySelectorAll('.wn-btn').forEach((btn,i) =>
+    btn.classList.toggle('active', i === wi));
+}
+
+function setView(v, btn) {
+  currentView = v;
+  document.querySelectorAll('.vt-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const listEls = document.querySelectorAll('.week-section,.plan-banner,.cta-strip,#stPlan>p');
+  const calEl   = document.getElementById('calView');
+  if (v === 'list') {
+    listEls.forEach(el => el.style.display = '');
+    if (calEl) calEl.classList.remove('active');
+  } else {
+    listEls.forEach(el => el.style.display = 'none');
+    if (calEl) calEl.classList.add('active');
+  }
+}
+
+/* ═══════════════ PROGRESS ═══════════════ */
+function updateProgress() {
+  if (!plan) return;
+
+  const allDays = [];
+  plan.weeks.forEach((w,wi) => (w.days||[]).forEach(d => allDays.push({wi, day:d.day})));
+  const total = allDays.length;
+  const done  = Object.values(checked).filter(Boolean).length;
+  const pct   = total > 0 ? Math.round(done / total * 100) : 0;
+
+  // Nav progress
+  document.getElementById('navPct').textContent   = pct + '%';
+  document.getElementById('navPfill').style.width = pct + '%';
+
+  // Side ring
+  const circ = 170;
+  const offset = circ - (pct / 100) * circ;
+  document.getElementById('prFill').style.strokeDashoffset = offset;
+  document.getElementById('prPct').textContent = pct + '%';
+  document.getElementById('psDone').textContent = done + ' / ' + total;
+
+  // Find current week
+  const currWeek = plan.weeks.findIndex((w,wi) => {
+    const wDone = (w.days||[]).filter((d) => checked[`w${wi}d${d.day-1}`]).length;
+    return wDone < (w.days||[]).length;
+  });
+  document.getElementById('psWeek').textContent =
+    currWeek >= 0 ? 'Week ' + (currWeek+1) : '✅ Complete!';
+
+  // Streak (consecutive from day 1)
+  let streak = 0;
+  for (let wi = 0; wi < plan.weeks.length; wi++) {
+    for (const d of (plan.weeks[wi].days||[])) {
+      if (checked[`w${wi}d${d.day-1}`]) streak++;
+      else { wi = 999; break; }
+    }
+  }
+  document.getElementById('psStreak').textContent = streak > 0 ? streak + ' days 🔥' : '—';
+
+  // Banner done count
+  const bannerDone = document.getElementById('bannerDone');
+  if (bannerDone) bannerDone.innerHTML = done + '<span>/' + total + '</span>';
+  const overallFill = document.getElementById('overallFill');
+  if (overallFill) overallFill.style.width = pct + '%';
+
+  // Per-week progress
+  plan.weeks.forEach((w,wi) => {
+    const wDays = w.days || [];
+    const wDone = wDays.filter(d => checked[`w${wi}d${d.day-1}`]).length;
+    const wPct  = wDays.length > 0 ? Math.round(wDone / wDays.length * 100) : 0;
+    const col   = WEEK_COLORS[w.color_index ?? wi];
+    const circ  = 101;
+    const offset = circ - (wPct / 100) * circ;
+
+    const ring = document.getElementById('wring-' + wi);
+    if (ring) ring.style.strokeDashoffset = offset;
+    const wpct = document.getElementById('wpct-' + wi);
+    if (wpct) wpct.textContent = wPct + '%';
+
+    // Side nav bars
+    const wpf = document.getElementById('wpf-' + wi);
+    if (wpf) wpf.style.width = wPct + '%';
+    const wpc = document.getElementById('wpc-' + wi);
+    if (wpc) wpc.textContent = wPct + '%';
+  });
+}
+
+/* ═══════════════ CONFETTI ═══════════════ */
+function tryConfetti() {
+  if (Math.random() > 0.4) return; // not every time
+  const colors = ['#1DB87A','#F0A500','#4A8EDB','#8B7FE8','#F5F4EF'];
+  for (let i = 0; i < 18; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.cssText = `
+      left:${20+Math.random()*60}%;top:${Math.random()*20}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-delay:${Math.random()*0.4}s;
+      animation-duration:${1.2+Math.random()*0.8}s;
+      transform:rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 2200);
+  }
+}
+
+/* ═══════════════ MISC ═══════════════ */
+function showState(s) {
+  document.getElementById('stEmpty').style.display = s==='empty' ? 'block' : 'none';
+  document.getElementById('stGen').style.display   = s==='gen'   ? 'flex'  : 'none';
+  document.getElementById('stPlan').style.display  = s==='plan'  ? 'block' : 'none';
+  if (s === 'plan') document.getElementById('viewToggle').style.display = 'flex';
+}
+
+function confirmReset() {
+  if (confirm('Reset all progress? This cannot be undone.')) {
+    checked = {};
+    saveToStorage();
+    renderPlan();
+    updateProgress();
+  }
+}
+
+function regenerate() {
+  plan    = null;
+  checked = {};
+  saveToStorage();
+  showState('empty');
+  document.getElementById('progWrap').style.display    = 'none';
+  document.getElementById('weekNav').style.display     = 'none';
+  document.getElementById('sideActions').style.display = 'none';
+  document.getElementById('viewToggle').style.display  = 'none';
+  document.getElementById('navProgress').style.display = 'none';
+  document.getElementById('stPlan').innerHTML          = '';
+  document.getElementById('btnTxt').textContent        = '✦ Generate My 30-Day Plan';
+}
+
+function exportPlan() {
+  if (!plan) return;
+  let txt = `${plan.plan_title}\n${'='.repeat(50)}\n${plan.overview}\n\n`;
+  plan.weeks.forEach(w => {
+    txt += `WEEK ${w.week}: ${w.theme}\n${'-'.repeat(40)}\n${w.intro}\n\n`;
+    (w.days||[]).forEach(d => {
+      txt += `Day ${d.day}: ${d.task}\n  ${d.detail}\n  ⏱ ${d.time_est} | 🔧 ${d.tool} | ${d.task_type}\n\n`;
+    });
+    txt += `Milestone: ${w.milestone}\n\n`;
+  });
+  txt += `Generated by Gunjan Mathur 30-Day AI Planner — gunjanmathur.in`;
+  const blob = new Blob([txt], { type:'text/plain' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = '30_Day_AI_Plan.txt'; a.click();
+}
+
+function escHtml(t) {
+  return String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+</script>
+</body>
+</html>

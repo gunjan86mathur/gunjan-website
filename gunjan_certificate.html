@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Certificate — Gunjan Mathur</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0A0A0F;--dark:#111118;--card:#16161F;--card2:#1C1C27;
+  --teal:#1DB87A;--teal-dim:#0F6E4A;--teal-glow:rgba(29,184,122,.12);
+  --amber:#F0A500;--white:#F5F4EF;--muted:#7A7A8A;
+  --border:rgba(255,255,255,.07);--border-teal:rgba(29,184,122,.25);
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:var(--sans);font-size:15px;line-height:1.65;overflow-x:hidden;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.4}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--dark)}::-webkit-scrollbar-thumb{background:var(--teal-dim);border-radius:2px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:rgba(10,10,15,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--teal-dim),var(--teal));border:2px solid var(--border-teal);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:12px;font-weight:700;color:var(--black)}
+.nav-name{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--white);letter-spacing:-.02em;line-height:1}
+.nav-sub{font-family:var(--mono);font-size:9px;color:var(--teal);letter-spacing:.07em;text-transform:uppercase;opacity:.8;margin-top:1px}
+.nav-back{font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-back:hover{color:var(--white)}
+
+/* PAGE */
+.page{max-width:960px;margin:0 auto;padding:90px 24px 80px}
+
+/* Celebration header */
+.celebration{text-align:center;margin-bottom:48px;animation:fadeUp .6s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.cel-trophy{font-size:60px;margin-bottom:16px;display:block;animation:bounce .6s .3s ease both}
+@keyframes bounce{0%{transform:scale(0)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.cel-h1{font-family:var(--serif);font-size:clamp(28px,4vw,48px);font-weight:900;color:var(--white);letter-spacing:-.03em;margin-bottom:12px}
+.cel-h1 em{color:var(--teal);font-style:italic}
+.cel-sub{font-size:16px;color:var(--muted);line-height:1.7;max-width:500px;margin:0 auto;font-weight:300}
+.cel-sub strong{color:var(--white);font-weight:500}
+
+/* CERTIFICATE CANVAS WRAPPER */
+.cert-wrapper{
+  background:var(--card);border:1px solid var(--border-teal);
+  border-radius:20px;padding:24px;margin-bottom:28px;
+  box-shadow:0 20px 60px rgba(0,0,0,.4);
+}
+#certCanvas{width:100%;border-radius:12px;display:block}
+
+/* ACTION BUTTONS */
+.cert-actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:28px}
+.ca-btn{display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding:16px 12px;border-radius:12px;border:1px solid var(--border);
+  background:var(--card);cursor:pointer;transition:all .2s;font-family:var(--sans)}
+.ca-btn:hover{border-color:var(--border-teal);background:var(--teal-glow)}
+.ca-btn-icon{font-size:24px}
+.ca-btn-label{font-size:13px;font-weight:500;color:var(--white)}
+.ca-btn-sub{font-size:11px;color:var(--muted);text-align:center}
+.ca-btn.primary{background:var(--teal);border-color:var(--teal)}
+.ca-btn.primary .ca-btn-label{color:var(--black)}
+.ca-btn.primary .ca-btn-sub{color:rgba(10,10,15,.7)}
+.ca-btn.primary:hover{background:#22d48e}
+
+/* VERIFICATION */
+.verify-card{background:var(--card2);border:1px solid var(--border);border-radius:14px;padding:22px 24px;margin-bottom:28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.vc-icon{font-size:28px;flex-shrink:0}
+.vc-text{flex:1}
+.vc-title{font-size:14px;font-weight:500;color:var(--white);margin-bottom:3px}
+.vc-code{font-family:var(--mono);font-size:13px;color:var(--teal);letter-spacing:.06em}
+.vc-note{font-size:11px;color:var(--muted);margin-top:3px}
+.copy-code-btn{font-size:12px;font-weight:500;color:var(--teal);padding:7px 16px;border-radius:8px;border:1px solid var(--border-teal);background:var(--teal-glow);cursor:pointer;transition:all .2s;font-family:var(--sans);white-space:nowrap}
+.copy-code-btn:hover{background:rgba(29,184,122,.2)}
+
+/* SHARE SECTION */
+.share-section{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:28px}
+.ss-title{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--white);letter-spacing:-.015em;margin-bottom:6px}
+.ss-sub{font-size:13px;color:var(--muted);font-weight:300;margin-bottom:20px}
+.share-btns{display:flex;gap:10px;flex-wrap:wrap}
+.sh-btn{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;padding:10px 20px;border-radius:9px;border:1px solid var(--border);background:transparent;cursor:pointer;transition:all .2s;text-decoration:none;color:var(--white);font-family:var(--sans)}
+.sh-btn:hover{border-color:var(--border-teal);background:var(--teal-glow);color:var(--teal)}
+.sh-btn.linkedin{background:rgba(0,119,181,.15);border-color:rgba(0,119,181,.4);color:#5B9EC9}
+.sh-btn.linkedin:hover{background:rgba(0,119,181,.25)}
+
+/* WHAT NEXT */
+.next-card{background:linear-gradient(135deg,#080E0B,#0C1810);border:2px solid var(--border-teal);border-radius:18px;padding:32px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.nc-title{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--white);letter-spacing:-.02em;margin-bottom:6px}
+.nc-title em{color:var(--teal);font-style:italic}
+.nc-sub{font-size:13px;color:var(--muted);line-height:1.65;font-weight:300}
+.nc-sub strong{color:var(--white);font-weight:500}
+.cal-btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:var(--black);font-size:13px;font-weight:500;padding:12px 24px;border-radius:9px;text-decoration:none;white-space:nowrap;transition:all .2s;border:none;cursor:pointer;font-family:var(--sans)}
+.cal-btn:hover{background:#22d48e;transform:translateY(-1px)}
+
+/* Confetti */
+.confetti-piece{position:fixed;border-radius:2px;pointer-events:none;z-index:9998;animation:cfall 2.5s ease forwards}
+@keyframes cfall{0%{opacity:1;transform:translateY(-20px) rotate(0deg)}100%{opacity:0;transform:translateY(105vh) rotate(720deg)}}
+
+@media print{nav,.cert-actions,.verify-card,.share-section,.next-card{display:none!important}.page{padding:0}.cert-wrapper{border:none;box-shadow:none;padding:0}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="gunjan_website_final.html" class="nav-logo">
+    <div class="nav-av">GM</div>
+    <div><div class="nav-name">Gunjan Mathur</div><div class="nav-sub">AI-Powered Business Builder</div></div>
+  </a>
+  <a href="gunjan_course_reader.html" class="nav-back">← Back to Course</a>
+</nav>
+
+<div class="page">
+
+  <div class="celebration">
+    <span class="cel-trophy">🏆</span>
+    <h1 class="cel-h1">Your certificate is <em>ready!</em></h1>
+    <p class="cel-sub">You've completed <strong>AI Business OS — Complete Course</strong>. Download your certificate, share it on LinkedIn, and start implementing.</p>
+  </div>
+
+  <!-- Certificate Canvas -->
+  <div class="cert-wrapper">
+    <canvas id="certCanvas"></canvas>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="cert-actions">
+    <button class="ca-btn primary" onclick="downloadCert()">
+      <span class="ca-btn-icon">⬇</span>
+      <span class="ca-btn-label">Download PDF</span>
+      <span class="ca-btn-sub">High-quality print ready</span>
+    </button>
+    <button class="ca-btn" onclick="window.print()">
+      <span class="ca-btn-icon">🖨</span>
+      <span class="ca-btn-label">Print Certificate</span>
+      <span class="ca-btn-sub">A4 landscape format</span>
+    </button>
+    <button class="ca-btn" onclick="shareLinkedIn()">
+      <span class="ca-btn-icon">💼</span>
+      <span class="ca-btn-label">Add to LinkedIn</span>
+      <span class="ca-btn-sub">Share your achievement</span>
+    </button>
+  </div>
+
+  <!-- Verification -->
+  <div class="verify-card">
+    <span class="vc-icon">🔐</span>
+    <div class="vc-text">
+      <div class="vc-title">Certificate Verification Code</div>
+      <div class="vc-code" id="vcCode">Generating…</div>
+      <div class="vc-note">This unique code verifies the authenticity of your certificate. Share it with employers or clients to confirm completion.</div>
+    </div>
+    <button class="copy-code-btn" onclick="copyCode()">Copy Code</button>
+  </div>
+
+  <!-- Share -->
+  <div class="share-section">
+    <div class="ss-title">Share your achievement</div>
+    <p class="ss-sub">Let your network know you've completed the course and built real AI automation systems.</p>
+    <div class="share-btns">
+      <button class="sh-btn linkedin" onclick="shareLinkedIn()">💼 Add to LinkedIn Profile</button>
+      <button class="sh-btn" onclick="shareWhatsApp()">💬 Share on WhatsApp</button>
+      <button class="sh-btn" onclick="copyShareText()">📋 Copy share message</button>
+    </div>
+  </div>
+
+  <!-- What Next -->
+  <div class="next-card">
+    <div>
+      <div class="nc-title">Ready to go <em>deeper?</em></div>
+      <p class="nc-sub">Book a free 30-min call with Gunjan. He'll review which of the 6 automations you should build first for your specific business — and help you get it live this week. <strong>Free, no obligation.</strong></p>
+    </div>
+    <a href="https://calendly.com/gunjanmathur/30min" target="_blank" class="cal-btn">Book Free Call →</a>
+  </div>
+
+</div>
+
+<script>
+/* ════════════ LOAD USER ════════════ */
+let user = {};
+let verifyCode = '';
+
+window.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('gm_course_user');
+  if (saved) {
+    user = JSON.parse(saved);
+  } else {
+    // Demo mode
+    user = { name: 'Gunjan Mathur', email: 'demo@coderlab.in', completedDate: new Date().toISOString() };
+  }
+
+  // Generate verification code
+  verifyCode = generateCode(user.name, user.email);
+  document.getElementById('vcCode').textContent = verifyCode;
+
+  // Wait for fonts, then draw
+  document.fonts.ready.then(() => {
+    drawCertificate();
+    shootConfetti();
+  });
+});
+
+/* ════════════ VERIFICATION CODE ════════════ */
+function generateCode(name, email) {
+  const str  = (name + email + 'GMAI2025').toUpperCase();
+  let hash   = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = ((hash << 5) - hash) + str.charCodeAt(i);
+    hash |= 0;
+  }
+  const abs = Math.abs(hash).toString(16).toUpperCase().padStart(8,'0');
+  return 'GMAI-' + abs.slice(0,4) + '-' + abs.slice(4,8);
+}
+
+/* ════════════ DRAW CERTIFICATE ════════════ */
+function drawCertificate() {
+  const canvas = document.getElementById('certCanvas');
+  const dpr    = window.devicePixelRatio || 1;
+  const W_CSS  = canvas.parentElement.clientWidth - 48;
+  const H_CSS  = Math.round(W_CSS * 0.707); // A4 landscape ratio
+
+  canvas.width  = W_CSS * dpr;
+  canvas.height = H_CSS * dpr;
+  canvas.style.width  = W_CSS + 'px';
+  canvas.style.height = H_CSS + 'px';
+
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+  const W = W_CSS, H = H_CSS;
+
+  /* ── Background ── */
+  ctx.fillStyle = '#050B08';
+  ctx.fillRect(0, 0, W, H);
+
+  // Subtle grid pattern
+  ctx.strokeStyle = 'rgba(29,184,122,0.04)';
+  ctx.lineWidth = 0.5;
+  const gridSz = 36;
+  for (let x = 0; x <= W; x += gridSz) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+  for (let y = 0; y <= H; y += gridSz) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+
+  /* ── Glow ── */
+  const g1 = ctx.createRadialGradient(W*.5, H*.35, 0, W*.5, H*.35, W*.5);
+  g1.addColorStop(0, 'rgba(29,184,122,0.1)');
+  g1.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g1;
+  ctx.fillRect(0, 0, W, H);
+
+  const g2 = ctx.createRadialGradient(W*.15, H*.8, 0, W*.15, H*.8, W*.25);
+  g2.addColorStop(0, 'rgba(240,165,0,0.06)');
+  g2.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g2;
+  ctx.fillRect(0, 0, W, H);
+
+  /* ── Outer border ── */
+  ctx.strokeStyle = 'rgba(29,184,122,0.35)';
+  ctx.lineWidth   = 1.5;
+  roundRect(ctx, 20, 20, W-40, H-40, 16);
+  ctx.stroke();
+
+  /* ── Inner border ── */
+  ctx.strokeStyle = 'rgba(29,184,122,0.12)';
+  ctx.lineWidth   = 0.75;
+  roundRect(ctx, 32, 32, W-64, H-64, 10);
+  ctx.stroke();
+
+  /* ── Corner ornaments ── */
+  drawCorner(ctx, 26, 26, 1, 1);
+  drawCorner(ctx, W-26, 26, -1, 1);
+  drawCorner(ctx, 26, H-26, 1, -1);
+  drawCorner(ctx, W-26, H-26, -1, -1);
+
+  /* ── TOP: Logo + course name ── */
+  const scl = W / 900; // scale factor
+
+  // Circular logo
+  ctx.beginPath();
+  ctx.arc(W/2, 68*scl, 22*scl, 0, Math.PI*2);
+  ctx.fillStyle = 'rgba(29,184,122,0.15)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(29,184,122,0.5)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.font = `700 ${13*scl}px 'Playfair Display', Georgia, serif`;
+  ctx.fillStyle = '#1DB87A';
+  ctx.textAlign = 'center';
+  ctx.fillText('GM', W/2, (68 + 5)*scl);
+
+  // "Gunjan Mathur" brand
+  ctx.font = `500 ${11*scl}px 'DM Mono', monospace`;
+  ctx.fillStyle = 'rgba(29,184,122,0.6)';
+  ctx.letterSpacing = '0.1em';
+  ctx.fillText('GUNJAN MATHUR · CODERLAB SERVICES', W/2, 104*scl);
+
+  // Decorative line
+  ctx.beginPath();
+  ctx.moveTo(W*0.3, 116*scl); ctx.lineTo(W*0.7, 116*scl);
+  ctx.strokeStyle = 'rgba(29,184,122,0.2)'; ctx.lineWidth = 0.75; ctx.stroke();
+
+  /* ── "Certificate of Completion" ── */
+  ctx.font = `400 italic ${14*scl}px 'Playfair Display', Georgia, serif`;
+  ctx.fillStyle = 'rgba(245,244,239,0.5)';
+  ctx.fillText('Certificate of Completion', W/2, 148*scl);
+
+  /* ── Course title ── */
+  ctx.font = `900 ${30*scl}px 'Playfair Display', Georgia, serif`;
+  ctx.fillStyle = '#F5F4EF';
+  ctx.fillText('AI Business OS', W/2, 196*scl);
+  ctx.font = `700 italic ${16*scl}px 'Playfair Display', Georgia, serif`;
+  ctx.fillStyle = '#1DB87A';
+  ctx.fillText('Complete Course', W/2, 224*scl);
+
+  /* ── "This certifies that" ── */
+  ctx.font = `300 ${10*scl}px 'DM Sans', sans-serif`;
+  ctx.fillStyle = 'rgba(122,122,138,0.8)';
+  ctx.fillText('THIS CERTIFIES THAT', W/2, 262*scl);
+
+  /* ── Recipient Name ── */
+  const name = user.name || 'Valued Student';
+  ctx.font = `700 ${clamp(26, name.length > 20 ? 28 : 36, 42)*scl}px 'Playfair Display', Georgia, serif`;
+  ctx.fillStyle = '#1DB87A';
+  ctx.fillText(name, W/2, 312*scl);
+
+  // Name underline
+  const nameW = ctx.measureText(name).width;
+  ctx.beginPath();
+  ctx.moveTo(W/2 - nameW/2, 320*scl);
+  ctx.lineTo(W/2 + nameW/2, 320*scl);
+  ctx.strokeStyle = 'rgba(29,184,122,0.3)'; ctx.lineWidth = 1; ctx.stroke();
+
+  /* ── "has successfully completed" ── */
+  ctx.font = `300 ${11*scl}px 'DM Sans', sans-serif`;
+  ctx.fillStyle = 'rgba(122,122,138,0.8)';
+  ctx.fillText('has successfully completed all 6 modules of', W/2, 346*scl);
+
+  ctx.font = `500 ${12*scl}px 'DM Sans', sans-serif`;
+  ctx.fillStyle = 'rgba(245,244,239,0.7)';
+  ctx.fillText('AI Business OS — The Complete Automation Course for Indian SMEs', W/2, 366*scl);
+
+  /* ── Stats row ── */
+  const statY = 406*scl;
+  const stats = [
+    { icon:'🎬', val:'6', lbl:'Modules' },
+    { icon:'⏱', val:'4+', lbl:'Hours' },
+    { icon:'📝', val:'6/6', lbl:'Quizzes' },
+    { icon:'⚡', val:'18', lbl:'Templates' }
+  ];
+  const statSpacing = 120*scl;
+  const statStartX  = W/2 - (stats.length-1)/2 * statSpacing;
+  stats.forEach((s, i) => {
+    const x = statStartX + i * statSpacing;
+    // Pill background
+    ctx.beginPath();
+    roundRect(ctx, x - 44*scl, statY - 22*scl, 88*scl, 46*scl, 8*scl);
+    ctx.fillStyle = 'rgba(29,184,122,0.07)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(29,184,122,0.15)';
+    ctx.lineWidth = 0.75;
+    ctx.stroke();
+
+    ctx.font = `700 ${16*scl}px 'Playfair Display', serif`;
+    ctx.fillStyle = '#F5F4EF';
+    ctx.textAlign = 'center';
+    ctx.fillText(s.val, x, statY + 4*scl);
+    ctx.font = `400 ${9*scl}px 'DM Mono', monospace`;
+    ctx.fillStyle = 'rgba(122,122,138,0.8)';
+    ctx.fillText(s.lbl.toUpperCase(), x, statY + 18*scl);
+  });
+  ctx.textAlign = 'center';
+
+  /* ── Bottom divider ── */
+  ctx.beginPath();
+  ctx.moveTo(W*0.25, 466*scl); ctx.lineTo(W*0.75, 466*scl);
+  ctx.strokeStyle = 'rgba(29,184,122,0.15)'; ctx.lineWidth = 0.75; ctx.stroke();
+
+  /* ── Signatures row ── */
+  const sigY = 510*scl;
+
+  // Left: Date
+  const completedDate = user.completedDate ? new Date(user.completedDate) : new Date();
+  const dateStr = completedDate.toLocaleDateString('en-IN', { day:'2-digit', month:'long', year:'numeric' });
+  ctx.font = `700 ${12*scl}px 'Playfair Display', serif`;
+  ctx.fillStyle = '#F5F4EF';
+  ctx.textAlign = 'center';
+  ctx.fillText(dateStr, W*0.22, sigY);
+  ctx.beginPath();
+  ctx.moveTo(W*0.22 - 60*scl, sigY+8*scl); ctx.lineTo(W*0.22 + 60*scl, sigY+8*scl);
+  ctx.strokeStyle = 'rgba(245,244,239,0.15)'; ctx.lineWidth = 0.75; ctx.stroke();
+  ctx.font = `400 ${9*scl}px 'DM Mono', monospace`;
+  ctx.fillStyle = 'rgba(122,122,138,0.6)';
+  ctx.fillText('DATE OF COMPLETION', W*0.22, sigY + 20*scl);
+
+  // Center: Seal
+  const sealX = W/2, sealY = sigY - 16*scl, sealR = 28*scl;
+  ctx.beginPath(); ctx.arc(sealX, sealY, sealR, 0, Math.PI*2);
+  ctx.fillStyle = 'rgba(29,184,122,0.12)'; ctx.fill();
+  ctx.strokeStyle = '#1DB87A'; ctx.lineWidth = 2; ctx.stroke();
+  // Inner ring
+  ctx.beginPath(); ctx.arc(sealX, sealY, sealR*0.78, 0, Math.PI*2);
+  ctx.strokeStyle = 'rgba(29,184,122,0.4)'; ctx.lineWidth = 0.75; ctx.stroke();
+  // Trophy emoji in seal
+  ctx.font = `${16*scl}px serif`;
+  ctx.textAlign = 'center';
+  ctx.fillText('🏆', sealX, sealY + 6*scl);
+  // "VERIFIED" around seal
+  ctx.font = `600 ${8*scl}px 'DM Mono', monospace`;
+  ctx.fillStyle = 'rgba(29,184,122,0.7)';
+  drawArcText(ctx, 'VERIFIED · CODERLAB SERVICES', sealX, sealY, sealR + 8*scl, -Math.PI*0.75, Math.PI*0.75);
+
+  // Right: Instructor signature
+  ctx.font = `700 italic ${14*scl}px 'Playfair Display', serif`;
+  ctx.fillStyle = '#1DB87A';
+  ctx.textAlign = 'center';
+  ctx.fillText('Gunjan Mathur', W*0.78, sigY);
+  ctx.beginPath();
+  ctx.moveTo(W*0.78 - 60*scl, sigY+8*scl); ctx.lineTo(W*0.78 + 60*scl, sigY+8*scl);
+  ctx.strokeStyle = 'rgba(29,184,122,0.3)'; ctx.lineWidth = 0.75; ctx.stroke();
+  ctx.font = `400 ${9*scl}px 'DM Mono', monospace`;
+  ctx.fillStyle = 'rgba(122,122,138,0.6)';
+  ctx.textAlign = 'center';
+  ctx.fillText('INSTRUCTOR · CODERLAB SERVICES', W*0.78, sigY + 20*scl);
+
+  /* ── Verify code at bottom ── */
+  ctx.font = `400 ${9*scl}px 'DM Mono', monospace`;
+  ctx.fillStyle = 'rgba(122,122,138,0.4)';
+  ctx.textAlign = 'center';
+  ctx.fillText('Verification: ' + verifyCode + '  ·  gunjanmathur.in/verify', W/2, H - 30*scl);
+
+  // Save for download
+  canvas._dataURL = canvas.toDataURL('image/png', 1.0);
+}
+
+/* ════════════ HELPERS ════════════ */
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.lineTo(x+w-r,y); ctx.arcTo(x+w,y,x+w,y+r,r);
+  ctx.lineTo(x+w,y+h-r); ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
+  ctx.lineTo(x+r,y+h); ctx.arcTo(x,y+h,x,y+h-r,r);
+  ctx.lineTo(x,y+r); ctx.arcTo(x,y,x+r,y,r);
+  ctx.closePath();
+}
+
+function drawCorner(ctx, x, y, dx, dy) {
+  const s = 18;
+  ctx.beginPath();
+  ctx.moveTo(x + dx*s, y);
+  ctx.lineTo(x, y);
+  ctx.lineTo(x, y + dy*s);
+  ctx.strokeStyle = 'rgba(29,184,122,0.5)';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(x, y, 3, 0, Math.PI*2);
+  ctx.fillStyle = '#1DB87A';
+  ctx.fill();
+}
+
+function drawArcText(ctx, text, cx, cy, r, startAngle, endAngle) {
+  const totalAngle = endAngle - startAngle;
+  const chars = text.split('');
+  const anglePerChar = totalAngle / chars.length;
+  chars.forEach((ch, i) => {
+    const angle = startAngle + anglePerChar * i;
+    ctx.save();
+    ctx.translate(cx + r * Math.cos(angle), cy + r * Math.sin(angle));
+    ctx.rotate(angle + Math.PI/2);
+    ctx.fillText(ch, 0, 0);
+    ctx.restore();
+  });
+}
+
+function clamp(min, val, max) { return Math.max(min, Math.min(max, val)); }
+
+/* ════════════ ACTIONS ════════════ */
+function downloadCert() {
+  const canvas = document.getElementById('certCanvas');
+  const link   = document.createElement('a');
+  link.download = `AI_Business_OS_Certificate_${(user.name||'Student').replace(/\s+/g,'_')}.png`;
+  link.href     = canvas.toDataURL('image/png', 1.0);
+  link.click();
+}
+
+function copyCode() {
+  navigator.clipboard.writeText(verifyCode).then(() => {
+    const btn = document.querySelector('.copy-code-btn');
+    if (btn) { btn.textContent = '✓ Copied!'; setTimeout(() => btn.textContent = 'Copy Code', 1800); }
+  });
+}
+
+function copyShareText() {
+  const text = `🏆 Just completed the AI Business OS course by @GunjanMathur!\n\nLearned how to automate lead capture, invoicing, reporting, client onboarding and team operations for my business — using tools under ₹5,000/month.\n\nVerification: ${verifyCode}\n\nHighly recommend for any Indian SME founder. Check it out 👇\ngunjanmathur.in`;
+  navigator.clipboard.writeText(text).then(() => alert('Share text copied! Paste it on LinkedIn or WhatsApp.'));
+}
+
+function shareLinkedIn() {
+  const url  = encodeURIComponent('https://gunjanmathur.in/course');
+  const name = encodeURIComponent('AI Business OS — Complete Course');
+  const org  = encodeURIComponent('Coderlab Services');
+  window.open(`https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=${name}&organizationName=${org}&issueYear=${new Date().getFullYear()}&issueMonth=${new Date().getMonth()+1}&certUrl=${url}&certId=${verifyCode}`, '_blank');
+}
+
+function shareWhatsApp() {
+  const text = `🏆 I just completed AI Business OS course by Gunjan Mathur!\n\n6 modules on automating your business operations using AI. Saved 10+ hours/week already.\n\nVerification: ${verifyCode}\nCheck it out: gunjanmathur.in/course`;
+  window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+}
+
+/* ════════════ CONFETTI ════════════ */
+function shootConfetti() {
+  const cols = ['#1DB87A','#F0A500','#4A8EDB','#8B7FE8','#F5F4EF'];
+  for (let i = 0; i < 80; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    const col = cols[Math.floor(Math.random()*cols.length)];
+    const size = 6 + Math.random()*10;
+    p.style.cssText = `left:${5+Math.random()*90}%;top:${-5+Math.random()*10}%;background:${col};width:${size}px;height:${size}px;animation-delay:${Math.random()*1}s;animation-duration:${2+Math.random()*1.5}s;border-radius:${Math.random()>.5?'50%':'2px'}`;
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 4000);
+  }
+}
+
+window.addEventListener('resize', () => {
+  document.fonts.ready.then(() => drawCertificate());
+});
+</script>
+</body>
+</html>

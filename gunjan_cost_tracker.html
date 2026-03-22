@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cost of Manual Work Tracker — Gunjan Mathur</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0A0A0F;--dark:#111118;--card:#16161F;--card2:#1C1C27;
+  --teal:#1DB87A;--teal-dim:#0F6E4A;--teal-glow:rgba(29,184,122,.12);
+  --amber:#F0A500;--amber-dim:rgba(240,165,0,.14);
+  --red:#E55555;--red-dim:rgba(229,85,85,.13);
+  --white:#F5F4EF;--muted:#7A7A8A;
+  --border:rgba(255,255,255,.07);--border-teal:rgba(29,184,122,.25);
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:var(--sans);
+  font-size:15px;line-height:1.65;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:.4}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--dark)}
+::-webkit-scrollbar-thumb{background:var(--teal-dim);border-radius:2px}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;background:rgba(10,10,15,.92);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-av{width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal-dim),var(--teal));
+  border:2px solid var(--border-teal);display:flex;align-items:center;
+  justify-content:center;font-family:var(--serif);font-size:12px;
+  font-weight:700;color:var(--black);flex-shrink:0}
+.nav-name{font-family:var(--serif);font-size:16px;font-weight:700;
+  color:var(--white);letter-spacing:-.02em;line-height:1}
+.nav-sub{font-family:var(--mono);font-size:9px;color:var(--teal);
+  letter-spacing:.07em;text-transform:uppercase;opacity:.8;margin-top:2px}
+.nav-back{font-size:13px;font-weight:500;color:var(--muted);
+  text-decoration:none;transition:color .2s}
+.nav-back:hover{color:var(--white)}
+
+/* ── PAGE ── */
+.page{max-width:960px;margin:0 auto;padding:88px 24px 80px}
+
+/* ── HEADER ── */
+.hero{text-align:center;margin-bottom:44px}
+.hero-eye{display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:11px;color:var(--teal);
+  letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;
+  border-radius:100px;border:1px solid var(--border-teal);
+  background:var(--teal-glow);margin-bottom:18px}
+.hero-eye::before{content:'';width:6px;height:6px;border-radius:50%;
+  background:var(--teal);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+.hero h1{font-family:var(--serif);font-size:clamp(30px,4.5vw,52px);
+  font-weight:900;color:var(--white);line-height:1.05;
+  letter-spacing:-.03em;margin-bottom:14px}
+.hero h1 em{color:var(--red);font-style:italic}
+.hero p{font-size:15px;color:var(--muted);max-width:520px;margin:0 auto 22px;
+  line-height:1.75;font-weight:300}
+.hero p strong{color:var(--white);font-weight:500}
+.hero-meta{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.hm-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.hm-item::before{content:'✓';color:var(--teal);font-weight:700;font-size:11px}
+
+/* ── STICKY COST TICKER ── */
+.ticker{
+  position:sticky;top:64px;z-index:100;
+  background:rgba(10,10,15,.95);backdrop-filter:blur(20px);
+  border-bottom:2px solid rgba(229,85,85,.3);
+  padding:14px 24px;margin-bottom:28px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+  border-radius:0;
+}
+.ticker-item{text-align:center;padding:0 16px;border-right:1px solid var(--border)}
+.ticker-item:last-child{border-right:none}
+.ticker-label{font-family:var(--mono);font-size:9px;color:var(--muted);
+  letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.ticker-val{font-family:var(--serif);font-size:22px;font-weight:700;
+  line-height:1;transition:color .4s}
+.ticker-sub{font-size:10px;color:var(--muted);margin-top:2px;font-weight:300}
+.t-red{color:var(--red)}
+.t-amber{color:var(--amber)}
+.t-teal{color:var(--teal)}
+
+/* ── SETUP ROW ── */
+.setup-card{background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:24px;margin-bottom:24px}
+.setup-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.sf-label{display:block;font-size:11px;font-weight:500;color:var(--muted);
+  font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.sf-input,.sf-select{
+  width:100%;background:var(--card2);border:1px solid var(--border);
+  border-radius:9px;padding:11px 14px;font-family:var(--sans);
+  font-size:14px;color:var(--white);outline:none;
+  transition:border-color .2s}
+.sf-input:focus,.sf-select:focus{border-color:var(--border-teal)}
+.sf-input::placeholder{color:var(--muted)}
+.sf-select{appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237A7A8A' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;padding-right:28px}
+.sf-select option{background:var(--card2);color:var(--white)}
+.setup-hint{font-size:11px;color:var(--muted);margin-top:6px;font-weight:300}
+
+/* ── TASK ROWS ── */
+.tasks-header{display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:12px}
+.tasks-title{font-family:var(--serif);font-size:18px;font-weight:700;
+  color:var(--white);letter-spacing:-.015em}
+.tasks-title em{color:var(--red);font-style:italic}
+.add-btn{display:inline-flex;align-items:center;gap:7px;
+  font-size:13px;font-weight:500;color:var(--teal);
+  padding:8px 16px;border-radius:8px;border:1px solid var(--border-teal);
+  background:var(--teal-glow);cursor:pointer;transition:all .2s;
+  font-family:var(--sans)}
+.add-btn:hover{background:rgba(29,184,122,.2)}
+
+/* column headers */
+.col-headers{
+  display:grid;gap:10px;padding:0 16px 8px;
+  font-family:var(--mono);font-size:10px;color:var(--muted);
+  letter-spacing:.06em;text-transform:uppercase;
+  border-bottom:1px solid var(--border);margin-bottom:8px;
+}
+.col-headers.has-del{grid-template-columns:2fr 120px 100px 80px 100px 28px}
+.col-headers.no-del{grid-template-columns:2fr 120px 100px 80px 100px}
+
+/* task row */
+.task-row{
+  display:grid;gap:10px;align-items:center;
+  padding:12px 16px;background:var(--card);
+  border:1px solid var(--border);border-radius:12px;
+  margin-bottom:8px;transition:border-color .3s;
+  animation:rowIn .3s ease;
+}
+.task-row.has-del{grid-template-columns:2fr 120px 100px 80px 100px 28px}
+.task-row.no-del{grid-template-columns:2fr 120px 100px 80px 100px}
+@keyframes rowIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.task-row:hover{border-color:rgba(255,255,255,.12)}
+.task-row.expensive{border-color:rgba(229,85,85,.3);
+  background:linear-gradient(135deg,rgba(229,85,85,.04),var(--card))}
+
+.ti{/* task input */
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:8px;padding:9px 12px;font-family:var(--sans);
+  font-size:13px;color:var(--white);outline:none;width:100%;
+  transition:border-color .2s}
+.ti:focus{border-color:var(--border-teal)}
+.ti::placeholder{color:var(--muted);font-size:12px}
+.ti.sel{appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237A7A8A' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;
+  padding-right:26px}
+.ti.sel option{background:var(--card2)}
+
+/* cost display inside row */
+.row-cost{
+  font-family:var(--serif);font-size:15px;font-weight:700;
+  color:var(--muted);text-align:right;transition:color .4s;
+}
+.row-cost.has-cost{color:var(--red)}
+
+/* delete btn */
+.del-btn{width:28px;height:28px;border-radius:7px;
+  background:rgba(229,85,85,.1);border:1px solid rgba(229,85,85,.2);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .2s;font-size:13px;flex-shrink:0}
+.del-btn:hover{background:rgba(229,85,85,.25);border-color:rgba(229,85,85,.4)}
+
+/* automatable badge */
+.auto-badge{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:10px;font-family:var(--mono);padding:3px 8px;
+  border-radius:100px;border:1px solid;white-space:nowrap;
+}
+.ab-yes{background:var(--teal-glow);color:var(--teal);border-color:var(--border-teal)}
+.ab-partial{background:var(--amber-dim);color:var(--amber);border-color:rgba(240,165,0,.28)}
+.ab-no{background:rgba(255,255,255,.04);color:var(--muted);border-color:var(--border)}
+
+/* add row from templates */
+.template-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.tmpl-chip{font-size:11px;padding:5px 12px;border-radius:100px;cursor:pointer;
+  border:1px solid var(--border);background:rgba(255,255,255,.03);
+  color:var(--muted);transition:all .18s;font-family:var(--mono)}
+.tmpl-chip:hover{border-color:var(--border-teal);color:var(--teal);background:var(--teal-glow)}
+
+/* ── SUMMARY SECTION ── */
+.summary{margin-top:32px;display:none}
+.summary.visible{display:block;animation:fadeUp .4s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* The big red number */
+.shock-card{
+  background:linear-gradient(135deg,#180808,#200A0A);
+  border:2px solid rgba(229,85,85,.35);border-radius:22px;
+  padding:44px;text-align:center;margin-bottom:20px;
+  position:relative;overflow:hidden;
+}
+.shock-card::before{content:'';position:absolute;top:-80px;left:50%;
+  transform:translateX(-50%);width:400px;height:240px;
+  background:radial-gradient(ellipse,rgba(229,85,85,.1),transparent 65%);
+  pointer-events:none}
+.shock-eye{font-family:var(--mono);font-size:10px;color:rgba(229,85,85,.7);
+  letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.shock-amount{font-family:var(--serif);font-size:clamp(48px,8vw,88px);
+  font-weight:900;color:var(--red);letter-spacing:-.04em;line-height:1;
+  margin-bottom:8px}
+.shock-period{font-size:16px;color:rgba(229,85,85,.6);font-family:var(--mono);
+  letter-spacing:.06em;margin-bottom:16px}
+.shock-sub{font-size:15px;color:var(--muted);max-width:520px;margin:0 auto;
+  line-height:1.7;font-weight:300}
+.shock-sub strong{color:var(--white);font-weight:500}
+
+/* breakdown grid */
+.breakdown-grid{display:grid;grid-template-columns:repeat(3,1fr);
+  gap:12px;margin-bottom:20px}
+.bk-card{background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:20px;text-align:center;transition:border-color .3s}
+.bk-card:hover{border-color:var(--border-teal)}
+.bk-icon{font-size:22px;margin-bottom:8px}
+.bk-val{font-family:var(--serif);font-size:24px;font-weight:700;
+  line-height:1;margin-bottom:4px}
+.bk-label{font-size:11px;color:var(--muted);font-weight:300;line-height:1.4}
+
+/* task breakdown table */
+.breakdown-table{background:var(--card);border:1px solid var(--border);
+  border-radius:14px;overflow:hidden;margin-bottom:20px}
+.bt-header{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 80px;
+  padding:12px 20px;border-bottom:1px solid var(--border);
+  font-family:var(--mono);font-size:10px;color:var(--muted);
+  letter-spacing:.06em;text-transform:uppercase;gap:8px}
+.bt-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 80px;
+  padding:13px 20px;border-bottom:1px solid rgba(255,255,255,.04);
+  align-items:center;gap:8px;transition:background .2s}
+.bt-row:hover{background:rgba(255,255,255,.02)}
+.bt-row:last-child{border-bottom:none}
+.bt-task{font-size:13px;font-weight:500;color:var(--white)}
+.bt-hrs{font-size:13px;color:var(--muted);font-family:var(--mono)}
+.bt-monthly{font-size:14px;font-weight:700;color:var(--red);font-family:var(--serif)}
+.bt-annual{font-size:12px;color:rgba(229,85,85,.6);font-family:var(--mono)}
+
+/* automation savings */
+.auto-card{
+  background:linear-gradient(135deg,#080E0B,#0C1810);
+  border:1px solid var(--border-teal);border-radius:18px;
+  padding:32px;margin-bottom:20px;
+}
+.ac-header{display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:20px;flex-wrap:wrap;gap:12px}
+.ac-title{font-family:var(--serif);font-size:20px;font-weight:700;
+  color:var(--white);letter-spacing:-.02em}
+.ac-title em{color:var(--teal);font-style:italic}
+.ac-savings-badge{
+  background:var(--teal-glow);border:1px solid var(--border-teal);
+  border-radius:10px;padding:10px 18px;text-align:center;
+}
+.asb-val{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--teal);line-height:1}
+.asb-lbl{font-size:10px;color:rgba(29,184,122,.7);font-family:var(--mono);
+  letter-spacing:.05em;margin-top:2px}
+.auto-rows{display:flex;flex-direction:column;gap:10px}
+.auto-row{background:var(--card2);border-radius:11px;padding:14px 16px;
+  display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center}
+.ar-task{font-size:13px;font-weight:500;color:var(--white);margin-bottom:3px}
+.ar-how{font-size:12px;color:var(--muted);line-height:1.5;font-weight:300}
+.ar-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.ar-tag{font-size:10px;padding:2px 8px;border-radius:100px;
+  font-family:var(--mono);border:1px solid}
+.art-tool{background:var(--teal-glow);color:var(--teal);border-color:var(--border-teal)}
+.art-saves{background:var(--amber-dim);color:var(--amber);border-color:rgba(240,165,0,.28)}
+.art-effort{background:rgba(255,255,255,.05);color:var(--muted);border-color:var(--border)}
+.ar-right{text-align:right;flex-shrink:0}
+.ar-saving{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--teal);line-height:1}
+.ar-saving-lbl{font-size:10px;color:rgba(29,184,122,.6);font-family:var(--mono);margin-top:2px}
+
+/* AI report section */
+.ai-report{background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:28px;margin-bottom:20px}
+.air-title{font-family:var(--serif);font-size:18px;font-weight:700;
+  color:var(--white);letter-spacing:-.015em;margin-bottom:16px;
+  display:flex;align-items:center;gap:10px}
+.air-spinner{width:16px;height:16px;border-radius:50%;
+  border:2px solid var(--border);border-top-color:var(--teal);
+  animation:spin 1s linear infinite;display:none}
+.air-spinner.active{display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+.air-body{font-size:14px;color:var(--muted);line-height:1.8;font-weight:300;
+  min-height:40px}
+.air-body strong{color:var(--white);font-weight:500}
+.air-body p{margin-bottom:10px}
+.air-body p:last-child{margin-bottom:0}
+
+/* action buttons */
+.action-row{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.act-btn{display:inline-flex;align-items:center;gap:7px;
+  font-size:12px;font-weight:500;color:var(--muted);
+  padding:9px 18px;border-radius:8px;border:1px solid var(--border);
+  background:transparent;cursor:pointer;transition:all .2s;
+  text-decoration:none;font-family:var(--sans)}
+.act-btn:hover{border-color:var(--border-teal);color:var(--teal)}
+.act-btn.primary{background:var(--teal);color:var(--black);border-color:var(--teal)}
+.act-btn.primary:hover{background:#22d48e;color:var(--black)}
+
+/* progress bar comparison */
+.compare-section{background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:26px;margin-bottom:20px}
+.cs-title{font-family:var(--serif);font-size:17px;font-weight:700;
+  color:var(--white);letter-spacing:-.015em;margin-bottom:18px}
+.compare-row{margin-bottom:14px}
+.cr-top{display:flex;justify-content:space-between;align-items:center;
+  margin-bottom:6px}
+.cr-label{font-size:13px;font-weight:500;color:var(--white)}
+.cr-val{font-family:var(--serif);font-size:14px;font-weight:700}
+.cr-bar{height:8px;background:var(--border);border-radius:4px;overflow:hidden}
+.cr-fill{height:100%;border-radius:4px;transition:width 1.2s ease}
+
+/* CTA */
+.cta-card{
+  background:linear-gradient(135deg,#080E0B,#0C1810);
+  border:2px solid var(--border-teal);border-radius:22px;
+  padding:40px;text-align:center;position:relative;overflow:hidden;
+}
+.cta-card::before{content:'';position:absolute;top:-80px;left:50%;
+  transform:translateX(-50%);width:400px;height:240px;
+  background:radial-gradient(ellipse,rgba(29,184,122,.1),transparent 65%);
+  pointer-events:none}
+.cta-eye{font-family:var(--mono);font-size:10px;color:var(--teal);
+  letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+.cta-h2{font-family:var(--serif);font-size:clamp(22px,3vw,34px);
+  font-weight:700;color:var(--white);line-height:1.15;
+  letter-spacing:-.025em;margin-bottom:12px}
+.cta-h2 em{color:var(--teal);font-style:italic}
+.cta-p{font-size:14px;color:var(--muted);line-height:1.75;
+  max-width:480px;margin:0 auto 24px;font-weight:300}
+.cta-p strong{color:var(--white);font-weight:500}
+.cta-feats{display:flex;justify-content:center;gap:18px;
+  flex-wrap:wrap;margin-bottom:26px}
+.cta-feat{font-size:12px;color:var(--muted);
+  display:flex;align-items:center;gap:5px}
+.cta-feat::before{content:'✓';color:var(--teal);font-weight:700;font-size:11px}
+.gunjan-mini{display:inline-flex;align-items:center;gap:12px;
+  background:rgba(255,255,255,.04);border:1px solid var(--border);
+  border-radius:12px;padding:10px 18px;margin-bottom:22px}
+.gm-av{width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal-dim),var(--teal));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:13px;font-weight:700;
+  color:var(--black);border:2px solid var(--border-teal)}
+.gm-name{font-size:13px;font-weight:500;color:var(--white)}
+.gm-role{font-size:11px;color:var(--teal);font-family:var(--mono);letter-spacing:.03em}
+.cal-btn{display:inline-flex;align-items:center;gap:10px;
+  background:var(--teal);color:var(--black);font-size:15px;font-weight:500;
+  padding:15px 34px;border-radius:10px;text-decoration:none;
+  transition:all .2s;border:none;cursor:pointer}
+.cal-btn:hover{background:#22d48e;transform:translateY(-2px)}
+.cal-note{font-size:11px;color:var(--muted);margin-top:10px}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="gunjan_website_final.html" class="nav-logo">
+    <div class="nav-av">GM</div>
+    <div>
+      <div class="nav-name">Gunjan Mathur</div>
+      <div class="nav-sub">AI-Powered Business Builder</div>
+    </div>
+  </a>
+  <a href="gunjan_website_final.html" class="nav-back">← Back to main site</a>
+</nav>
+
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eye">Free Calculator · Instant shock</div>
+    <h1>How much is <em>manual work</em><br>actually costing you?</h1>
+    <p>Enter your top manual tasks. See the <strong>true rupee cost</strong> — not time, not effort — actual money being wasted. Then see exactly how much automation would save.</p>
+    <div class="hero-meta">
+      <span class="hm-item">Enter up to 8 tasks</span>
+      <span class="hm-item">Real INR numbers</span>
+      <span class="hm-item">AI-powered automation plan</span>
+      <span class="hm-item">100% free</span>
+    </div>
+  </div>
+
+  <!-- STICKY TICKER -->
+  <div class="ticker" id="ticker">
+    <div class="ticker-item">
+      <div class="ticker-label">Weekly cost</div>
+      <div class="ticker-val t-red" id="tk-week">₹0</div>
+      <div class="ticker-sub">hours × your rate</div>
+    </div>
+    <div class="ticker-item">
+      <div class="ticker-label">Monthly cost</div>
+      <div class="ticker-val t-red" id="tk-month">₹0</div>
+      <div class="ticker-sub">of manual work</div>
+    </div>
+    <div class="ticker-item">
+      <div class="ticker-label">Annual cost</div>
+      <div class="ticker-val t-red" id="tk-annual">₹0</div>
+      <div class="ticker-sub">being wasted</div>
+    </div>
+    <div class="ticker-item">
+      <div class="ticker-label">Automatable</div>
+      <div class="ticker-val t-teal" id="tk-auto">₹0</div>
+      <div class="ticker-sub">can be eliminated</div>
+    </div>
+  </div>
+
+  <!-- SETUP -->
+  <div class="setup-card">
+    <div style="font-family:var(--mono);font-size:11px;color:var(--teal);
+      letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px">
+      Step 1 — Your baseline
+    </div>
+    <div class="setup-grid">
+      <div>
+        <label class="sf-label">Your business type</label>
+        <select class="sf-select" id="s-biztype" onchange="recalc()">
+          <option value="" disabled selected>Select type</option>
+          <option>Service / Consulting / Agency</option>
+          <option>Manufacturing / Production</option>
+          <option>E-commerce / Retail</option>
+          <option>Healthcare / Clinic</option>
+          <option>Real Estate</option>
+          <option>Education / Coaching</option>
+          <option>Restaurant / Food</option>
+          <option>IT / Software</option>
+          <option>Other</option>
+        </select>
+        <p class="setup-hint">Used to personalise the automation recommendations</p>
+      </div>
+      <div>
+        <label class="sf-label">Your effective hourly rate (₹)</label>
+        <input class="sf-input" id="s-rate" type="number" min="100" max="50000"
+          placeholder="e.g. 1500" oninput="recalc()" value="1000">
+        <p class="setup-hint">Revenue ÷ work hours. e.g. ₹5L/month ÷ 200 hrs = ₹2,500/hr</p>
+      </div>
+      <div>
+        <label class="sf-label">Team members doing manual tasks</label>
+        <input class="sf-input" id="s-team" type="number" min="1" max="100"
+          placeholder="e.g. 3" oninput="recalc()" value="1">
+        <p class="setup-hint">Multiply cost across your team</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TASK ENTRY -->
+  <div class="tasks-header">
+    <div class="tasks-title">Step 2 — Your <em>manual tasks</em></div>
+    <button class="add-btn" onclick="addRow()">+ Add task</button>
+  </div>
+
+  <!-- template chips -->
+  <div class="template-row">
+    <span class="tmpl-chip" onclick="addTemplate('Lead follow-up & WhatsApp replies', 5, 'daily')">+ Lead follow-ups</span>
+    <span class="tmpl-chip" onclick="addTemplate('Invoice creation & payment follow-up', 3, 'weekly')">+ Invoicing</span>
+    <span class="tmpl-chip" onclick="addTemplate('Weekly business reporting', 4, 'weekly')">+ Reporting</span>
+    <span class="tmpl-chip" onclick="addTemplate('Social media content posting', 4, 'weekly')">+ Social media</span>
+    <span class="tmpl-chip" onclick="addTemplate('Data entry & spreadsheet updates', 6, 'daily')">+ Data entry</span>
+    <span class="tmpl-chip" onclick="addTemplate('Customer support & FAQ replies', 8, 'daily')">+ Customer support</span>
+    <span class="tmpl-chip" onclick="addTemplate('Proposal & quotation creation', 2, 'weekly')">+ Proposals</span>
+    <span class="tmpl-chip" onclick="addTemplate('Scheduling & calendar management', 2, 'daily')">+ Scheduling</span>
+  </div>
+
+  <!-- column headers -->
+  <div class="col-headers has-del" id="colHeaders">
+    <span>Task name</span>
+    <span>Frequency</span>
+    <span>Hrs/session</span>
+    <span>Automatable?</span>
+    <span>Weekly cost</span>
+    <span></span>
+  </div>
+
+  <!-- task rows container -->
+  <div id="taskRows"></div>
+
+  <!-- analyse button -->
+  <div style="display:flex;justify-content:center;margin-top:20px">
+    <button onclick="analyse()" id="analyseBtn" style="display:inline-flex;align-items:center;
+      gap:10px;background:var(--red);color:var(--white);font-family:var(--sans);
+      font-size:15px;font-weight:500;padding:15px 40px;border-radius:10px;
+      border:none;cursor:pointer;transition:all .2s;opacity:.5">
+      <span id="analyseBtnTxt">Show Me the Real Cost →</span>
+    </button>
+  </div>
+
+  <!-- SUMMARY (revealed after analyse) -->
+  <div class="summary" id="summary">
+
+    <!-- THE SHOCK NUMBER -->
+    <div class="shock-card">
+      <div class="shock-eye">Annual cost of manual work in your business</div>
+      <div class="shock-amount" id="shockAmount">₹0</div>
+      <div class="shock-period">per year · <span id="shockMonthly"></span> per month</div>
+      <p class="shock-sub" id="shockSub"></p>
+    </div>
+
+    <!-- BREAKDOWN STATS -->
+    <div class="breakdown-grid">
+      <div class="bk-card">
+        <div class="bk-icon">⏱</div>
+        <div class="bk-val t-red" id="bk-hrs">0 hrs</div>
+        <div class="bk-label">Wasted on manual tasks<br>every week</div>
+      </div>
+      <div class="bk-card">
+        <div class="bk-icon">📅</div>
+        <div class="bk-val t-amber" id="bk-days">0 days</div>
+        <div class="bk-label">Full working days lost<br>every year</div>
+      </div>
+      <div class="bk-card">
+        <div class="bk-icon">🤖</div>
+        <div class="bk-val t-teal" id="bk-auto-pct">0%</div>
+        <div class="bk-label">Of this work can be<br>automated with AI</div>
+      </div>
+    </div>
+
+    <!-- TASK BREAKDOWN TABLE -->
+    <div class="breakdown-table">
+      <div class="bt-header">
+        <span>Task</span><span>Hrs/week</span>
+        <span>Monthly cost</span><span>Annual cost</span><span>Status</span>
+      </div>
+      <div id="btBody"></div>
+    </div>
+
+    <!-- COST COMPARISON BARS -->
+    <div class="compare-section">
+      <div class="cs-title">Manual work vs. automation cost</div>
+      <div class="compare-row" id="cr-manual">
+        <div class="cr-top">
+          <span class="cr-label">🔴 Current annual cost (manual)</span>
+          <span class="cr-val t-red" id="crv-manual">₹0</span>
+        </div>
+        <div class="cr-bar"><div class="cr-fill" id="crf-manual" style="width:0%;background:var(--red)"></div></div>
+      </div>
+      <div class="compare-row" id="cr-auto">
+        <div class="cr-top">
+          <span class="cr-label">🟢 Automation cost (tools + setup)</span>
+          <span class="cr-val t-teal" id="crv-auto">₹0</span>
+        </div>
+        <div class="cr-bar"><div class="cr-fill" id="crf-auto" style="width:0%;background:var(--teal)"></div></div>
+      </div>
+      <div class="compare-row" id="cr-save">
+        <div class="cr-top">
+          <span class="cr-label">💰 Net annual savings</span>
+          <span class="cr-val t-amber" id="crv-save">₹0</span>
+        </div>
+        <div class="cr-bar"><div class="cr-fill" id="crf-save" style="width:0%;background:var(--amber)"></div></div>
+      </div>
+      <div style="margin-top:16px;padding:14px 16px;background:var(--card2);
+        border-radius:10px;font-size:13px;color:var(--muted)">
+        💡 Automation tool stack typically costs <strong style="color:var(--white)">₹2,000–5,000/month</strong>
+        for Indian SMEs. One-time setup: <strong style="color:var(--white)">₹15,000–40,000</strong>.
+        ROI typically achieved within <span id="roiMonths" style="color:var(--teal);font-weight:700">—</span> months.
+      </div>
+    </div>
+
+    <!-- AUTOMATION PLAN (AI-generated) -->
+    <div class="auto-card">
+      <div class="ac-header">
+        <div class="ac-title">Your <em>automation plan</em></div>
+        <div class="ac-savings-badge">
+          <div class="asb-val" id="ac-save-val">₹0</div>
+          <div class="asb-lbl">Annual savings potential</div>
+        </div>
+      </div>
+      <div class="auto-rows" id="autoRows">
+        <div style="font-size:13px;color:var(--muted);text-align:center;padding:20px">
+          <div style="width:32px;height:32px;border-radius:50%;border:2px solid var(--border);
+            border-top-color:var(--teal);animation:spin 1s linear infinite;
+            margin:0 auto 10px"></div>
+          Generating your personalised automation plan…
+        </div>
+      </div>
+    </div>
+
+    <!-- AI INSIGHT -->
+    <div class="ai-report">
+      <div class="air-title">
+        <span>🤖</span> AI Analysis
+        <div class="air-spinner" id="aiSpinner"></div>
+      </div>
+      <div class="air-body" id="aiBody">
+        <div style="display:flex;justify-content:center;padding:10px">
+          <div style="width:24px;height:24px;border-radius:50%;border:2px solid var(--border);
+            border-top-color:var(--teal);animation:spin 1s linear infinite"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="action-row">
+      <button class="act-btn primary" onclick="window.print()">🖨 Print / Save PDF</button>
+      <button class="act-btn" onclick="copyReport()">📋 Copy report</button>
+      <a href="gunjan_audit_tool.html" class="act-btn">🔍 Take AI Audit</a>
+      <a href="gunjan_scorecard.html" class="act-btn">📊 Business Scorecard</a>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-card">
+      <div class="cta-eye">Next step · Free 30-min call</div>
+      <div class="gunjan-mini">
+        <div class="gm-av">GM</div>
+        <div>
+          <div class="gm-name">Gunjan Mathur</div>
+          <div class="gm-role">AI-Powered Business Builder · Coderlab</div>
+        </div>
+      </div>
+      <div class="cta-h2">Stop paying <em>₹X/year</em><br>for work AI can do.</div>
+      <p class="cta-p" id="ctaP">
+        In 30 minutes, Gunjan will show you exactly which of your manual tasks to automate first, what tools to use, and how to implement it this week — completely free.
+      </p>
+      <div class="cta-feats">
+        <span class="cta-feat">Free, no obligation</span>
+        <span class="cta-feat">Based on your exact tasks</span>
+        <span class="cta-feat">Start saving this week</span>
+        <span class="cta-feat">No coding required</span>
+      </div>
+      <a href="https://calendly.com/gunjanmathur/30min" target="_blank" class="cal-btn">
+        Book Free 30-Min Call →
+      </a>
+      <p class="cal-note">Choose a time · Zoom call · Calendar opens instantly</p>
+    </div>
+
+  </div><!-- /summary -->
+
+</div><!-- /page -->
+
+<script>
+/* ── STATE ── */
+let rows = [];
+let rowId = 0;
+const FREQ_MULTIPLIERS = {
+  'daily': 5, 'twice_daily': 10, 'weekly': 1,
+  'twice_weekly': 2, 'monthly': 0.25, 'few_monthly': 0.5
+};
+const FREQ_LABELS = {
+  'daily':'Daily','twice_daily':'Twice daily','weekly':'Weekly',
+  'twice_weekly':'2× / week','monthly':'Monthly','few_monthly':'Few/month'
+};
+const AUTO_OPTIONS = [
+  { value:'yes',   label:'✅ Fully',   pct:100 },
+  { value:'partial',label:'⚡ Partly', pct:60  },
+  { value:'no',    label:'❌ Cannot',  pct:0   }
+];
+
+/* ── ADD ROW ── */
+function addRow(task='', hrs=1, freq='weekly', auto='yes') {
+  if (rows.length >= 8) {
+    alert('Maximum 8 tasks for best results.'); return;
+  }
+  const id = ++rowId;
+  rows.push({ id, task, hrs, freq, auto });
+
+  const el = document.createElement('div');
+  el.className = 'task-row has-del';
+  el.id = 'row-' + id;
+  el.innerHTML = `
+    <input class="ti" type="text" placeholder="e.g. Invoice creation every Monday"
+      value="${escHtml(task)}" onchange="updateRow(${id},'task',this.value)" oninput="updateRow(${id},'task',this.value)">
+    <select class="ti sel" onchange="updateRow(${id},'freq',this.value)">
+      <option value="daily"${freq==='daily'?' selected':''}>Daily</option>
+      <option value="twice_daily"${freq==='twice_daily'?' selected':''}>Twice daily</option>
+      <option value="weekly"${freq==='weekly'?' selected':''}>Weekly</option>
+      <option value="twice_weekly"${freq==='twice_weekly'?' selected':''}>2× / week</option>
+      <option value="few_monthly"${freq==='few_monthly'?' selected':''}>Few/month</option>
+      <option value="monthly"${freq==='monthly'?' selected':''}>Monthly</option>
+    </select>
+    <input class="ti" type="number" min="0.25" max="40" step="0.25"
+      value="${hrs}" placeholder="hrs" onchange="updateRow(${id},'hrs',parseFloat(this.value))"
+      oninput="updateRow(${id},'hrs',parseFloat(this.value))">
+    <select class="ti sel" onchange="updateRow(${id},'auto',this.value)">
+      <option value="yes"${auto==='yes'?' selected':''}>✅ Fully</option>
+      <option value="partial"${auto==='partial'?' selected':''}>⚡ Partly</option>
+      <option value="no"${auto==='no'?' selected':''}>❌ Cannot</option>
+    </select>
+    <div class="row-cost" id="cost-${id}">—</div>
+    <div class="del-btn" onclick="deleteRow(${id})">×</div>`;
+  document.getElementById('taskRows').appendChild(el);
+  recalc();
+  updateAnalyseBtn();
+}
+
+function addTemplate(task, hrs, freqKey) {
+  const freqMap = { daily:'daily', weekly:'weekly' };
+  addRow(task, hrs, freqMap[freqKey]||'weekly', 'yes');
+}
+
+function updateRow(id, field, val) {
+  const row = rows.find(r => r.id === id);
+  if (!row) return;
+  row[field] = val;
+  recalc();
+}
+
+function deleteRow(id) {
+  rows = rows.filter(r => r.id !== id);
+  const el = document.getElementById('row-' + id);
+  if (el) { el.style.animation = 'rowOut .2s ease forwards'; setTimeout(() => el.remove(), 200); }
+  recalc();
+  updateAnalyseBtn();
+}
+
+/* ── CALC ── */
+function weeklyHrs(row) {
+  const mult = FREQ_MULTIPLIERS[row.freq] || 1;
+  return (parseFloat(row.hrs) || 0) * mult;
+}
+
+function rowWeeklyCost(row) {
+  const rate = parseFloat(document.getElementById('s-rate').value) || 1000;
+  const team = parseFloat(document.getElementById('s-team').value) || 1;
+  return weeklyHrs(row) * rate * team;
+}
+
+function autoPct(row) {
+  return { yes:1, partial:0.6, no:0 }[row.auto] || 0;
+}
+
+function recalc() {
+  const rate = parseFloat(document.getElementById('s-rate').value) || 1000;
+  const team = parseFloat(document.getElementById('s-team').value) || 1;
+  let totalWeeklyHrs = 0, totalWeeklyCost = 0, totalAutoSaveable = 0;
+
+  rows.forEach(row => {
+    const wh  = weeklyHrs(row);
+    const wc  = wh * rate * team;
+    const as  = wc * autoPct(row);
+    totalWeeklyHrs   += wh;
+    totalWeeklyCost  += wc;
+    totalAutoSaveable += as;
+
+    const costEl = document.getElementById('cost-' + row.id);
+    const rowEl  = document.getElementById('row-' + row.id);
+    if (costEl) {
+      costEl.textContent = wc > 0 ? '₹' + fmt(Math.round(wc)) : '—';
+      costEl.className   = 'row-cost' + (wc > 0 ? ' has-cost' : '');
+    }
+    if (rowEl) rowEl.classList.toggle('expensive', wc > 5000);
+  });
+
+  const monthly = totalWeeklyCost * 4.33;
+  const annual  = totalWeeklyCost * 52;
+  const autoAnnual = totalAutoSaveable * 52;
+
+  // Update ticker
+  document.getElementById('tk-week').textContent   = '₹' + fmt(Math.round(totalWeeklyCost));
+  document.getElementById('tk-month').textContent  = '₹' + fmt(Math.round(monthly));
+  document.getElementById('tk-annual').textContent = '₹' + fmt(Math.round(annual));
+  document.getElementById('tk-auto').textContent   = '₹' + fmt(Math.round(autoAnnual));
+
+  // Color tickers based on value
+  ['tk-week','tk-month','tk-annual'].forEach(id => {
+    const v = parseFloat(document.getElementById(id).textContent.replace(/[^0-9]/g,''));
+    document.getElementById(id).className = 'ticker-val ' + (v > 0 ? 't-red' : 't-red');
+  });
+}
+
+/* ── ANALYSE ── */
+async function analyse() {
+  if (rows.filter(r => r.task.trim()).length === 0) {
+    alert('Please add at least one task.'); return;
+  }
+
+  const summary = document.getElementById('summary');
+  summary.classList.add('visible');
+  summary.scrollIntoView({ behavior:'smooth', block:'start' });
+
+  const rate  = parseFloat(document.getElementById('s-rate').value)  || 1000;
+  const team  = parseFloat(document.getElementById('s-team').value)  || 1;
+  const biz   = document.getElementById('s-biztype').value || 'business';
+  const validRows = rows.filter(r => r.task.trim() && parseFloat(r.hrs) > 0);
+
+  let totalWeeklyHrs = 0, totalWeeklyCost = 0, totalAutoSaveable = 0;
+  validRows.forEach(r => {
+    const wh = weeklyHrs(r);
+    totalWeeklyHrs   += wh;
+    totalWeeklyCost  += wh * rate * team;
+    totalAutoSaveable += wh * rate * team * autoPct(r);
+  });
+  const monthly   = totalWeeklyCost * 4.33;
+  const annual    = totalWeeklyCost * 52;
+  const autoAnn   = totalAutoSaveable * 52;
+  const autoToolCost = 60000; // ₹5k/month × 12
+  const netSavings   = autoAnn - autoToolCost;
+  const roiMonths    = autoToolCost / (totalAutoSaveable * 4.33);
+  const autoPctOverall = totalWeeklyCost > 0 ? Math.round(totalAutoSaveable / totalWeeklyCost * 100) : 0;
+  const daysLostYear   = Math.round(totalWeeklyHrs * 52 / 8);
+
+  /* Animate shock number */
+  animateCount('shockAmount', 0, annual, 1200, '₹', true);
+  document.getElementById('shockMonthly').textContent = '₹' + fmt(Math.round(monthly));
+  document.getElementById('shockSub').innerHTML =
+    `Your team is spending <strong>${fmt2(totalWeeklyHrs)} hours/week</strong> — that's <strong>${daysLostYear} full working days/year</strong> — on tasks that AI can handle. At your rate, that's money, not just time.`;
+
+  /* Breakdown stats */
+  document.getElementById('bk-hrs').textContent  = fmt2(totalWeeklyHrs) + ' hrs';
+  document.getElementById('bk-days').textContent = daysLostYear + ' days';
+  document.getElementById('bk-auto-pct').textContent = autoPctOverall + '%';
+
+  /* Task breakdown table */
+  const sorted = [...validRows].sort((a,b) => rowWeeklyCost(b) - rowWeeklyCost(a));
+  document.getElementById('btBody').innerHTML = sorted.map(r => {
+    const wh = weeklyHrs(r);
+    const wc = wh * rate * team;
+    const mc = wc * 4.33;
+    const ac = wc * 52;
+    const badge = r.auto === 'yes'
+      ? '<span class="auto-badge ab-yes">✅ Automatable</span>'
+      : r.auto === 'partial'
+      ? '<span class="auto-badge ab-partial">⚡ Partially</span>'
+      : '<span class="auto-badge ab-no">Manual only</span>';
+    return `<div class="bt-row">
+      <span class="bt-task">${escHtml(r.task)}</span>
+      <span class="bt-hrs">${fmt2(wh)}</span>
+      <span class="bt-monthly">₹${fmt(Math.round(mc))}</span>
+      <span class="bt-annual">₹${fmt(Math.round(ac))}</span>
+      <span>${badge}</span>
+    </div>`;
+  }).join('');
+
+  /* Comparison bars */
+  document.getElementById('crv-manual').textContent = '₹' + fmt(Math.round(annual));
+  document.getElementById('crv-auto').textContent   = '₹' + fmt(autoToolCost);
+  document.getElementById('crv-save').textContent   = '₹' + fmt(Math.round(netSavings));
+  document.getElementById('roiMonths').textContent  = Math.ceil(roiMonths) + ' months';
+  setTimeout(() => {
+    document.getElementById('crf-manual').style.width = '100%';
+    const autoPctBar  = Math.min(100, autoToolCost / annual * 100);
+    const savePctBar  = Math.min(100, netSavings / annual * 100);
+    document.getElementById('crf-auto').style.width  = autoPctBar + '%';
+    document.getElementById('crf-save').style.width  = savePctBar + '%';
+  }, 400);
+
+  /* Automation savings badge */
+  document.getElementById('ac-save-val').textContent = '₹' + fmt(Math.round(autoAnn));
+
+  /* Update CTA heading */
+  const ctaH = document.querySelector('.cta-h2');
+  if (ctaH) ctaH.innerHTML = `Stop paying <em>₹${fmt(Math.round(annual))}/year</em><br>for work AI can do.`;
+
+  /* Call AI */
+  await callAI(validRows, { rate, team, biz, monthly, annual, autoAnn, netSavings, roiMonths, autoPctOverall });
+}
+
+async function callAI(validRows, totals) {
+  const taskList = validRows.map(r =>
+    `- "${r.task}": ${fmt2(weeklyHrs(r))} hrs/week, ${FREQ_LABELS[r.freq]||r.freq}, automatable: ${r.auto}, weekly cost: ₹${fmt(Math.round(rowWeeklyCost(r)))}`
+  ).join('\n');
+
+  const prompt = `You are Gunjan Mathur's AI business automation advisor. Analyse this Indian SME's manual work cost and generate an automation plan.
+
+BUSINESS: ${totals.biz}
+HOURLY RATE: ₹${totals.rate}/hour
+TEAM SIZE DOING MANUAL WORK: ${totals.team} person(s)
+TOTAL WEEKLY MANUAL HOURS: calculated from tasks
+MONTHLY COST: ₹${fmt(Math.round(totals.monthly))}
+ANNUAL COST: ₹${fmt(Math.round(totals.annual))}
+AUTOMATABLE ANNUAL SAVINGS: ₹${fmt(Math.round(totals.autoAnn))}
+
+MANUAL TASKS LOGGED:
+${taskList}
+
+Return ONLY a valid JSON object, no markdown, no backticks:
+{
+  "automation_plan": [
+    {
+      "task": "exact task name from the list",
+      "how": "specific 1-2 sentence automation approach for this exact task",
+      "tool": "specific tool name e.g. Make.com, ChatGPT API, WhatsApp Business API",
+      "monthly_saving": "estimated monthly savings in rupees as a number e.g. 8000",
+      "effort": "Low/Medium/High",
+      "priority": "Start here / Do next / Do later"
+    }
+  ],
+  "diagnosis": "2-3 sentences — honest assessment of where this business is bleeding money. Be specific about which task is the biggest drain and why. Name the business type.",
+  "quick_win": "1 sentence — the single automation that will have the biggest immediate impact",
+  "call_hook": "1 compelling sentence — what Gunjan would specifically build in a free 30-min call for this exact business"
+}
+
+Only include automatable tasks (auto='yes' or 'partial') in the plan. Sort by priority: biggest saving first.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        messages:[{role:'user',content:prompt}]
+      })
+    });
+    const raw  = await res.json();
+    const text = raw.content?.[0]?.text||'';
+    const data = JSON.parse(text.replace(/```json|```/g,'').trim());
+    renderAIResults(data, totals);
+  } catch(e) {
+    renderFallback(validRows, totals);
+  }
+}
+
+function renderAIResults(data, totals) {
+  /* Automation rows */
+  const plan = data.automation_plan || [];
+  document.getElementById('autoRows').innerHTML = plan.length ? plan.map(p => {
+    const saving = parseInt(p.monthly_saving)||0;
+    const priorityCol = p.priority === 'Start here' ? 'var(--red)' :
+                        p.priority === 'Do next'    ? 'var(--amber)' : 'var(--teal)';
+    return `<div class="auto-row">
+      <div>
+        <div class="ar-task">${escHtml(p.task)}</div>
+        <div class="ar-how">${escHtml(p.how)}</div>
+        <div class="ar-tags">
+          <span class="ar-tag art-tool">🔧 ${escHtml(p.tool)}</span>
+          <span class="ar-tag art-effort">Effort: ${p.effort}</span>
+          <span class="ar-tag" style="background:transparent;border-color:${priorityCol};color:${priorityCol}">
+            ${p.priority}
+          </span>
+        </div>
+      </div>
+      <div class="ar-right">
+        <div class="ar-saving">₹${fmt(saving)}</div>
+        <div class="ar-saving-lbl">saved/month</div>
+      </div>
+    </div>`;
+  }).join('') : '<p style="font-size:13px;color:var(--muted);text-align:center;padding:16px">No automatable tasks identified — all tasks marked as manual-only.</p>';
+
+  /* AI body */
+  document.getElementById('aiBody').innerHTML = `
+    ${data.diagnosis?`<p>${escHtml(data.diagnosis)}</p>`:''}
+    ${data.quick_win?`<p><strong>⚡ Quick win:</strong> ${escHtml(data.quick_win)}</p>`:''}
+    ${data.call_hook?`<p><strong>📞 In a free 30-min call:</strong> ${escHtml(data.call_hook)}</p>`:''}`;
+
+  /* Update CTA para */
+  if (data.call_hook) {
+    document.getElementById('ctaP').textContent = data.call_hook + ' Book your free call below.';
+  }
+}
+
+function renderFallback(validRows, totals) {
+  const automatable = validRows.filter(r => r.auto !== 'no');
+  const sorted = [...automatable].sort((a,b) => rowWeeklyCost(b) - rowWeeklyCost(a));
+  document.getElementById('autoRows').innerHTML = sorted.map(r => {
+    const monthly = Math.round(rowWeeklyCost(r) * 4.33 * autoPct(r));
+    return `<div class="auto-row">
+      <div>
+        <div class="ar-task">${escHtml(r.task)}</div>
+        <div class="ar-how">Use Make.com to automate the trigger and repetitive steps of this task. Connect your existing tools to eliminate manual effort.</div>
+        <div class="ar-tags">
+          <span class="ar-tag art-tool">🔧 Make.com</span>
+          <span class="ar-tag art-effort">Effort: Medium</span>
+        </div>
+      </div>
+      <div class="ar-right">
+        <div class="ar-saving">₹${fmt(monthly)}</div>
+        <div class="ar-saving-lbl">saved/month</div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('aiBody').innerHTML = `<p>Based on your ${validRows.length} tasks costing <strong>₹${fmt(Math.round(totals.annual))}/year</strong>, the highest-impact automation opportunity is your most frequent, high-cost task. Start there — implement it in one week using Make.com, and you'll recover the setup cost within the first month.</p><p><strong>⚡ Quick win:</strong> Automate your highest-cost daily task first — this alone typically saves 3-5 hours per week.</p>`;
+}
+
+/* ── UPDATE ANALYSE BTN ── */
+function updateAnalyseBtn() {
+  const btn = document.getElementById('analyseBtn');
+  const hasRows = rows.filter(r => r.task.trim()).length > 0;
+  btn.style.opacity = hasRows ? '1' : '0.5';
+  btn.style.cursor  = hasRows ? 'pointer' : 'default';
+}
+
+/* ── COPY REPORT ── */
+function copyReport() {
+  const rate  = document.getElementById('s-rate').value || '1000';
+  const team  = document.getElementById('s-team').value || '1';
+  let total = 0;
+  const lines = rows.filter(r => r.task.trim()).map(r => {
+    const wc = weeklyHrs(r) * parseFloat(rate) * parseFloat(team);
+    total += wc;
+    return `• ${r.task}: ₹${fmt(Math.round(wc * 4.33))}/month`;
+  });
+  const annual = total * 52;
+  const text = `Cost of Manual Work Report — Gunjan Mathur Tool\n${'='.repeat(50)}\n\nYour Tasks:\n${lines.join('\n')}\n\nAnnual Total: ₹${fmt(Math.round(annual))}\nMonthly Total: ₹${fmt(Math.round(total * 4.33))}\n\nGenerated at gunjanmathur.in`;
+  navigator.clipboard.writeText(text).then(() => alert('Report copied to clipboard!'));
+}
+
+/* ── UTILS ── */
+function fmt(n) {
+  if (n >= 10000000) return (n/10000000).toFixed(1) + 'Cr';
+  if (n >= 100000)   return (n/100000).toFixed(1) + 'L';
+  if (n >= 1000)     return (n/1000).toFixed(1) + 'K';
+  return n.toString();
+}
+function fmt2(n) { return Number(n).toFixed(n % 1 === 0 ? 0 : 1); }
+function escHtml(t) { return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function animateCount(id, from, to, dur, prefix, doFmt) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const start = Date.now();
+  const tick = () => {
+    const elapsed = Date.now() - start;
+    const progress = Math.min(elapsed / dur, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    const val = Math.round(from + (to - from) * ease);
+    el.textContent = (prefix||'') + (doFmt ? fmt(val) : val);
+    if (progress < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+/* ── INIT — preload 3 default rows ── */
+window.addEventListener('DOMContentLoaded', () => {
+  addRow('Lead follow-up & WhatsApp replies', 5, 'daily', 'yes');
+  addRow('Invoice creation & payment follow-up', 3, 'weekly', 'yes');
+  addRow('Weekly reporting & data entry', 4, 'weekly', 'partial');
+  updateAnalyseBtn();
+});
+</script>
+</body>
+</html>

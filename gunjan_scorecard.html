@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Business Health Scorecard — Gunjan Mathur</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0A0A0F;--dark:#111118;--card:#16161F;--card2:#1C1C27;
+  --teal:#1DB87A;--teal-dim:#0F6E4A;--teal-glow:rgba(29,184,122,.12);
+  --amber:#F0A500;--amber-dim:rgba(240,165,0,.15);
+  --red:#E55555;--red-dim:rgba(229,85,85,.12);
+  --purple:#7F77DD;--purple-dim:rgba(127,119,221,.12);
+  --blue:#378ADD;--blue-dim:rgba(55,138,221,.12);
+  --white:#F5F4EF;--muted:#7A7A8A;
+  --border:rgba(255,255,255,.07);--border-teal:rgba(29,184,122,.25);
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:var(--sans);font-size:15px;line-height:1.65;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.4}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--dark)}::-webkit-scrollbar-thumb{background:var(--teal-dim);border-radius:2px}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:rgba(10,10,15,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--teal-dim),var(--teal));border:2px solid var(--border-teal);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:12px;font-weight:700;color:var(--black);flex-shrink:0}
+.nav-name{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--white);letter-spacing:-.02em;line-height:1}
+.nav-sub{font-family:var(--mono);font-size:9px;color:var(--teal);letter-spacing:.07em;text-transform:uppercase;opacity:.8;margin-top:2px}
+.nav-back{font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-back:hover{color:var(--white)}
+
+/* ── PAGE ── */
+.page{max-width:860px;margin:0 auto;padding:96px 24px 80px}
+
+/* ── HERO HEADER ── */
+.tool-header{text-align:center;margin-bottom:48px}
+.tool-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--teal);letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:100px;border:1px solid var(--border-teal);background:var(--teal-glow);margin-bottom:20px}
+.tool-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+.tool-header h1{font-family:var(--serif);font-size:clamp(32px,4.5vw,54px);font-weight:900;color:var(--white);line-height:1.05;letter-spacing:-.03em;margin-bottom:16px}
+.tool-header h1 em{color:var(--teal);font-style:italic}
+.tool-header p{font-size:16px;color:var(--muted);line-height:1.75;max-width:540px;margin:0 auto 28px;font-weight:300}
+.tool-meta{display:flex;justify-content:center;gap:20px;flex-wrap:wrap}
+.tool-meta-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.tool-meta-item::before{content:'✓';color:var(--teal);font-weight:700;font-size:11px}
+
+/* ── PILLAR TABS ── */
+.pillar-nav{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:36px}
+.pillar-tab{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:12px;padding:12px 8px;text-align:center;
+  cursor:pointer;transition:all .2s;
+}
+.pillar-tab.active{border-color:var(--border-teal);background:var(--teal-glow)}
+.pillar-tab.done{border-color:rgba(29,184,122,.2);background:rgba(29,184,122,.06)}
+.pt-icon{font-size:20px;margin-bottom:4px}
+.pt-name{font-size:10px;font-family:var(--mono);color:var(--muted);letter-spacing:.04em;text-transform:uppercase;line-height:1.3}
+.pillar-tab.active .pt-name{color:var(--teal)}
+.pillar-tab.done .pt-name{color:rgba(29,184,122,.6)}
+.pt-score{font-size:11px;font-family:var(--serif);font-weight:700;color:var(--muted);margin-top:4px}
+.pillar-tab.done .pt-score{color:var(--teal)}
+
+/* ── PROGRESS ── */
+.prog-wrap{margin-bottom:28px}
+.prog-top{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px;font-family:var(--mono)}
+.prog-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.prog-fill{height:100%;background:var(--teal);border-radius:2px;transition:width .5s ease}
+
+/* ── QUESTION AREA ── */
+.pillar-section{display:none;animation:fadeIn .35s ease}
+.pillar-section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.pillar-header{margin-bottom:28px}
+.ph-icon-title{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.ph-big-icon{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;border:1px solid}
+.ph-title{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--white);letter-spacing:-.02em}
+.ph-sub{font-size:13px;color:var(--muted);line-height:1.65;font-weight:300;max-width:600px}
+
+/* ── Q CARD ── */
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;margin-bottom:14px;transition:border-color .3s}
+.q-card.answered{border-color:rgba(29,184,122,.2)}
+.q-num{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.06em;margin-bottom:6px}
+.q-text{font-size:14px;font-weight:500;color:var(--white);margin-bottom:5px;line-height:1.5}
+.q-hint{font-size:12px;color:var(--muted);margin-bottom:14px;font-style:italic;font-weight:300}
+.q-scale{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.q-btn{
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:9px;padding:10px 6px;text-align:center;
+  cursor:pointer;transition:all .2s;user-select:none;
+}
+.q-btn:hover{border-color:var(--border-teal);background:rgba(29,184,122,.06)}
+.q-btn.sel{border-color:var(--teal);background:var(--teal-glow)}
+.q-btn-num{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--white);line-height:1;transition:color .2s}
+.q-btn.sel .q-btn-num{color:var(--teal)}
+.q-btn-lbl{font-size:9px;color:var(--muted);font-family:var(--mono);line-height:1.3;margin-top:3px;transition:color .2s}
+.q-btn.sel .q-btn-lbl{color:var(--teal);opacity:.8}
+
+/* ── NAV BUTTONS ── */
+.btn-row{display:flex;gap:12px;align-items:center;margin-top:28px;flex-wrap:wrap}
+.btn-p{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:var(--black);font-family:var(--sans);font-size:14px;font-weight:500;padding:13px 30px;border-radius:9px;border:none;cursor:pointer;transition:all .2s}
+.btn-p:hover{background:#22d48e;transform:translateY(-1px)}
+.btn-g{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--white);font-size:14px;font-weight:500;padding:13px 22px;border-radius:9px;border:1px solid var(--border);cursor:pointer;transition:all .2s}
+.btn-g:hover{border-color:rgba(255,255,255,.2)}
+
+/* ── CAPTURE FORM ── */
+.capture-card{background:var(--card);border:1px solid var(--border-teal);border-radius:18px;padding:36px;text-align:center;max-width:520px;margin:0 auto}
+.capture-card h2{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--white);letter-spacing:-.02em;margin-bottom:10px}
+.capture-card h2 em{color:var(--teal);font-style:italic}
+.capture-card p{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:24px;font-weight:300}
+.cap-score-preview{display:flex;justify-content:center;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.csp-pill{font-size:12px;padding:5px 14px;border-radius:100px;font-family:var(--mono);border:1px solid var(--border)}
+.cap-form{display:flex;flex-direction:column;gap:12px;text-align:left}
+.cap-label{font-size:11px;font-weight:500;color:var(--muted);font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px;display:block}
+.cap-input{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:9px;padding:12px 16px;font-family:var(--sans);font-size:14px;color:var(--white);outline:none;transition:border-color .2s}
+.cap-input:focus{border-color:var(--border-teal)}
+.cap-input::placeholder{color:var(--muted)}
+.cap-note{font-size:11px;color:var(--muted);text-align:center;margin-top:4px}
+
+/* ── GENERATING ── */
+.gen-wrap{text-align:center;padding:60px 20px}
+.gen-spinner{width:52px;height:52px;border-radius:50%;border:3px solid var(--border);border-top-color:var(--teal);animation:spin 1s linear infinite;margin:0 auto 22px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gen-title{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--white);margin-bottom:8px}
+.gen-sub{font-size:13px;color:var(--muted);font-weight:300}
+.gen-steps{list-style:none;margin:22px auto 0;max-width:320px;display:flex;flex-direction:column;gap:8px}
+.gen-step{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.gs-dot{width:8px;height:8px;border-radius:50%;background:var(--border);flex-shrink:0;transition:background .4s}
+.gs-dot.done{background:var(--teal)}
+.gs-dot.active{background:var(--teal);animation:pulse 1.2s infinite}
+
+/* ── REPORT ── */
+.report{display:none}
+.report.visible{display:block;animation:fadeIn .5s ease}
+
+/* Score banner */
+.score-banner{background:linear-gradient(135deg,#080E0B,#0D1B12);border:1px solid var(--border-teal);border-radius:22px;padding:40px;margin-bottom:24px;position:relative;overflow:hidden}
+.score-banner::before{content:'';position:absolute;top:-80px;right:-80px;width:280px;height:280px;background:radial-gradient(circle,rgba(29,184,122,.1),transparent 60%);pointer-events:none}
+.sb-top{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;margin-bottom:28px}
+.sb-greeting{font-family:var(--mono);font-size:11px;color:var(--teal);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.sb-title{font-family:var(--serif);font-size:28px;font-weight:700;color:var(--white);line-height:1.1;letter-spacing:-.02em;margin-bottom:6px}
+.sb-title em{color:var(--teal);font-style:italic}
+.sb-sub{font-size:13px;color:var(--muted);line-height:1.65;font-weight:300;max-width:480px}
+.total-ring{position:relative;width:130px;height:130px;flex-shrink:0}
+.total-ring svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(255,255,255,.07);stroke-width:8}
+.ring-fill{fill:none;stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset 1.4s ease}
+.ring-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.ring-num{font-family:var(--serif);font-size:36px;font-weight:700;color:var(--white);line-height:1}
+.ring-denom{font-size:12px;color:var(--muted);font-family:var(--mono)}
+
+/* Pillar breakdown */
+.pillar-breakdown{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:24px}
+.pb-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center}
+.pb-icon{font-size:18px;margin-bottom:6px}
+.pb-name{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px}
+.pb-num{font-family:var(--serif);font-size:20px;font-weight:700;margin-bottom:6px}
+.pb-bar{height:3px;background:var(--border);border-radius:2px;overflow:hidden}
+.pb-fill{height:100%;border-radius:2px;transition:width 1.2s ease}
+
+/* RADAR CHART */
+.radar-wrap{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;margin-bottom:16px;display:flex;align-items:center;justify-content:center}
+#radarChart{width:100%;max-width:420px;height:auto}
+
+/* Report cards */
+.rep-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;margin-bottom:14px}
+.rep-card h3{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--white);letter-spacing:-.015em;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+.rep-icon{font-size:18px}
+.insight-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.insight-item{display:flex;align-items:flex-start;gap:10px;font-size:13px;line-height:1.6}
+.ii-icon{font-size:14px;flex-shrink:0;margin-top:1px}
+.ii-text{color:var(--muted)}
+.ii-text strong{color:var(--white);font-weight:500}
+
+/* Priority recs */
+.rec-list{display:flex;flex-direction:column;gap:10px}
+.rec-item{background:var(--card2);border-radius:11px;padding:16px;display:flex;gap:14px;align-items:flex-start}
+.rec-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;font-weight:700;flex-shrink:0;border:1px solid}
+.rec-title{font-size:13px;font-weight:500;color:var(--white);margin-bottom:3px}
+.rec-desc{font-size:12px;color:var(--muted);line-height:1.55;font-weight:300;margin-bottom:6px}
+.rec-tags{display:flex;gap:6px;flex-wrap:wrap}
+.rec-tag{font-size:10px;padding:2px 8px;border-radius:100px;font-family:var(--mono)}
+
+/* Stat duo */
+.stat-duo{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:14px}
+.stat-block{padding:24px;text-align:center}
+.stat-block:first-child{border-right:1px solid var(--border)}
+.stat-lbl{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.stat-val{font-family:var(--serif);font-size:36px;font-weight:700;line-height:1;margin-bottom:4px}
+.stat-sub{font-size:12px;color:var(--muted);font-weight:300}
+
+/* CALL CTA */
+.call-cta{background:linear-gradient(135deg,#080E0B,#0C1A12);border:2px solid var(--border-teal);border-radius:22px;padding:44px;text-align:center;margin-top:24px;position:relative;overflow:hidden}
+.call-cta::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:400px;height:240px;background:radial-gradient(ellipse,rgba(29,184,122,.1),transparent 65%);pointer-events:none}
+.cta-eyebrow{font-family:var(--mono);font-size:10px;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.cta-title{font-family:var(--serif);font-size:clamp(22px,3vw,34px);font-weight:700;color:var(--white);line-height:1.15;letter-spacing:-.025em;margin-bottom:12px}
+.cta-title em{color:var(--teal);font-style:italic}
+.cta-hook{font-size:14px;color:var(--muted);line-height:1.75;max-width:480px;margin:0 auto 24px;font-weight:300}
+.cta-hook strong{color:var(--white);font-weight:500}
+.cta-features{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin-bottom:26px}
+.cta-feat{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.cta-feat::before{content:'✓';color:var(--teal);font-weight:700;font-size:11px}
+.gunjan-mini{display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;padding:10px 18px;margin-bottom:22px}
+.gm-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--teal-dim),var(--teal));display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:13px;font-weight:700;color:var(--black);border:2px solid var(--border-teal)}
+.gm-name{font-size:13px;font-weight:500;color:var(--white)}
+.gm-role{font-size:11px;color:var(--teal);font-family:var(--mono);letter-spacing:.03em}
+.cal-btn{display:inline-flex;align-items:center;gap:10px;background:var(--teal);color:var(--black);font-size:15px;font-weight:500;padding:15px 34px;border-radius:10px;text-decoration:none;transition:all .2s;border:none;cursor:pointer}
+.cal-btn:hover{background:#22d48e;transform:translateY(-2px)}
+.cal-note{font-size:11px;color:var(--muted);margin-top:10px}
+
+/* Report actions */
+.rep-actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.act-btn{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:500;color:var(--muted);padding:8px 16px;border-radius:8px;border:1px solid var(--border);background:transparent;cursor:pointer;transition:all .2s;text-decoration:none}
+.act-btn:hover{border-color:var(--border-teal);color:var(--teal)}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="gunjan_website_final.html" class="nav-logo">
+    <div class="nav-av">GM</div>
+    <div>
+      <div class="nav-name">Gunjan Mathur</div>
+      <div class="nav-sub">AI-Powered Business Builder</div>
+    </div>
+  </a>
+  <a href="gunjan_website_final.html" class="nav-back">← Back to main site</a>
+</nav>
+
+<div class="page">
+
+  <!-- ── INTRO ── -->
+  <div class="tool-header" id="toolHeader">
+    <div class="tool-eyebrow">Free · 5 minutes · Instant results</div>
+    <h1>Business <em>Health Scorecard</em></h1>
+    <p>15 questions across 5 pillars. Get a detailed score, a visual health map, and your top 3 priority actions — powered by AI, specific to your business.</p>
+    <div class="tool-meta">
+      <span class="tool-meta-item">5 business pillars scored</span>
+      <span class="tool-meta-item">AI-powered recommendations</span>
+      <span class="tool-meta-item">100% free</span>
+      <span class="tool-meta-item">No fluff, no generic advice</span>
+    </div>
+  </div>
+
+  <!-- ── PILLAR TABS ── -->
+  <div class="pillar-nav" id="pillarNav">
+    <div class="pillar-tab active" id="tab-0" onclick="jumpToPillar(0)">
+      <div class="pt-icon">🎯</div>
+      <div class="pt-name">Lead Gen</div>
+      <div class="pt-score" id="tabscore-0">0/20</div>
+    </div>
+    <div class="pillar-tab" id="tab-1" onclick="jumpToPillar(1)">
+      <div class="pt-icon">⚙️</div>
+      <div class="pt-name">Operations</div>
+      <div class="pt-score" id="tabscore-1">0/20</div>
+    </div>
+    <div class="pillar-tab" id="tab-2" onclick="jumpToPillar(2)">
+      <div class="pt-icon">💰</div>
+      <div class="pt-name">Finance</div>
+      <div class="pt-score" id="tabscore-2">0/20</div>
+    </div>
+    <div class="pillar-tab" id="tab-3" onclick="jumpToPillar(3)">
+      <div class="pt-icon">👥</div>
+      <div class="pt-name">Team</div>
+      <div class="pt-score" id="tabscore-3">0/20</div>
+    </div>
+    <div class="pillar-tab" id="tab-4" onclick="jumpToPillar(4)">
+      <div class="pt-icon">🚀</div>
+      <div class="pt-name">Growth</div>
+      <div class="pt-score" id="tabscore-4">0/20</div>
+    </div>
+  </div>
+
+  <!-- ── PROGRESS ── -->
+  <div class="prog-wrap" id="progressWrap">
+    <div class="prog-top">
+      <span id="prog-label">Pillar 1 of 5 — Lead Generation</span>
+      <span id="prog-count">0 / 15 answered</span>
+    </div>
+    <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+  </div>
+
+  <!-- ══ PILLAR 0: LEAD GENERATION ══ -->
+  <div class="pillar-section active" id="pillar-0">
+    <div class="pillar-header">
+      <div class="ph-icon-title">
+        <div class="ph-big-icon" style="background:var(--teal-glow);border-color:var(--border-teal)">🎯</div>
+        <div class="ph-title">Lead Generation</div>
+      </div>
+      <p class="ph-sub">How consistently and efficiently does your business attract and capture new potential customers?</p>
+    </div>
+
+    <div class="q-card" id="qc-0-0">
+      <div class="q-num">QUESTION 1 OF 15</div>
+      <div class="q-text">How consistently does your business generate new enquiries or leads each week?</div>
+      <div class="q-hint">Think about website enquiries, referrals, social media, walk-ins, cold outreach — all sources combined.</div>
+      <div class="q-scale">
+        <div class="q-btn" onclick="ans(0,0,1,this)"><div class="q-btn-num">1</div><div class="q-btn-lbl">Rarely / inconsistent</div></div>
+        <div class="q-btn" onclick="ans(0,0,2,this)"><div class="q-btn-num">2</div><div class="q-btn-lbl">Sometimes</div></div>
+        <div class="q-btn" onclick="ans(0,0,3,this)"><div class="q-btn-num">3</div><div class="q-btn-lbl">Most weeks</div></div>
+        <div class="q-btn" onclick="ans(0,0,4,this)"><div class="q-btn-num">4</div><div class="q-btn-lbl">Every week reliably</div></div>
+        <div class="q-btn" onclick="ans(0,0,5,this)"><div class="q-btn-num">5</div><div class="q-btn-lbl">Consistent & growing</div></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qc-0-1">
+      <div class="q-num">QUESTION 2 OF 15</div>
+      <div class="q-text">How automated is your lead capture — does new enquiry data go somewhere automatically?</div>
+      <div class="q-hint">e.g. Form → Google Sheet → WhatsApp notification — without you doing it manually.</div>
+      <div class="q-scale">
+        <div class="q-btn" onclick="ans(0,1,1,this)"><div class="q-btn-num">1</div><div class="q-btn-lbl">All manual</div></div>
+        <div class="q-btn" onclick="ans(0,1,2,this)"><div class="q-btn-num">2</div><div class="q-btn-lbl">Mostly manual</div></div>
+        <div class="q-btn" onclick="ans(0,1,3,this)"><div class="q-btn-num">3</div><div class="q-btn-lbl">Some automation</div></div>
+        <div class="q-btn" onclick="ans(0,1,4,this)"><div class="q-btn-num">4</div><div class="q-btn-lbl">Mostly automated</div></div>
+        <div class="q-btn" onclick="ans(0,1,5,this)"><div class="q-btn-num">5</div><div class="q-btn-lbl">Fully automated</div></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qc-0-2">
+      <div class="q-num">QUESTION 3 OF 15</div>
+      <div class="q-text">How quickly and consistently do you follow up with new leads?</div>
+      <div class="q-hint">Studies show leads contacted within 5 minutes convert 9x better than those contacted after 30 minutes.</div>
+      <div class="q-scale">
+        <div class="q-btn" onclick="ans(0,2,1,this)"><div class="q-btn-num">1</div><div class="q-btn-lbl">Days later / often forgotten</div></div>
+        <div class="q-btn" onclick="ans(0,2,2,this)"><div class="q-btn-num">2</div><div class="q-btn-lbl">Same day usually</div></div>
+        <div class="q-btn" onclick="ans(0,2,3,this)"><div class="q-btn-num">3</div><div class="q-btn-lbl">Within a few hours</div></div>
+        <div class="q-btn" onclick="ans(0,2,4,this)"><div class="q-btn-num">4</div><div class="q-btn-lbl">Within 1 hour</div></div>
+        <div class="q-btn" onclick="ans(0,2,5,this)"><div class="q-btn-num">5</div><div class="q-btn-lbl">Automatic, within minutes</div></div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-p" onclick="goNext(0)">Next: Operations →</button>
+    </div>
+  </div>
+
+  <!-- ══ PILLAR 1: OPERATIONS ══ -->
+  <div class="pillar-section" id="pillar-1">
+    <div class="pillar-header">
+      <div class="ph-icon-title">
+        <div class="ph-big-icon" style="background:var(--blue-dim);border-color:rgba(55,138,221,.3)">⚙️</div>
+        <div class="ph-title">Operations</div>
+      </div>
+      <p class="ph-sub">How efficiently does your business run day-to-day? How much of your time goes on tasks that could be systematised?</p>
+    </div>
+
+    <div class="q-card" id="qc-1-0">
+      <div class="q-num">QUESTION 4 OF 15</div>
+      <div class="q-text">How well documented are your core business processes and SOPs?</div>
+      <div class="q-hint">e.g. Can a new team member follow a written process without asking you for help on every step?</div>
+      <div class="q-scale">
+        <div class="q-btn" onclick="ans(1,0,1,this)"><div class="q-btn-num">1</div><div class="q-btn-lbl">All in my head</div></div>
+        <div class="q-btn" onclick="ans(1,0,2,this)"><div class="q-btn-num">2</div><div class="q-btn-lbl">A few written down</div></div>
+        <div class="q-btn" onclick="ans(1,0,3,this)"><div class="q-btn-num">3</div><div class="q-btn-lbl">Key processes documented</div></div>
+        <div class="q-btn" onclick="ans(1,0,4,this)"><div class="q-btn-num">4</div><div class="q-btn-lbl">Most documented</div></div>
+        <div class="q-btn" onclick="ans(1,0,5,this)"><div class="q-btn-num">5</div><div class="q-btn-lbl">Full knowledge base</div></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qc-1-1">
+      <div class="q-num">QUESTION 5 OF 15</div>
+      <div class="q-text">How much of your week is spent on repetitive tasks that happen the same way every time?</div>
+      <div class="q-hint">e.g. Data entry, sending the same messages, compiling the same reports, answering the same questions.</div>
+      <div class="q-scale">
+        <div class="q-btn" onclick="ans(1,1,1,this)"><div class="q-btn-num">1</div><div class="q-btn-lbl">More than half my week</div></div>
+        <div class="q-btn" onclick="ans(1,1,2,this)"><div class="q-btn-num">2</div><div class="q-btn-lbl">About a third</div></div>
+        <div class="q-btn" onclick="ans(1,1,3,this)"><div class="q-btn-num">3</div><div class="q-btn-lbl">Several hours</div></div>
+        <div class="q-btn" onclick="ans(1,1,4,this)"><div class="q-btn-num">4</div><div class="q-btn-lbl">Under 2 hours</div></div>
+        <div class="q-btn" onclick="ans(1,1,5,this)"><div class="q-btn-num">5</div><div class="q-btn-lbl">Almost all automated</div></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qc-1-2">
+      <div class="q-num">QUESTION 6 OF 15</div>
+      <div class="q-text">Can your business run smoothly for a full week without your direct involvement?</div>
+      <div class="q-hint">This measures operational independence — the ultimate sign of a healthy business system.</div>
+      <div class="q-scale">
+        <div class="q-btn" onclick="ans(1,2,1,this)"><div class="q-btn-num">1</div><div class="q-btn-lbl">Would fall apart</div></div>
+        <div class="q-btn" onclick="ans(1,2,2,this)"><div class="q-btn-num">2</div><div class="q-btn-lbl">Major problems</div></div>
+        <div class="q-btn" onclick="ans(1,2,3,this)"><div class="q-btn-num">3</div><div class="q-btn-lbl">Mostly ok, some issues</div></div>
+        <div class="q-btn" onclick="ans(1,2,4,this)"><div class="q-btn-num">4</div><div class="q-btn-lbl">Runs fine, minor checks</div></div>
+        <div class="q-btn" onclick="ans(1,2,5,this)"><div class="q-btn-num">5</div><div class="q-btn-lbl">Fully independent</div></div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-g" onclick="goPrev(1)">← Back</button>
+      <button class="btn-p" onclick="goNext(1)">Next: Finance →</button>
+    </div>
+  </div>
+
+  <!-- ══ PILLAR 2: FINANCE ══ -->
+  <div class="pillar-section" id="pillar-2">
+    <div class="pillar-header">
+      <div class="ph-icon-title">
+        <div class="ph-big-icon" style="background:var(--amber-dim);border-color:rgba(240,165,0,.3)">💰</div>
+        <div class="ph-title">Finance & Cash Flow</div>
+      </div>
+      <p class="ph-sub">How clearly do you understand your business finances, and how well is your cash flow managed?</p>
+    </div>
+
+    <div class="q-card" id="qc-2-0">
+      <div class="q-num">QUESTION 7 OF 15</div>
+      <div class="q-text">How clearly do you know your business's profitability at any given time?</div>
+      <div class="q-hint">e.g. Do you know your gross margin, net profit and runway right now without needing to check a spreadsheet?</div>
+      <div class="q-scale">
+        <div class="q-btn" onclick="ans(2,0,1,this)"><div class="q-btn-num">1</div><div class="q-btn-lbl">No idea</div></div>
+        <div class="q-btn" onclick="ans(2,0,2,this)"><div class="q-btn-num">2</div><div class="q-btn-lbl">Rough guess only</div></div>
+        <div class="q-btn" onclick="ans(2,0,3,this)"><div class="q-btn-num">3</div><div class="q-btn-lbl">Know monthly numbers</div></div>
+        <div class="q-btn" onclick="ans(2,0,4,this)"><div class="q-btn-num">4</div><div class="q-btn-lbl">Weekly visibility</div></div>
+        <div class="q-btn" onclick="ans(2,0,5,this)"><div class="q-btn-num">5</div><div class="q-btn-lbl">Live dashboard always</div></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qc-2-1">
+      <div class="q-num">QUESTION 8 OF 15</div>
+      <div class="q-text">How automated is your invoicing, payment collection and follow-up on overdue payments?</div>
+      <div class="q-hint">e.g. Invoices sent automatically, payment reminders triggered, reconciliation done without manual effort.</div>
+      <div class="q-scale">
+        <div class="q-btn" onclick="ans(2,1,1,this)"><div class="q-btn-num">1</div><div class="q-btn-lbl">All manual</div></div>
+        <div class="q-btn" onclick="ans(2,1,2,this)"><div class="q-btn-num">2</div><div class="q-btn-lbl">Partly manual</div></div>
+        <div class="q-btn" onclick="ans(2,1,3,this)"><div class="q-btn-num">3</div><div class="q-btn-lbl">Basic tools used</div></div>
+        <div class="q-btn" onclick="ans(2,1,4,this)"><div class="q-btn-num">4</div><div class="q-btn-lbl">Mostly automated</div></div>
+        <div class="q-btn" onclick="ans(2,1,5,this)"><div class="q-btn-num">5</div><div class="q-btn-lbl">Fully automated</div></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qc-2-2">
+      <div class="q-num">QUESTION 9 OF 15</div>
+      <div class="q-text">How much cash runway does your business have, and do you forecast it regularly?</div>
+      <div class="q-hint">Runway = how many months your business can survive without new revenue. Forecasting = predicting cash needs in advance.</div>
+      <div class="q-scale">
+        <div class="q-btn" onclick="ans(2,2,1,this)"><div class="q-btn-num">1</div><div class="q-btn-lbl">Under 1 month / no forecast</div></div>
+        <div class="q-btn" onclick="ans(2,2,2,this)"><div class="q-btn-num">2</div><div class="q-btn-lbl">1–3 months, rough idea</div></div>
+        <div class="q-btn" onclick="ans(2,2,3,this)"><div class="q-btn-num">3</div><div class="q-btn-lbl">3–6 months with forecast</div></div>
+        <div class="q-btn" onclick="ans(2,2,4,this)"><div class="q-btn-num">4</div><div class="q-btn-lbl">6–12 months runway</div></div>
+        <div class="q-btn" onclick="ans(2,2,5,this)"><div class="q-btn-num">5</div><div class="q-btn-lbl">12+ months, live forecast</div></div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-g" onclick="goPrev(2)">← Back</button>
+      <button class="btn-p" onclick="goNext(2)">Next: Team →</button>
+    </div>
+  </div>
+
+  <!-- ══ PILLAR 3: TEAM ══ -->
+  <div class="pillar-section" id="pillar-3">
+    <div class="pillar-header">
+      <div class="ph-icon-title">
+        <div class="ph-big-icon" style="background:var(--purple-dim);border-color:rgba(127,119,221,.3)">👥</div>
+        <div class="ph-title">Team & Delivery</div>
+      </div>
+      <p class="ph-sub">How well does your team perform, deliver to customers, and operate without constant direction from you?</p>
+    </div>
+
+    <div class="q-card" id="qc-3-0">
+      <div class="q-num">QUESTION 10 OF 15</div>
+      <div class="q-text">How well does your team deliver to customers without your direct involvement in every project?</div>
+      <div class="q-hint">This measures delegation effectiveness — can your team execute to your standard without constant check-ins?</div>
+      <div class="q-scale">
+        <div class="q-btn" onclick="ans(3,0,1,this)"><div class="q-btn-num">1</div><div class="q-btn-lbl">I do everything myself</div></div>
+        <div class="q-btn" onclick="ans(3,0,2,this)"><div class="q-btn-num">2</div><div class="q-btn-lbl">Need constant supervision</div></div>
+        <div class="q-btn" onclick="ans(3,0,3,this)"><div class="q-btn-num">3</div><div class="q-btn-lbl">Handle most things</div></div>
+        <div class="q-btn" onclick="ans(3,0,4,this)"><div class="q-btn-num">4</div><div class="q-btn-lbl">Work independently mostly</div></div>
+        <div class="q-btn" onclick="ans(3,0,5,this)"><div class="q-btn-num">5</div><div class="q-btn-lbl">Fully autonomous</div></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qc-3-1">
+      <div class="q-num">QUESTION 11 OF 15</div>
+      <div class="q-text">How satisfied are your customers with the delivery of your product or service?</div>
+      <div class="q-hint">Based on actual feedback, repeat business, referrals and complaints — not your gut feeling.</div>
+      <div class="q-scale">
+        <div class="q-btn" onclick="ans(3,1,1,this)"><div class="q-btn-num">1</div><div class="q-btn-lbl">Regular complaints</div></div>
+        <div class="q-btn" onclick="ans(3,1,2,this)"><div class="q-btn-num">2</div><div class="q-btn-lbl">Mixed feedback</div></div>
+        <div class="q-btn" onclick="ans(3,1,3,this)"><div class="q-btn-num">3</div><div class="q-btn-lbl">Generally satisfied</div></div>
+        <div class="q-btn" onclick="ans(3,1,4,this)"><div class="q-btn-num">4</div><div class="q-btn-lbl">High satisfaction</div></div>
+        <div class="q-btn" onclick="ans(3,1,5,this)"><div class="q-btn-num">5</div><div class="q-btn-lbl">Raving fans, referrals</div></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qc-3-2">
+      <div class="q-num">QUESTION 12 OF 15</div>
+      <div class="q-text">How automated is your client onboarding and project status communication?</div>
+      <div class="q-hint">e.g. Welcome sequences, milestone updates, completion notifications — do these run automatically?</div>
+      <div class="q-scale">
+        <div class="q-btn" onclick="ans(3,2,1,this)"><div class="q-btn-num">1</div><div class="q-btn-lbl">All manual</div></div>
+        <div class="q-btn" onclick="ans(3,2,2,this)"><div class="q-btn-num">2</div><div class="q-btn-lbl">Mostly manual</div></div>
+        <div class="q-btn" onclick="ans(3,2,3,this)"><div class="q-btn-num">3</div><div class="q-btn-lbl">Some templates</div></div>
+        <div class="q-btn" onclick="ans(3,2,4,this)"><div class="q-btn-num">4</div><div class="q-btn-lbl">Mostly automated</div></div>
+        <div class="q-btn" onclick="ans(3,2,5,this)"><div class="q-btn-num">5</div><div class="q-btn-lbl">Fully automated</div></div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-g" onclick="goPrev(3)">← Back</button>
+      <button class="btn-p" onclick="goNext(3)">Next: Growth →</button>
+    </div>
+  </div>
+
+  <!-- ══ PILLAR 4: GROWTH ══ -->
+  <div class="pillar-section" id="pillar-4">
+    <div class="pillar-header">
+      <div class="ph-icon-title">
+        <div class="ph-big-icon" style="background:rgba(229,85,85,.1);border-color:rgba(229,85,85,.28)">🚀</div>
+        <div class="ph-title">Growth Systems</div>
+      </div>
+      <p class="ph-sub">Are you building a business that grows predictably — or are you dependent on luck, referrals and your own effort?</p>
+    </div>
+
+    <div class="q-card" id="qc-4-0">
+      <div class="q-num">QUESTION 13 OF 15</div>
+      <div class="q-text">How predictable is your revenue month-to-month?</div>
+      <div class="q-hint">Predictability comes from recurring customers, retainers, and systematic lead generation — not one-off projects.</div>
+      <div class="q-scale">
+        <div class="q-btn" onclick="ans(4,0,1,this)"><div class="q-btn-num">1</div><div class="q-btn-lbl">Wildly unpredictable</div></div>
+        <div class="q-btn" onclick="ans(4,0,2,this)"><div class="q-btn-num">2</div><div class="q-btn-lbl">Big swings month to month</div></div>
+        <div class="q-btn" onclick="ans(4,0,3,this)"><div class="q-btn-num">3</div><div class="q-btn-lbl">Somewhat stable</div></div>
+        <div class="q-btn" onclick="ans(4,0,4,this)"><div class="q-btn-num">4</div><div class="q-btn-lbl">Mostly predictable</div></div>
+        <div class="q-btn" onclick="ans(4,0,5,this)"><div class="q-btn-num">5</div><div class="q-btn-lbl">Highly predictable</div></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qc-4-1">
+      <div class="q-num">QUESTION 14 OF 15</div>
+      <div class="q-text">Do you have a clear, repeatable system for getting new customers — beyond referrals and word of mouth?</div>
+      <div class="q-hint">e.g. Content marketing, paid ads, outbound outreach, partnerships — something that runs without you manually doing everything.</div>
+      <div class="q-scale">
+        <div class="q-btn" onclick="ans(4,1,1,this)"><div class="q-btn-num">1</div><div class="q-btn-lbl">Purely referrals / luck</div></div>
+        <div class="q-btn" onclick="ans(4,1,2,this)"><div class="q-btn-num">2</div><div class="q-btn-lbl">Trying things inconsistently</div></div>
+        <div class="q-btn" onclick="ans(4,1,3,this)"><div class="q-btn-num">3</div><div class="q-btn-lbl">1 channel working</div></div>
+        <div class="q-btn" onclick="ans(4,1,4,this)"><div class="q-btn-num">4</div><div class="q-btn-lbl">2 channels working well</div></div>
+        <div class="q-btn" onclick="ans(4,1,5,this)"><div class="q-btn-num">5</div><div class="q-btn-lbl">System runs automatically</div></div>
+      </div>
+    </div>
+
+    <div class="q-card" id="qc-4-2">
+      <div class="q-num">QUESTION 15 OF 15</div>
+      <div class="q-text">How much time do you personally spend working ON the business (strategy, systems) vs. IN the business (doing the work)?</div>
+      <div class="q-hint">Working ON = growing and improving the business. Working IN = doing the daily operational work yourself.</div>
+      <div class="q-scale">
+        <div class="q-btn" onclick="ans(4,2,1,this)"><div class="q-btn-num">1</div><div class="q-btn-lbl">100% IN the business</div></div>
+        <div class="q-btn" onclick="ans(4,2,2,this)"><div class="q-btn-num">2</div><div class="q-btn-lbl">Maybe 10% ON</div></div>
+        <div class="q-btn" onclick="ans(4,2,3,this)"><div class="q-btn-num">3</div><div class="q-btn-lbl">About 25% ON</div></div>
+        <div class="q-btn" onclick="ans(4,2,4,this)"><div class="q-btn-num">4</div><div class="q-btn-lbl">About 40% ON</div></div>
+        <div class="q-btn" onclick="ans(4,2,5,this)"><div class="q-btn-num">5</div><div class="q-btn-lbl">50%+ working ON business</div></div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-g" onclick="goPrev(4)">← Back</button>
+      <button class="btn-p" onclick="showCapture()">See My Results →</button>
+    </div>
+  </div>
+
+  <!-- ══ EMAIL CAPTURE ══ -->
+  <div class="pillar-section" id="pillar-capture">
+    <div style="display:flex;justify-content:center">
+    <div class="capture-card">
+      <h2>Your scorecard is <em>ready!</em></h2>
+      <p>Enter your details to unlock your full Business Health Report — with a personalised radar chart, pillar breakdown and your top 3 priority actions.</p>
+      <div class="cap-score-preview" id="scorePreview"></div>
+      <div class="cap-form">
+        <div>
+          <label class="cap-label">Your name <span style="color:var(--red)">*</span></label>
+          <input type="text" class="cap-input" id="cap-name" placeholder="Full name">
+        </div>
+        <div>
+          <label class="cap-label">Email address <span style="color:var(--red)">*</span></label>
+          <input type="email" class="cap-input" id="cap-email" placeholder="your@email.com">
+        </div>
+        <div>
+          <label class="cap-label">Business name</label>
+          <input type="text" class="cap-input" id="cap-biz" placeholder="Your company / shop name">
+        </div>
+        <div>
+          <label class="cap-label">Industry</label>
+          <select class="cap-input" id="cap-industry" style="appearance:none;cursor:pointer">
+            <option value="" disabled selected>Select industry (optional)</option>
+            <option>Service / Consulting / Agency</option>
+            <option>Manufacturing / Production</option>
+            <option>E-commerce / Retail</option>
+            <option>Healthcare / Clinic</option>
+            <option>Real Estate</option>
+            <option>Education / Coaching</option>
+            <option>Food & Restaurant</option>
+            <option>IT / Software / Tech</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <button class="btn-p" style="width:100%;justify-content:center;padding:14px" onclick="submitCapture()">
+          Generate My Health Report →
+        </button>
+      </div>
+      <p class="cap-note">🔒 No spam. Your email is used only to send your report and occasional tips from Gunjan.</p>
+    </div>
+    </div>
+  </div>
+
+  <!-- ══ GENERATING ══ -->
+  <div class="pillar-section" id="pillar-generating">
+    <div class="gen-wrap">
+      <div class="gen-spinner"></div>
+      <div class="gen-title">Analysing your business health…</div>
+      <div class="gen-sub">Claude AI is building your personalised report</div>
+      <ul class="gen-steps">
+        <li class="gen-step"><div class="gs-dot active" id="gs1"></div>Scoring all 5 pillars</li>
+        <li class="gen-step"><div class="gs-dot" id="gs2"></div>Identifying your weakest area</li>
+        <li class="gen-step"><div class="gs-dot" id="gs3"></div>Building your radar health map</li>
+        <li class="gen-step"><div class="gs-dot" id="gs4"></div>Generating priority recommendations</li>
+        <li class="gen-step"><div class="gs-dot" id="gs5"></div>Preparing your personalised report</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══ REPORT ══ -->
+  <div class="report" id="reportWrap">
+
+    <div class="score-banner">
+      <div class="sb-top">
+        <div>
+          <div class="sb-greeting" id="rep-greeting">Your Business Health Report</div>
+          <div class="sb-title" id="rep-title">Your <em>Business Health</em> Report</div>
+          <p class="sb-sub" id="rep-tagline"></p>
+        </div>
+        <div class="total-ring">
+          <svg viewBox="0 0 130 130" width="130" height="130">
+            <circle class="ring-bg" cx="65" cy="65" r="54"/>
+            <circle class="ring-fill" id="ringFill" cx="65" cy="65" r="54"
+              stroke="#1DB87A" stroke-dasharray="339" stroke-dashoffset="339"/>
+          </svg>
+          <div class="ring-center">
+            <div class="ring-num" id="ringNum">0</div>
+            <div class="ring-denom">/ 100</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pillar breakdown -->
+      <div class="pillar-breakdown" id="pillarBreakdown"></div>
+    </div>
+
+    <!-- Radar Chart -->
+    <div class="radar-wrap">
+      <canvas id="radarChart" width="420" height="360"></canvas>
+    </div>
+
+    <!-- Stats duo -->
+    <div class="stat-duo">
+      <div class="stat-block">
+        <div class="stat-lbl">Weakest pillar</div>
+        <div class="stat-val" id="weakPillar" style="font-size:24px;color:var(--red)">—</div>
+        <div class="stat-sub" id="weakScore">Focus here first for maximum impact</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-lbl">Strongest pillar</div>
+        <div class="stat-val" id="strongPillar" style="font-size:24px;color:var(--teal)">—</div>
+        <div class="stat-sub" id="strongScore">Build on this foundation</div>
+      </div>
+    </div>
+
+    <!-- AI Report body -->
+    <div id="reportBody"></div>
+
+    <!-- Actions -->
+    <div class="rep-actions">
+      <button class="act-btn" onclick="window.print()">🖨 Print report</button>
+      <a href="gunjan_audit_tool.html" class="act-btn">🔍 Take AI Audit too</a>
+      <a href="gunjan_website_final.html#freebies" class="act-btn">📘 Free eBook</a>
+    </div>
+
+    <!-- Call CTA -->
+    <div class="call-cta">
+      <div class="cta-eyebrow">Next step · Free 30-min strategy call</div>
+      <div class="gunjan-mini">
+        <div class="gm-av">GM</div>
+        <div>
+          <div class="gm-name">Gunjan Mathur</div>
+          <div class="gm-role">AI-Powered Business Builder · Coderlab</div>
+        </div>
+      </div>
+      <div class="cta-title">Your scorecard shows exactly<br>where to <em>focus first.</em></div>
+      <p class="cta-hook" id="ctaHook">In 30 minutes, Gunjan will walk through your weakest pillar and show you the 3 specific actions that will have the biggest impact on your business health score — and your bottom line.</p>
+      <div class="cta-features">
+        <span class="cta-feat">Free, no obligation</span>
+        <span class="cta-feat">Based on your exact scores</span>
+        <span class="cta-feat">Specific to your industry</span>
+        <span class="cta-feat">Actionable in 7 days</span>
+      </div>
+      <a href="https://calendly.com/gunjanmathur/30min" target="_blank" class="cal-btn">
+        Book Free 30-Min Strategy Call →
+      </a>
+      <p class="cal-note">Choose a time · Zoom call · Calendar link opens instantly</p>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<script>
+/* ── STATE ── */
+const answers = {}; // answers[pillar][q] = score 1-5
+const PILLARS = [
+  {name:'Lead Generation', icon:'🎯', color:'#1DB87A', qs:3},
+  {name:'Operations',      icon:'⚙️', color:'#378ADD', qs:3},
+  {name:'Finance',         icon:'💰', color:'#F0A500', qs:3},
+  {name:'Team',            icon:'👥', color:'#7F77DD', qs:3},
+  {name:'Growth',          icon:'🚀', color:'#E55555', qs:3}
+];
+let currentPillar = 0;
+let userData = {};
+
+/* Init answer store */
+PILLARS.forEach((_,pi) => { answers[pi] = {}; });
+
+/* ── ANSWER HANDLER ── */
+function ans(pillar, qIdx, score, el) {
+  const card = document.getElementById(`qc-${pillar}-${qIdx}`);
+  card.querySelectorAll('.q-btn').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
+  answers[pillar][qIdx] = score;
+  card.classList.add('answered');
+  updateProgress();
+  updateTabScore(pillar);
+}
+
+function updateTabScore(pillar) {
+  const qs = PILLARS[pillar].qs;
+  let total = 0;
+  for (let i = 0; i < qs; i++) total += answers[pillar][i] || 0;
+  const el = document.getElementById(`tabscore-${pillar}`);
+  if (el) el.textContent = total + '/' + (qs * 5);
+}
+
+function updateProgress() {
+  let answered = 0;
+  PILLARS.forEach((p, pi) => {
+    for (let i = 0; i < p.qs; i++) if (answers[pi][i]) answered++;
+  });
+  const total = PILLARS.reduce((s, p) => s + p.qs, 0);
+  const pct = Math.round(answered / total * 100);
+  document.getElementById('progFill').style.width = pct + '%';
+  document.getElementById('prog-count').textContent = answered + ' / ' + total + ' answered';
+}
+
+/* ── NAVIGATION ── */
+function showPillar(idx) {
+  document.querySelectorAll('.pillar-section').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('pillar-' + idx);
+  if (el) { el.classList.add('active'); el.scrollIntoView({ behavior:'smooth', block:'start' }); }
+  currentPillar = idx;
+
+  // Update tabs
+  PILLARS.forEach((_, pi) => {
+    const tab = document.getElementById('tab-' + pi);
+    if (!tab) return;
+    tab.classList.remove('active', 'done');
+    if (pi === idx) tab.classList.add('active');
+    else if (typeof idx === 'number' && pi < idx) tab.classList.add('done');
+  });
+
+  // Update progress label
+  const labelEl = document.getElementById('prog-label');
+  if (idx < PILLARS.length && labelEl)
+    labelEl.textContent = `Pillar ${idx+1} of 5 — ${PILLARS[idx].name}`;
+}
+
+function goNext(pillar) {
+  // Validate all questions answered
+  for (let i = 0; i < PILLARS[pillar].qs; i++) {
+    if (!answers[pillar][i]) {
+      const card = document.getElementById(`qc-${pillar}-${i}`);
+      card.scrollIntoView({ behavior:'smooth', block:'center' });
+      card.style.borderColor = 'rgba(229,85,85,.5)';
+      setTimeout(() => card.style.borderColor = '', 1500);
+      return;
+    }
+  }
+  if (pillar < PILLARS.length - 1) showPillar(pillar + 1);
+  else showCapture();
+}
+
+function goPrev(pillar) {
+  if (pillar > 0) showPillar(pillar - 1);
+}
+
+function jumpToPillar(idx) {
+  if (idx <= currentPillar || idx === 0) showPillar(idx);
+}
+
+/* ── EMAIL CAPTURE ── */
+function showCapture() {
+  // Build score preview pills
+  const preview = document.getElementById('scorePreview');
+  if (preview) {
+    preview.innerHTML = PILLARS.map((p, pi) => {
+      let total = 0;
+      for (let i = 0; i < p.qs; i++) total += answers[pi][i] || 0;
+      const max = p.qs * 5;
+      const pct = Math.round(total / max * 100);
+      const col = pct >= 70 ? '#1DB87A' : pct >= 40 ? '#F0A500' : '#E55555';
+      return `<span class="csp-pill" style="background:rgba(${hexToRgb(col)},.1);color:${col};border-color:rgba(${hexToRgb(col)},.25)">${p.icon} ${p.name}: ${total}/${max}</span>`;
+    }).join('');
+  }
+  document.querySelectorAll('.pillar-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('pillar-capture').classList.add('active');
+  window.scrollTo({ top: 0, behavior:'smooth' });
+}
+
+function hexToRgb(hex) {
+  const r = parseInt(hex.slice(1,3),16), g = parseInt(hex.slice(3,5),16), b = parseInt(hex.slice(5,7),16);
+  return `${r},${g},${b}`;
+}
+
+/* ── SUBMIT & GENERATE ── */
+async function submitCapture() {
+  const name  = document.getElementById('cap-name').value.trim();
+  const email = document.getElementById('cap-email').value.trim();
+  if (!name) { alert('Please enter your name'); return; }
+  if (!email || !email.includes('@')) { alert('Please enter a valid email'); return; }
+  userData = {
+    name, email,
+    biz:      document.getElementById('cap-biz').value.trim(),
+    industry: document.getElementById('cap-industry').value || 'business'
+  };
+  document.querySelectorAll('.pillar-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('pillar-generating').classList.add('active');
+  window.scrollTo({ top: 0, behavior:'smooth' });
+
+  const steps = ['gs1','gs2','gs3','gs4','gs5'];
+  for (let i = 0; i < steps.length; i++) {
+    await delay(800);
+    document.getElementById(steps[i]).classList.remove('active');
+    document.getElementById(steps[i]).classList.add('done');
+    if (i + 1 < steps.length) document.getElementById(steps[i+1]).classList.add('active');
+  }
+
+  const scores = calcAllScores();
+  const prompt = buildPrompt(scores);
+  let reportData;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        messages:[{role:'user', content: prompt}]
+      })
+    });
+    const data = await res.json();
+    const raw = data.content?.[0]?.text || '';
+    const clean = raw.replace(/```json|```/g,'').trim();
+    reportData = JSON.parse(clean);
+  } catch(e) {
+    reportData = buildFallback(scores);
+  }
+  showReport(scores, reportData);
+}
+
+/* ── SCORE CALC ── */
+function calcAllScores() {
+  return PILLARS.map((p, pi) => {
+    let total = 0;
+    for (let i = 0; i < p.qs; i++) total += answers[pi][i] || 0;
+    return { pillar: pi, name: p.name, icon: p.icon, color: p.color, score: total, max: p.qs * 5, pct: Math.round(total / (p.qs*5) * 100) };
+  });
+}
+
+/* ── PROMPT ── */
+function buildPrompt(scores) {
+  const lines = scores.map(s => `- ${s.name}: ${s.score}/${s.max} (${s.pct}%)`).join('\n');
+  const total = scores.reduce((a,s) => a + s.score, 0);
+  const maxTotal = scores.reduce((a,s) => a + s.max, 0);
+  const overall = Math.round(total / maxTotal * 100);
+  const weakest = [...scores].sort((a,b)=>a.pct-b.pct)[0];
+  const strongest = [...scores].sort((a,b)=>b.pct-a.pct)[0];
+  return `You are Gunjan Mathur's AI assistant. Generate a personalised Business Health Scorecard report for an Indian SME owner.
+
+OWNER: ${userData.name} | Business: ${userData.biz||'their business'} | Industry: ${userData.industry}
+
+SCORES:
+${lines}
+Overall: ${overall}%
+Weakest: ${weakest.name} (${weakest.pct}%)
+Strongest: ${strongest.name} (${strongest.pct}%)
+
+Return ONLY a raw JSON object, no markdown, no backticks:
+{
+  "overall_grade": "A/B/C/D based on ${overall}%",
+  "headline": "one punchy sentence summarising this business's health honestly",
+  "diagnosis": "2-3 sentences — honest, specific diagnosis based on the score pattern. Be direct about what the numbers reveal. Name the industry if relevant.",
+  "weakest_insight": "1 sentence — what the low score in ${weakest.name} specifically means for this type of business",
+  "strongest_insight": "1 sentence — what to do with the strength in ${strongest.name}",
+  "priorities": [
+    {
+      "pillar": "${weakest.name}",
+      "action": "specific action title",
+      "why": "2 sentences — why this is the highest priority based on their exact scores",
+      "tool": "specific AI/automation tool recommendation",
+      "impact": "time or money impact e.g. 5 hrs/week or ₹20,000/month",
+      "difficulty": "Easy/Medium/Hard"
+    },
+    {
+      "pillar": "second weakest pillar name",
+      "action": "specific action title",
+      "why": "2 sentences",
+      "tool": "tool recommendation",
+      "impact": "impact",
+      "difficulty": "Easy/Medium/Hard"
+    },
+    {
+      "pillar": "third priority",
+      "action": "specific action title",
+      "why": "2 sentences",
+      "tool": "tool recommendation",
+      "impact": "impact",
+      "difficulty": "Easy/Medium/Hard"
+    }
+  ],
+  "call_hook": "1 sentence — what Gunjan would specifically help with in a 30-min call, based on these exact scores and industry"
+}`;
+}
+
+/* ── FALLBACK ── */
+function buildFallback(scores) {
+  const sorted = [...scores].sort((a,b) => a.pct - b.pct);
+  const w = sorted[0]; const s = scores.sort((a,b) => b.pct - a.pct)[0];
+  const total = scores.reduce((a,x)=>a+x.score,0);
+  const max = scores.reduce((a,x)=>a+x.max,0);
+  const pct = Math.round(total/max*100);
+  const grade = pct>=80?'B':pct>=60?'C':'D';
+  return {
+    overall_grade: grade,
+    headline: `${userData.name}'s business scores ${pct}% overall — with ${w.name} as the primary growth blocker.`,
+    diagnosis: `Your business shows a mixed health profile. ${w.name} is your biggest gap at ${w.pct}% — this is where operational drag is costing you the most time and money. Your ${s.name} score of ${s.pct}% is a strong foundation to build from.`,
+    weakest_insight: `A ${w.pct}% score in ${w.name} typically means your business is losing 8–15 hours per week to work that could be systematised.`,
+    strongest_insight: `Your ${s.name} strength gives you a stable platform — use it to fund improvements in your weaker pillars.`,
+    priorities: [
+      { pillar: w.name, action: `Systematise your ${w.name.toLowerCase()} with AI automation`, why: `At ${w.pct}%, ${w.name} is your biggest bottleneck. Fixing this one area typically unlocks the most growth for a business at this stage.`, tool: 'Make.com + ChatGPT', impact: '6-10 hrs/week', difficulty: 'Medium' },
+      { pillar: sorted[1].name, action: `Build a repeatable system for ${sorted[1].name.toLowerCase()}`, why: `Your ${sorted[1].name} score of ${sorted[1].pct}% is your second biggest gap. A simple automation here delivers immediate ROI.`, tool: 'Notion AI + Make.com', impact: '3-5 hrs/week', difficulty: 'Easy' },
+      { pillar: sorted[2].name, action: `Improve ${sorted[2].name.toLowerCase()} visibility and control`, why: `Bringing ${sorted[2].name} from ${sorted[2].pct}% to 70%+ would meaningfully improve your overall business health score.`, tool: 'Google Data Studio + Make.com', impact: '₹15,000/month', difficulty: 'Medium' }
+    ],
+    call_hook: `In 30 minutes, Gunjan will show you the exact 3-step plan to move your ${w.name} score from ${w.pct}% to above 70% — using tools that cost under ₹3,000/month.`
+  };
+}
+
+/* ── RENDER REPORT ── */
+function showReport(scores, data) {
+  document.getElementById('pillar-generating').classList.remove('active');
+  const rw = document.getElementById('reportWrap');
+  rw.classList.add('visible');
+  rw.scrollIntoView({ behavior:'smooth', block:'start' });
+
+  const total = scores.reduce((a,s)=>a+s.score,0);
+  const maxT  = scores.reduce((a,s)=>a+s.max,0);
+  const overall = Math.round(total/maxT*100);
+  const band = overall>=80?{label:'Thriving',col:'#1DB87A'}: overall>=60?{label:'Stable',col:'#F0A500'}: overall>=40?{label:'Needs work',col:'#E55555'}:{label:'Critical gaps',col:'#E55555'};
+
+  // Banner
+  document.getElementById('rep-greeting').textContent = `Hi ${userData.name} · Grade ${data.overall_grade}`;
+  document.getElementById('rep-title').innerHTML = `Your business health is <em>${band.label}</em>`;
+  document.getElementById('rep-tagline').textContent = data.headline;
+
+  // Ring animation
+  setTimeout(() => {
+    const ring = document.getElementById('ringFill');
+    const num  = document.getElementById('ringNum');
+    const circ = 339;
+    ring.style.stroke = band.col;
+    ring.style.strokeDashoffset = circ - (overall/100)*circ;
+    let n = 0;
+    const iv = setInterval(() => { num.textContent = Math.min(++n, overall); if(n>=overall) clearInterval(iv); }, 20);
+  }, 300);
+
+  // Pillar breakdown
+  const weak    = scores.reduce((a,s)=>s.pct<a.pct?s:a, scores[0]);
+  const strong  = scores.reduce((a,s)=>s.pct>a.pct?s:a, scores[0]);
+  document.getElementById('weakPillar').textContent   = weak.icon + ' ' + weak.name;
+  document.getElementById('weakScore').textContent    = weak.pct + '% — focus here first';
+  document.getElementById('strongPillar').textContent = strong.icon + ' ' + strong.name;
+  document.getElementById('strongScore').textContent  = strong.pct + '% — your foundation';
+
+  const pb = document.getElementById('pillarBreakdown');
+  pb.innerHTML = scores.map(s => {
+    const col = s.pct>=70?s.color: s.pct>=40?'#F0A500':'#E55555';
+    return `<div class="pb-card">
+      <div class="pb-icon">${s.icon}</div>
+      <div class="pb-name">${s.name}</div>
+      <div class="pb-num" style="color:${col}">${s.pct}%</div>
+      <div class="pb-bar"><div class="pb-fill" id="pbf-${s.pillar}" style="width:0%;background:${col}"></div></div>
+    </div>`;
+  }).join('');
+  setTimeout(() => scores.forEach(s => {
+    const el = document.getElementById('pbf-'+s.pillar);
+    if(el) el.style.width = s.pct + '%';
+  }), 400);
+
+  // Draw radar
+  drawRadar(scores);
+
+  // Report body
+  const rb = document.getElementById('reportBody');
+  rb.innerHTML = `
+  <div class="rep-card">
+    <h3><span class="rep-icon">📋</span> Overall diagnosis</h3>
+    <div style="font-size:14px;color:var(--muted);line-height:1.8;font-weight:300">
+      <p>${data.diagnosis}</p>
+      <p style="margin-top:10px"><strong style="color:var(--white)">Weakest area:</strong> ${data.weakest_insight}</p>
+      <p style="margin-top:6px"><strong style="color:var(--white)">Your strength:</strong> ${data.strongest_insight}</p>
+    </div>
+  </div>
+  <div class="rep-card">
+    <h3><span class="rep-icon">🎯</span> Your top 3 priority actions</h3>
+    <div class="rec-list">
+      ${data.priorities.map((p,i)=>{
+        const col = i===0?'var(--red)':i===1?'var(--amber)':'var(--teal)';
+        const bg  = i===0?'rgba(229,85,85,.12)':i===1?'rgba(240,165,0,.12)':'rgba(29,184,122,.12)';
+        const bc  = i===0?'rgba(229,85,85,.25)':i===1?'rgba(240,165,0,.25)':'rgba(29,184,122,.25)';
+        return `<div class="rec-item">
+          <div class="rec-num" style="background:${bg};color:${col};border-color:${bc}">${i+1}</div>
+          <div>
+            <div class="rec-title">${p.action} <span style="font-size:11px;color:var(--muted);font-weight:300">— ${p.pillar}</span></div>
+            <div class="rec-desc">${p.why}</div>
+            <div class="rec-tags">
+              <span class="rec-tag" style="background:var(--teal-glow);color:var(--teal);border:1px solid var(--border-teal)">Tool: ${p.tool}</span>
+              <span class="rec-tag" style="background:var(--amber-dim);color:var(--amber);border:1px solid rgba(240,165,0,.25)">Impact: ${p.impact}</span>
+              <span class="rec-tag" style="background:rgba(255,255,255,.05);color:var(--muted);border:1px solid var(--border)">Effort: ${p.difficulty}</span>
+            </div>
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+
+  // CTA hook
+  const hookEl = document.getElementById('ctaHook');
+  if (hookEl && data.call_hook) hookEl.textContent = data.call_hook;
+}
+
+/* ── RADAR CHART ── */
+function drawRadar(scores) {
+  const canvas = document.getElementById('radarChart');
+  if (!canvas) return;
+  const dpr  = window.devicePixelRatio || 1;
+  const W    = canvas.offsetWidth || 420;
+  const H    = 360;
+  canvas.width  = W * dpr;
+  canvas.height = H * dpr;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  const cx = W / 2, cy = H / 2 + 10;
+  const R  = Math.min(W, H) * 0.36;
+  const n  = 5;
+  const labels = scores.map(s => s.icon + ' ' + s.name);
+  const vals   = scores.map(s => s.pct / 100);
+  const angle0 = -Math.PI / 2;
+
+  function pt(i, r) {
+    const a = angle0 + (i / n) * Math.PI * 2;
+    return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  }
+
+  // Grid rings
+  [.2,.4,.6,.8,1].forEach(frac => {
+    ctx.beginPath();
+    for (let i = 0; i <= n; i++) {
+      const [x, y] = pt(i % n, R * frac);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    if (frac === .4 || frac === .8) {
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.font = `400 9px 'DM Mono', monospace`;
+      ctx.textAlign = 'center';
+      ctx.fillText((frac * 100).toFixed(0) + '%', cx + 6, cy - R * frac + 3);
+    }
+  });
+
+  // Spokes
+  for (let i = 0; i < n; i++) {
+    const [x, y] = pt(i, R);
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(x, y);
+    ctx.strokeStyle = 'rgba(255,255,255,0.08)'; ctx.lineWidth = 1; ctx.stroke();
+  }
+
+  // Filled area
+  ctx.beginPath();
+  scores.forEach((s, i) => {
+    const [x, y] = pt(i, R * vals[i]);
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  });
+  ctx.closePath();
+  ctx.fillStyle   = 'rgba(29,184,122,0.14)';
+  ctx.strokeStyle = '#1DB87A';
+  ctx.lineWidth   = 2;
+  ctx.fill(); ctx.stroke();
+
+  // Data dots
+  scores.forEach((s, i) => {
+    const [x, y] = pt(i, R * vals[i]);
+    ctx.beginPath(); ctx.arc(x, y, 5, 0, Math.PI*2);
+    const col = vals[i] >= .7 ? '#1DB87A' : vals[i] >= .4 ? '#F0A500' : '#E55555';
+    ctx.fillStyle = col; ctx.fill();
+    ctx.strokeStyle = 'rgba(10,10,15,.8)'; ctx.lineWidth = 2; ctx.stroke();
+    // Score label near dot
+    ctx.fillStyle = col;
+    ctx.font = `700 11px 'DM Mono', monospace`;
+    ctx.textAlign = 'center';
+    const offset = 18;
+    const a = angle0 + (i/n)*Math.PI*2;
+    ctx.fillText(s.pct + '%', x + Math.cos(a)*offset, y + Math.sin(a)*offset + 4);
+  });
+
+  // Axis labels
+  for (let i = 0; i < n; i++) {
+    const [x, y] = pt(i, R + 28);
+    ctx.fillStyle = 'rgba(245,244,239,0.6)';
+    ctx.font = `500 11px 'DM Sans', sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.fillText(labels[i], x, y + 4);
+  }
+}
+
+/* ── UTILS ── */
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+</script>
+</body>
+</html>

@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free AI SOP Generator — Gunjan Mathur</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:#0A0A0F; --dark:#111118; --card:#16161F; --card2:#1C1C27;
+  --teal:#1DB87A;  --teal-dim:#0F6E4A; --teal-glow:rgba(29,184,122,.12);
+  --amber:#F0A500; --amber-dim:rgba(240,165,0,.14);
+  --white:#F5F4EF; --muted:#7A7A8A;
+  --border:rgba(255,255,255,.07); --border-teal:rgba(29,184,122,.25);
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',sans-serif; --mono:'DM Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:var(--sans);
+  font-size:15px;line-height:1.65;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:.4}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--dark)}
+::-webkit-scrollbar-thumb{background:var(--teal-dim);border-radius:2px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;background:rgba(10,10,15,.9);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-av{width:36px;height:36px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal-dim),var(--teal));
+  border:2px solid var(--border-teal);display:flex;align-items:center;
+  justify-content:center;font-family:var(--serif);font-size:12px;
+  font-weight:700;color:var(--black);flex-shrink:0}
+.nav-name{font-family:var(--serif);font-size:16px;font-weight:700;
+  color:var(--white);letter-spacing:-.02em;line-height:1}
+.nav-sub{font-family:var(--mono);font-size:9px;color:var(--teal);
+  letter-spacing:.07em;text-transform:uppercase;opacity:.8;margin-top:2px}
+.nav-back{font-size:13px;font-weight:500;color:var(--muted);
+  text-decoration:none;transition:color .2s}
+.nav-back:hover{color:var(--white)}
+
+/* LAYOUT */
+.app{display:grid;grid-template-columns:380px 1fr;min-height:100vh;
+  padding-top:64px;max-width:1300px;margin:0 auto}
+
+/* ── LEFT PANEL (input) ── */
+.left-panel{
+  background:var(--dark);border-right:1px solid var(--border);
+  padding:36px 28px;display:flex;flex-direction:column;gap:0;
+  position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;
+}
+.left-panel::-webkit-scrollbar{width:3px}
+.left-panel::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+.panel-eyebrow{font-family:var(--mono);font-size:10px;color:var(--teal);
+  letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.panel-title{font-family:var(--serif);font-size:24px;font-weight:700;
+  color:var(--white);letter-spacing:-.02em;line-height:1.15;margin-bottom:6px}
+.panel-title em{color:var(--teal);font-style:italic}
+.panel-sub{font-size:13px;color:var(--muted);line-height:1.65;font-weight:300;
+  margin-bottom:28px}
+
+/* form fields */
+.field{margin-bottom:16px}
+.field-label{display:block;font-size:11px;font-weight:500;color:var(--muted);
+  font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.field-label span{color:#E55555;margin-left:2px}
+.field-input,.field-select,.field-textarea{
+  width:100%;background:var(--card);border:1px solid var(--border);
+  border-radius:9px;padding:11px 14px;font-family:var(--sans);
+  font-size:13px;color:var(--white);outline:none;
+  transition:border-color .2s,background .2s}
+.field-input:focus,.field-select:focus,.field-textarea:focus{
+  border-color:var(--border-teal);background:rgba(22,22,31,.9)}
+.field-input::placeholder,.field-textarea::placeholder{color:var(--muted)}
+.field-select{appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237A7A8A' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center}
+.field-select option{background:var(--card2);color:var(--white)}
+.field-textarea{resize:vertical;min-height:80px;line-height:1.6}
+
+/* tag chips for optional fields */
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tag-chip{
+  font-size:11px;padding:4px 10px;border-radius:100px;cursor:pointer;
+  border:1px solid var(--border);background:rgba(255,255,255,.04);
+  color:var(--muted);transition:all .2s;font-family:var(--mono);
+  user-select:none;
+}
+.tag-chip:hover{border-color:var(--border-teal);color:var(--teal);
+  background:var(--teal-glow)}
+.tag-chip.active{border-color:var(--teal);color:var(--teal);
+  background:var(--teal-glow)}
+
+.divider-line{height:1px;background:var(--border);margin:20px 0}
+
+/* generate button */
+.btn-generate{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--teal);color:var(--black);font-family:var(--sans);
+  font-size:14px;font-weight:500;padding:14px;border-radius:9px;
+  border:none;cursor:pointer;transition:all .2s;margin-top:4px;
+}
+.btn-generate:hover{background:#22d48e;transform:translateY(-1px)}
+.btn-generate:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* example pills */
+.examples-label{font-size:11px;color:var(--muted);font-family:var(--mono);
+  letter-spacing:.05em;text-transform:uppercase;margin-bottom:8px;display:block}
+.example-pill{
+  display:inline-block;margin:0 4px 6px 0;
+  font-size:11px;padding:4px 11px;border-radius:100px;cursor:pointer;
+  border:1px solid var(--border);background:rgba(255,255,255,.03);
+  color:var(--muted);transition:all .18s;
+}
+.example-pill:hover{border-color:var(--border-teal);color:var(--teal);
+  background:var(--teal-glow)}
+
+/* sop count badge */
+.sop-count{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--card2);border-radius:9px;padding:10px 14px;margin-bottom:20px;
+  font-size:12px;color:var(--muted);
+}
+.sop-count strong{color:var(--teal);font-family:var(--serif);font-size:18px}
+
+/* ── RIGHT PANEL (output) ── */
+.right-panel{padding:36px 40px;min-height:calc(100vh - 64px)}
+
+/* tabs for multiple SOPs */
+.sop-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;
+  align-items:center}
+.sop-tab{
+  display:flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:500;padding:8px 16px;border-radius:9px;
+  border:1px solid var(--border);color:var(--muted);
+  cursor:pointer;transition:all .2s;background:transparent;
+  font-family:var(--sans);
+}
+.sop-tab:hover{border-color:rgba(255,255,255,.15);color:var(--white)}
+.sop-tab.active{background:var(--teal-glow);border-color:var(--border-teal);
+  color:var(--teal)}
+.sop-tab-close{width:16px;height:16px;border-radius:50%;
+  background:rgba(255,255,255,.08);display:inline-flex;
+  align-items:center;justify-content:center;font-size:10px;
+  transition:background .2s;cursor:pointer}
+.sop-tab-close:hover{background:rgba(229,85,85,.3);color:#ff8080}
+.btn-new-sop{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12px;font-weight:500;color:var(--muted);
+  padding:8px 14px;border-radius:9px;border:1px dashed var(--border);
+  cursor:pointer;background:transparent;transition:all .2s;font-family:var(--sans);
+}
+.btn-new-sop:hover{border-color:var(--border-teal);color:var(--teal)}
+
+/* empty / welcome state */
+.empty-state{
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;
+  min-height:60vh;gap:16px;
+}
+.empty-icon{font-size:52px;opacity:.5}
+.empty-title{font-family:var(--serif);font-size:26px;font-weight:700;
+  color:var(--white);letter-spacing:-.02em}
+.empty-title em{color:var(--teal);font-style:italic}
+.empty-sub{font-size:14px;color:var(--muted);max-width:420px;
+  line-height:1.7;font-weight:300}
+.empty-examples{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.empty-ex-pill{
+  font-size:12px;padding:6px 14px;border-radius:100px;cursor:pointer;
+  border:1px solid var(--border);background:rgba(255,255,255,.03);
+  color:var(--muted);transition:all .2s;
+}
+.empty-ex-pill:hover{border-color:var(--border-teal);color:var(--teal);
+  background:var(--teal-glow)}
+
+/* generating state */
+.generating-state{
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;min-height:60vh;gap:0;text-align:center;
+}
+.gen-orb{
+  width:80px;height:80px;border-radius:50%;
+  border:3px solid var(--border);
+  border-top-color:var(--teal);
+  animation:spin 1s linear infinite;margin-bottom:24px;
+  position:relative;
+}
+.gen-orb::after{
+  content:'';position:absolute;inset:8px;border-radius:50%;
+  border:2px solid var(--border);border-bottom-color:rgba(29,184,122,.4);
+  animation:spin 1.5s linear infinite reverse;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.gen-title{font-family:var(--serif);font-size:22px;font-weight:700;
+  color:var(--white);margin-bottom:8px;letter-spacing:-.02em}
+.gen-sub{font-size:13px;color:var(--muted);font-weight:300;margin-bottom:28px}
+.gen-tasks{list-style:none;display:flex;flex-direction:column;gap:8px;
+  max-width:300px;margin:0 auto}
+.gen-task{display:flex;align-items:center;gap:10px;font-size:13px;
+  color:var(--muted);text-align:left}
+.gt-dot{width:7px;height:7px;border-radius:50%;background:var(--border);
+  flex-shrink:0;transition:background .4s}
+.gt-dot.done{background:var(--teal)}
+.gt-dot.live{background:var(--teal);animation:blink 1.2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* SOP document */
+.sop-document{animation:fadeIn .4s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+.sop-doc-header{
+  background:linear-gradient(135deg,#080E0B,#0C1810);
+  border:1px solid var(--border-teal);border-radius:18px;
+  padding:32px 36px;margin-bottom:20px;position:relative;overflow:hidden;
+}
+.sop-doc-header::before{
+  content:'';position:absolute;top:-50px;right:-50px;
+  width:200px;height:200px;
+  background:radial-gradient(circle,rgba(29,184,122,.1),transparent 60%);
+  pointer-events:none;
+}
+.sop-meta-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.sop-meta-badge{
+  font-family:var(--mono);font-size:10px;letter-spacing:.06em;
+  padding:4px 11px;border-radius:100px;border:1px solid;
+}
+.smb-teal{background:var(--teal-glow);color:var(--teal);border-color:var(--border-teal)}
+.smb-amber{background:var(--amber-dim);color:var(--amber);border-color:rgba(240,165,0,.28)}
+.smb-gray{background:rgba(255,255,255,.05);color:var(--muted);border-color:var(--border)}
+.sop-title{font-family:var(--serif);font-size:clamp(22px,2.5vw,32px);
+  font-weight:700;color:var(--white);letter-spacing:-.025em;margin-bottom:8px}
+.sop-purpose{font-size:14px;color:var(--muted);line-height:1.7;font-weight:300}
+.sop-purpose strong{color:var(--white);font-weight:500}
+
+/* action bar */
+.action-bar{
+  display:flex;gap:10px;align-items:center;
+  margin-bottom:20px;flex-wrap:wrap;
+}
+.act-btn{
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:12px;font-weight:500;color:var(--muted);
+  padding:8px 16px;border-radius:8px;border:1px solid var(--border);
+  background:transparent;cursor:pointer;transition:all .2s;
+  text-decoration:none;font-family:var(--sans);
+}
+.act-btn:hover{border-color:var(--border-teal);color:var(--teal)}
+.act-btn.primary{background:var(--teal);color:var(--black);
+  border-color:var(--teal)}
+.act-btn.primary:hover{background:#22d48e;color:var(--black)}
+
+/* SOP body sections */
+.sop-section{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;margin-bottom:12px;overflow:hidden;
+}
+.sop-section-header{
+  padding:16px 20px;display:flex;align-items:center;
+  justify-content:space-between;cursor:pointer;
+  border-bottom:1px solid var(--border);transition:background .2s;
+  user-select:none;
+}
+.sop-section-header:hover{background:rgba(255,255,255,.02)}
+.ssh-left{display:flex;align-items:center;gap:12px}
+.ssh-icon{
+  width:32px;height:32px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0;
+}
+.ssh-title{font-family:var(--serif);font-size:15px;font-weight:700;
+  color:var(--white);letter-spacing:-.01em}
+.ssh-count{font-size:11px;color:var(--muted);font-family:var(--mono)}
+.ssh-chevron{font-size:11px;color:var(--muted);transition:transform .25s}
+.sop-section.collapsed .ssh-chevron{transform:rotate(-90deg)}
+.sop-section-body{padding:16px 20px}
+.sop-section.collapsed .sop-section-body{display:none}
+
+/* step list */
+.step-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.step-item{
+  display:grid;grid-template-columns:28px 1fr auto;
+  align-items:flex-start;gap:12px;padding:12px 14px;
+  background:var(--card2);border-radius:9px;
+  border:1px solid transparent;transition:border-color .2s;
+}
+.step-item:hover{border-color:var(--border)}
+.step-num{
+  width:28px;height:28px;border-radius:50%;flex-shrink:0;
+  background:var(--teal-glow);border:1px solid var(--border-teal);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:11px;font-weight:700;color:var(--teal);
+}
+.step-content{}
+.step-title{font-size:13px;font-weight:500;color:var(--white);
+  margin-bottom:3px;line-height:1.4}
+.step-detail{font-size:12px;color:var(--muted);line-height:1.6;font-weight:300}
+.step-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.step-tag{font-size:10px;padding:2px 8px;border-radius:100px;
+  font-family:var(--mono);border:1px solid}
+.st-who{background:rgba(127,119,221,.12);color:#9F99E8;border-color:rgba(127,119,221,.28)}
+.st-time{background:var(--amber-dim);color:var(--amber);border-color:rgba(240,165,0,.28)}
+.st-tool{background:var(--teal-glow);color:var(--teal);border-color:var(--border-teal)}
+.st-warn{background:rgba(229,85,85,.12);color:#FF8080;border-color:rgba(229,85,85,.28)}
+.step-check{
+  width:18px;height:18px;border-radius:5px;
+  border:1.5px solid var(--border);flex-shrink:0;cursor:pointer;
+  transition:all .2s;display:flex;align-items:center;justify-content:center;
+  margin-top:2px;
+}
+.step-check:hover{border-color:var(--teal)}
+.step-check.checked{background:var(--teal);border-color:var(--teal)}
+.step-check.checked::after{content:'✓';font-size:10px;color:var(--black);font-weight:700}
+
+/* info cards inside sections */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.info-card{background:var(--card2);border-radius:9px;padding:12px 14px}
+.info-label{font-family:var(--mono);font-size:9px;color:var(--muted);
+  letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.info-val{font-size:13px;color:var(--white);font-weight:500;line-height:1.4}
+
+/* checklist grid */
+.check-list{list-style:none;display:flex;flex-direction:column;gap:7px}
+.check-item{display:flex;align-items:flex-start;gap:10px;
+  font-size:13px;color:var(--muted);line-height:1.55}
+.ci-icon{font-size:13px;flex-shrink:0;margin-top:1px}
+
+/* KPI table */
+.kpi-table{width:100%;border-collapse:collapse}
+.kpi-table th{font-family:var(--mono);font-size:10px;color:var(--muted);
+  letter-spacing:.06em;text-transform:uppercase;text-align:left;
+  padding:8px 12px;border-bottom:1px solid var(--border)}
+.kpi-table td{font-size:13px;color:var(--white);padding:10px 12px;
+  border-bottom:1px solid rgba(255,255,255,.04)}
+.kpi-table tr:last-child td{border-bottom:none}
+.kpi-table tr:hover td{background:rgba(255,255,255,.02)}
+
+/* CTA card at bottom */
+.cta-strip{
+  background:linear-gradient(135deg,#080E0B,#0C1810);
+  border:1px solid var(--border-teal);border-radius:18px;
+  padding:32px 36px;margin-top:24px;
+  display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center;
+}
+.cs-title{font-family:var(--serif);font-size:20px;font-weight:700;
+  color:var(--white);letter-spacing:-.02em;margin-bottom:6px}
+.cs-title em{color:var(--teal);font-style:italic}
+.cs-sub{font-size:13px;color:var(--muted);line-height:1.65;font-weight:300}
+.cs-sub strong{color:var(--white);font-weight:500}
+.cal-btn{display:inline-flex;align-items:center;gap:8px;
+  background:var(--teal);color:var(--black);font-size:13px;font-weight:500;
+  padding:12px 24px;border-radius:9px;text-decoration:none;
+  white-space:nowrap;transition:all .2s;border:none;cursor:pointer}
+.cal-btn:hover{background:#22d48e;transform:translateY(-1px)}
+
+/* responsive placeholder for empty right */
+.right-placeholder{
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);font-size:13px;min-height:200px;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="gunjan_website_final.html" class="nav-logo">
+    <div class="nav-av">GM</div>
+    <div>
+      <div class="nav-name">Gunjan Mathur</div>
+      <div class="nav-sub">AI-Powered Business Builder</div>
+    </div>
+  </a>
+  <a href="gunjan_website_final.html" class="nav-back">← Back to main site</a>
+</nav>
+
+<div class="app">
+
+  <!-- ══ LEFT PANEL ══ -->
+  <div class="left-panel">
+    <div class="panel-eyebrow">Free AI Tool · Instant results</div>
+    <h1 class="panel-title">AI <em>SOP</em> Generator</h1>
+    <p class="panel-sub">Describe any repeatable task in your business. Get a complete, formatted Standard Operating Procedure in seconds — ready for your team.</p>
+
+    <!-- SOP count -->
+    <div class="sop-count">
+      <span>SOPs generated this session</span>
+      <strong id="sopCount">0</strong>
+    </div>
+
+    <!-- Examples -->
+    <span class="examples-label">Quick examples — click to fill</span>
+    <div style="margin-bottom:20px">
+      <span class="example-pill" onclick="fillExample('client-onboard')">Client onboarding</span>
+      <span class="example-pill" onclick="fillExample('lead-followup')">Lead follow-up</span>
+      <span class="example-pill" onclick="fillExample('invoice-payment')">Invoice & payment</span>
+      <span class="example-pill" onclick="fillExample('social-post')">Social media posting</span>
+      <span class="example-pill" onclick="fillExample('hiring')">New hire onboarding</span>
+      <span class="example-pill" onclick="fillExample('complaint')">Customer complaint</span>
+    </div>
+
+    <div class="divider-line"></div>
+
+    <!-- FORM -->
+    <div class="field">
+      <label class="field-label">Process name <span>*</span></label>
+      <input type="text" class="field-input" id="f-process"
+        placeholder="e.g. Client onboarding after sale">
+    </div>
+
+    <div class="field">
+      <label class="field-label">Business type <span>*</span></label>
+      <select class="field-select" id="f-biztype">
+        <option value="" disabled selected>Select your business type</option>
+        <option>Service / Consulting / Agency</option>
+        <option>Manufacturing / Production</option>
+        <option>E-commerce / Retail</option>
+        <option>Healthcare / Clinic</option>
+        <option>Real Estate</option>
+        <option>Education / Coaching</option>
+        <option>Restaurant / Food</option>
+        <option>IT / Software</option>
+        <option>Construction</option>
+        <option>Logistics</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Describe what happens in this process <span>*</span></label>
+      <textarea class="field-textarea" id="f-desc" rows="4"
+        placeholder="e.g. When a new client signs up, we need to send them a welcome email, create a project folder, book a kickoff call, and assign tasks to the team..."></textarea>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Who is responsible?</label>
+      <input type="text" class="field-input" id="f-owner"
+        placeholder="e.g. Sales manager, Operations team, Founder">
+    </div>
+
+    <div class="field">
+      <label class="field-label">Team members involved</label>
+      <input type="text" class="field-input" id="f-team"
+        placeholder="e.g. Sales rep, Project manager, Finance">
+    </div>
+
+    <div class="field">
+      <label class="field-label">Tools / software used</label>
+      <input type="text" class="field-input" id="f-tools"
+        placeholder="e.g. WhatsApp, Google Sheets, Notion, Zoho">
+    </div>
+
+    <div class="field">
+      <label class="field-label">How often does this process happen?</label>
+      <select class="field-select" id="f-freq">
+        <option value="" disabled selected>Select frequency</option>
+        <option>Daily (multiple times)</option>
+        <option>Daily (once)</option>
+        <option>Weekly</option>
+        <option>Monthly</option>
+        <option>Per project / per client</option>
+        <option>As needed</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Include sections</label>
+      <div class="tag-row" id="sectionTags">
+        <span class="tag-chip active" data-val="steps">Step-by-step</span>
+        <span class="tag-chip active" data-val="kpis">KPIs & metrics</span>
+        <span class="tag-chip active" data-val="checklist">Quick checklist</span>
+        <span class="tag-chip active" data-val="automation">Automation tips</span>
+        <span class="tag-chip" data-val="errors">Common errors</span>
+        <span class="tag-chip" data-val="training">Training notes</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label">Language preference</label>
+      <select class="field-select" id="f-lang">
+        <option value="english" selected>English</option>
+        <option value="hinglish">Hinglish (Hindi + English mix)</option>
+        <option value="hindi">Hindi</option>
+      </select>
+    </div>
+
+    <div class="divider-line"></div>
+
+    <button class="btn-generate" id="btnGenerate" onclick="generateSOP()">
+      <span id="btnText">✦ Generate SOP</span>
+    </button>
+
+    <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px;line-height:1.5">
+      Free · Powered by Claude AI · No account needed
+    </p>
+  </div>
+
+  <!-- ══ RIGHT PANEL ══ -->
+  <div class="right-panel" id="rightPanel">
+
+    <!-- SOP tabs -->
+    <div class="sop-tabs" id="sopTabs" style="display:none">
+      <!-- tabs injected here -->
+      <button class="btn-new-sop" onclick="resetForNew()">+ New SOP</button>
+    </div>
+
+    <!-- States -->
+    <div id="stateEmpty" class="empty-state">
+      <div class="empty-icon">📋</div>
+      <div class="empty-title">Your <em>SOPs</em> appear here</div>
+      <p class="empty-sub">Fill in the form on the left and click Generate. Claude AI will build a complete, formatted SOP for your team in seconds.</p>
+      <div class="empty-examples">
+        <span class="empty-ex-pill" onclick="fillExample('client-onboard')">Client onboarding</span>
+        <span class="empty-ex-pill" onclick="fillExample('lead-followup')">Lead follow-up</span>
+        <span class="empty-ex-pill" onclick="fillExample('invoice-payment')">Invoice & payment</span>
+        <span class="empty-ex-pill" onclick="fillExample('social-post')">Social media posting</span>
+      </div>
+    </div>
+
+    <div id="stateGenerating" style="display:none">
+      <div class="generating-state">
+        <div class="gen-orb"></div>
+        <div class="gen-title">Building your SOP…</div>
+        <div class="gen-sub">Claude AI is writing your procedure</div>
+        <ul class="gen-tasks">
+          <li class="gen-task"><div class="gt-dot live" id="gt1"></div>Analysing your process</li>
+          <li class="gen-task"><div class="gt-dot" id="gt2"></div>Writing step-by-step instructions</li>
+          <li class="gen-task"><div class="gt-dot" id="gt3"></div>Adding responsibilities & timings</li>
+          <li class="gen-task"><div class="gt-dot" id="gt4"></div>Creating checklist & KPIs</li>
+          <li class="gen-task"><div class="gt-dot" id="gt5"></div>Adding automation recommendations</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="stateResult" style="display:none">
+      <!-- injected dynamically -->
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ── STATE ── */
+const sops = [];       // array of {id, title, data}
+let activeSopId = null;
+let sopCounter  = 0;
+let isGenerating = false;
+
+const SECTIONS_DEFAULT = ['steps','kpis','checklist','automation'];
+
+/* ── TAG CHIPS TOGGLE ── */
+document.querySelectorAll('.tag-chip').forEach(chip => {
+  chip.addEventListener('click', () => chip.classList.toggle('active'));
+});
+
+function getSelectedSections() {
+  return [...document.querySelectorAll('.tag-chip.active')].map(c => c.dataset.val);
+}
+
+/* ── EXAMPLE FILLER ── */
+const EXAMPLES = {
+  'client-onboard':{
+    process:'Client onboarding after sale confirmed',
+    biztype:'Service / Consulting / Agency',
+    desc:'When a new client signs and pays, we need to send a welcome email with all details, create a project folder in Google Drive, add them to our project management tool, book a kickoff call for this week, assign tasks to the project team, and send them a WhatsApp welcome message.',
+    owner:'Project Manager',team:'Sales rep, Project manager, Accounts',
+    tools:'WhatsApp, Google Drive, Notion, Zoho CRM',freq:'Per project / per client'
+  },
+  'lead-followup':{
+    process:'Lead follow-up after initial enquiry',
+    biztype:'Service / Consulting / Agency',
+    desc:'When a new lead comes in via website form, WhatsApp, or phone call, we need to respond within 30 minutes, understand their requirement, send a relevant case study, schedule a discovery call, and follow up if no reply within 2 days.',
+    owner:'Sales rep',team:'Sales rep, Founder',
+    tools:'WhatsApp, Gmail, Zoho CRM',freq:'Daily (multiple times)'
+  },
+  'invoice-payment':{
+    process:'Invoice generation and payment follow-up',
+    biztype:'Service / Consulting / Agency',
+    desc:'After a project milestone is completed, we generate an invoice in our accounting software, send it via email and WhatsApp, confirm receipt, follow up if payment not received in 7 days, and reconcile in our accounts tracker.',
+    owner:'Accounts / Finance team',team:'Project manager, Accounts',
+    tools:'Zoho Books, Gmail, WhatsApp, Google Sheets',freq:'Weekly'
+  },
+  'social-post':{
+    process:'Social media content creation and posting',
+    biztype:'Service / Consulting / Agency',
+    desc:'Every week we need to plan 5 LinkedIn posts and 3 Instagram posts. This involves brainstorming topics, writing captions, creating or sourcing visuals, getting approval, scheduling through our tool, and monitoring engagement.',
+    owner:'Marketing team / Social media manager',team:'Marketing, Founder for approval',
+    tools:'Canva, Buffer, ChatGPT, Google Sheets',freq:'Weekly'
+  },
+  'hiring':{
+    process:'New team member onboarding',
+    biztype:'Service / Consulting / Agency',
+    desc:'When a new hire joins, we need to set up their email and tools access, share the company handbook, introduce them to the team, assign a buddy, complete first week training, collect documents, and set 30-day goals.',
+    owner:'HR / Founder',team:'HR, IT, Direct manager',
+    tools:'Gmail, Google Drive, Notion, Slack',freq:'As needed'
+  },
+  'complaint':{
+    process:'Customer complaint resolution',
+    biztype:'Service / Consulting / Agency',
+    desc:'When a customer complaint comes in via any channel, we acknowledge within 2 hours, investigate the root cause, respond with resolution within 24 hours, apply the fix, follow up to confirm satisfaction, and log in our issues tracker.',
+    owner:'Customer success / Operations manager',team:'Support team, Operations, Management if escalated',
+    tools:'WhatsApp, Gmail, Zoho Desk, Google Sheets',freq:'As needed'
+  }
+};
+
+function fillExample(key) {
+  const ex = EXAMPLES[key];
+  if (!ex) return;
+  document.getElementById('f-process').value  = ex.process;
+  const sel = document.getElementById('f-biztype');
+  [...sel.options].forEach(o => { if(o.value===ex.biztype) o.selected = true; });
+  document.getElementById('f-desc').value    = ex.desc;
+  document.getElementById('f-owner').value   = ex.owner;
+  document.getElementById('f-team').value    = ex.team;
+  document.getElementById('f-tools').value   = ex.tools;
+  const freq = document.getElementById('f-freq');
+  [...freq.options].forEach(o => { if(o.value===ex.freq) o.selected = true; });
+  document.getElementById('f-process').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* ── GENERATE ── */
+async function generateSOP() {
+  const process = document.getElementById('f-process').value.trim();
+  const biztype = document.getElementById('f-biztype').value;
+  const desc    = document.getElementById('f-desc').value.trim();
+  if (!process) { alert('Please enter a process name'); return; }
+  if (!biztype) { alert('Please select your business type'); return; }
+  if (!desc)    { alert('Please describe the process'); return; }
+  if (isGenerating) return;
+
+  isGenerating = true;
+  const btn = document.getElementById('btnGenerate');
+  btn.disabled = true;
+  document.getElementById('btnText').textContent = 'Generating…';
+
+  showState('generating');
+
+  /* animate loading steps */
+  const dots = ['gt1','gt2','gt3','gt4','gt5'];
+  for (let i = 0; i < dots.length; i++) {
+    await delay(700);
+    document.getElementById(dots[i]).classList.remove('live');
+    document.getElementById(dots[i]).classList.add('done');
+    if (i+1 < dots.length) document.getElementById(dots[i+1]).classList.add('live');
+  }
+
+  const sections = getSelectedSections();
+  const prompt   = buildPrompt({
+    process, biztype, sections,
+    desc:    document.getElementById('f-desc').value.trim(),
+    owner:   document.getElementById('f-owner').value.trim(),
+    team:    document.getElementById('f-team').value.trim(),
+    tools:   document.getElementById('f-tools').value.trim(),
+    freq:    document.getElementById('f-freq').value,
+    lang:    document.getElementById('f-lang').value
+  });
+
+  let sopData;
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1500,
+        messages:[{role:'user', content:prompt}]
+      })
+    });
+    const raw  = await res.json();
+    const text = raw.content?.[0]?.text || '';
+    const clean = text.replace(/```json|```/g,'').trim();
+    sopData = JSON.parse(clean);
+  } catch(e) {
+    sopData = buildFallback(process, biztype);
+  }
+
+  /* save & display */
+  const id = ++sopCounter;
+  sops.push({ id, title: process, data: sopData });
+  document.getElementById('sopCount').textContent = sops.length;
+  activeSopId = id;
+  renderTabs();
+  renderSOP(id);
+  showState('result');
+
+  btn.disabled = false;
+  document.getElementById('btnText').textContent = '✦ Generate SOP';
+  isGenerating = false;
+}
+
+/* ── PROMPT ── */
+function buildPrompt(f) {
+  const wantSections = f.sections;
+  const langNote = f.lang === 'hinglish' ? 'Write in Hinglish — natural Hindi+English mix that Indian SME teams understand.' : f.lang === 'hindi' ? 'Write entirely in Hindi.' : 'Write in clear, simple English.';
+
+  return `You are Gunjan Mathur's AI assistant. Generate a complete, professional Standard Operating Procedure (SOP) for an Indian SME.
+
+PROCESS: ${f.process}
+BUSINESS TYPE: ${f.biztype}
+DESCRIPTION: ${f.desc}
+PROCESS OWNER: ${f.owner || 'Not specified'}
+TEAM INVOLVED: ${f.team || 'Not specified'}
+TOOLS USED: ${f.tools || 'Not specified'}
+FREQUENCY: ${f.freq || 'Not specified'}
+SECTIONS REQUESTED: ${wantSections.join(', ')}
+LANGUAGE: ${langNote}
+
+Return ONLY a valid JSON object with no markdown or backticks:
+
+{
+  "title": "formal SOP title",
+  "version": "1.0",
+  "purpose": "1-2 sentences explaining why this process exists and what it achieves",
+  "scope": "who this applies to and when",
+  "owner": "${f.owner || 'Process Owner'}",
+  "frequency": "${f.freq || 'As needed'}",
+  "estimated_time": "total time to complete this process e.g. 45 minutes",
+  "steps": [
+    {
+      "num": 1,
+      "title": "step title",
+      "detail": "clear instruction — what to do, how to do it, what the output should be",
+      "who": "person responsible e.g. Sales rep",
+      "time": "time for this step e.g. 5 min",
+      "tool": "tool to use if applicable",
+      "warning": "common mistake or thing to watch out for — leave empty string if none"
+    }
+  ],
+  "checklist": [
+    "checklist item 1 — short, actionable tick box",
+    "checklist item 2"
+  ],
+  "kpis": [
+    { "metric": "KPI name", "target": "target value", "how_to_measure": "how to track this" }
+  ],
+  "automation_tips": [
+    { "step": "which step can be automated", "how": "how to automate it", "tool": "specific tool", "saves": "time saved e.g. 2 hrs/week" }
+  ],
+  "common_errors": [
+    { "error": "common mistake", "prevention": "how to avoid it" }
+  ],
+  "training_notes": "paragraph of notes for training a new team member on this process",
+  "version_history": [{ "version": "1.0", "date": "${new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}", "changes": "Initial version" }]
+}
+
+Make the steps highly specific — not generic advice. Each step should be so clear that someone doing it for the first time cannot make a mistake. Include 5-8 steps minimum.`;
+}
+
+/* ── FALLBACK ── */
+function buildFallback(process, biztype) {
+  return {
+    title: process + ' — Standard Operating Procedure',
+    version:'1.0', purpose:`This SOP defines the standard process for: ${process}. Following this procedure ensures consistency and quality across the team.`,
+    scope:'All team members involved in this process',owner:'Process Owner',
+    frequency:'As required',estimated_time:'30-45 minutes',
+    steps:[
+      {num:1,title:'Trigger & preparation',detail:'Identify when this process needs to run. Confirm all required information and access is available before starting.',who:'Process owner',time:'5 min',tool:'',warning:'Do not start without all required information — incomplete starts cause rework.'},
+      {num:2,title:'Initial communication',detail:'Notify all relevant team members and stakeholders that this process is being initiated. Set clear expectations on timeline.',who:'Process owner',time:'5 min',tool:'WhatsApp / Email',warning:''},
+      {num:3,title:'Core execution',detail:'Execute the main actions of this process in sequence. Document each step as you go. Do not skip steps even if they seem unnecessary.',who:'Assigned team member',time:'20 min',tool:'As required',warning:'Skipping documentation is the most common cause of errors in this step.'},
+      {num:4,title:'Quality check',detail:'Review the output against the expected standard. If anything is incorrect, fix before proceeding to next step.',who:'Process owner or senior team member',time:'5 min',tool:'Checklist below',warning:''},
+      {num:5,title:'Handover & notification',detail:'Notify the next person in the chain that their action is required. Provide all context they need.',who:'Process owner',time:'5 min',tool:'WhatsApp / Email',warning:''},
+      {num:6,title:'Log & close',detail:'Record that this process was completed in your tracking tool. Note any issues encountered for future improvement.',who:'Process owner',time:'2 min',tool:'Google Sheets / Notion',warning:''}
+    ],
+    checklist:['All required information collected before starting','Team members notified of their responsibilities','Core execution steps completed in order','Quality check done before handover','Completion logged in tracking tool','Any issues or exceptions documented'],
+    kpis:[
+      {metric:'Completion time',target:'Under 45 minutes',how_to_measure:'Log start and end time in tracking sheet'},
+      {metric:'Error rate',target:'Less than 5%',how_to_measure:'Track number of reworks or complaints per month'},
+      {metric:'On-time completion',target:'95%+ within SLA',how_to_measure:'Compare completion date vs due date in tracker'}
+    ],
+    automation_tips:[
+      {step:'Initial communication',how:'Use Make.com to auto-send WhatsApp and email notifications when a trigger event occurs',tool:'Make.com + WhatsApp Business API',saves:'2-3 hrs/week'},
+      {step:'Log & close',how:'Auto-log completion to Google Sheets when a form is submitted or a status is changed',tool:'Make.com + Google Sheets',saves:'1-2 hrs/week'}
+    ],
+    common_errors:[
+      {error:'Starting without all required information',prevention:'Use the checklist above before beginning each run of this process'},
+      {error:'Skipping the quality check step',prevention:'Make QC mandatory — it must be signed off before handover can proceed'}
+    ],
+    training_notes:'When training a new team member on this process, walk through it live on a real example first. Shadow them for the first 2-3 runs. After each run, review the checklist together and discuss any questions. The most important habit to build is logging completion — without this, tracking and improvement become impossible.',
+    version_history:[{version:'1.0',date:new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}),changes:'Initial version'}]
+  };
+}
+
+/* ── RENDER ── */
+function renderTabs() {
+  const container = document.getElementById('sopTabs');
+  container.style.display = 'flex';
+  const existing = [...container.querySelectorAll('.sop-tab')];
+  existing.forEach(t => t.remove());
+  const newBtn = container.querySelector('.btn-new-sop');
+
+  sops.forEach(sop => {
+    const tab = document.createElement('button');
+    tab.className = 'sop-tab' + (sop.id === activeSopId ? ' active' : '');
+    tab.dataset.id = sop.id;
+    const shortTitle = sop.title.length > 22 ? sop.title.slice(0,22)+'…' : sop.title;
+    tab.innerHTML = `📋 ${shortTitle}<span class="sop-tab-close" onclick="closeSop(${sop.id},event)">×</span>`;
+    tab.onclick = () => switchSop(sop.id);
+    container.insertBefore(tab, newBtn);
+  });
+}
+
+function switchSop(id) {
+  activeSopId = id;
+  renderTabs();
+  renderSOP(id);
+  showState('result');
+}
+
+function closeSop(id, e) {
+  e.stopPropagation();
+  const idx = sops.findIndex(s => s.id === id);
+  if (idx !== -1) sops.splice(idx, 1);
+  document.getElementById('sopCount').textContent = sops.length;
+  if (sops.length === 0) {
+    showState('empty');
+    document.getElementById('sopTabs').style.display = 'none';
+  } else {
+    activeSopId = sops[Math.max(0, idx-1)].id;
+    renderTabs(); renderSOP(activeSopId); showState('result');
+  }
+}
+
+function resetForNew() {
+  document.getElementById('f-process').value = '';
+  document.getElementById('f-desc').value    = '';
+  document.getElementById('f-biztype').value = '';
+  document.getElementById('f-owner').value   = '';
+  document.getElementById('f-team').value    = '';
+  document.getElementById('f-tools').value   = '';
+  document.getElementById('f-lang').value    = 'english';
+  document.getElementById('f-process').focus();
+}
+
+function renderSOP(id) {
+  const sop  = sops.find(s => s.id === id);
+  if (!sop) return;
+  const d    = sop.data;
+  const el   = document.getElementById('stateResult');
+  const secs = getSelectedSections().length ? getSelectedSections() : SECTIONS_DEFAULT;
+
+  const stepsHTML = (d.steps||[]).map(s => `
+    <li class="step-item">
+      <div class="step-num">${String(s.num).padStart(2,'0')}</div>
+      <div class="step-content">
+        <div class="step-title">${s.title}</div>
+        <div class="step-detail">${s.detail}</div>
+        <div class="step-tags">
+          ${s.who  ? `<span class="step-tag st-who">👤 ${s.who}</span>`:''}
+          ${s.time ? `<span class="step-tag st-time">⏱ ${s.time}</span>`:''}
+          ${s.tool && s.tool!=='' ? `<span class="step-tag st-tool">🔧 ${s.tool}</span>`:''}
+          ${s.warning && s.warning!=='' ? `<span class="step-tag st-warn">⚠ ${s.warning}</span>`:''}
+        </div>
+      </div>
+      <div class="step-check" onclick="this.classList.toggle('checked')"></div>
+    </li>`).join('');
+
+  const checklistHTML = (d.checklist||[]).map(item =>
+    `<li class="check-item"><span class="ci-icon">☐</span><span>${item}</span></li>`
+  ).join('');
+
+  const kpisHTML = (d.kpis||[]).map(k => `
+    <tr>
+      <td style="font-weight:500;color:var(--white)">${k.metric}</td>
+      <td style="color:var(--teal)">${k.target}</td>
+      <td>${k.how_to_measure}</td>
+    </tr>`).join('');
+
+  const autoHTML = (d.automation_tips||[]).map(a => `
+    <li class="step-item" style="grid-template-columns:auto 1fr">
+      <div style="width:32px;height:32px;border-radius:8px;background:var(--teal-glow);border:1px solid var(--border-teal);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">⚡</div>
+      <div>
+        <div class="step-title">${a.step}</div>
+        <div class="step-detail">${a.how}</div>
+        <div class="step-tags">
+          <span class="step-tag st-tool">🔧 ${a.tool}</span>
+          <span class="step-tag st-time">Saves ${a.saves}</span>
+        </div>
+      </div>
+    </li>`).join('');
+
+  const errorsHTML = (d.common_errors||[]).map(e => `
+    <li class="step-item" style="grid-template-columns:auto 1fr">
+      <div style="width:32px;height:32px;border-radius:8px;background:rgba(229,85,85,.1);border:1px solid rgba(229,85,85,.25);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0">⚠</div>
+      <div>
+        <div class="step-title" style="color:#FF8080">${e.error}</div>
+        <div class="step-detail">${e.prevention}</div>
+      </div>
+    </li>`).join('');
+
+  el.innerHTML = `<div class="sop-document" id="sopDoc-${id}">
+    <!-- HEADER -->
+    <div class="sop-doc-header">
+      <div class="sop-meta-row">
+        <span class="sop-meta-badge smb-teal">SOP v${d.version||'1.0'}</span>
+        <span class="sop-meta-badge smb-amber">⏱ ${d.estimated_time||'—'}</span>
+        <span class="sop-meta-badge smb-gray">👤 ${d.owner||'—'}</span>
+        <span class="sop-meta-badge smb-gray">🔁 ${d.frequency||'—'}</span>
+      </div>
+      <div class="sop-title">${d.title}</div>
+      <p class="sop-purpose"><strong>Purpose:</strong> ${d.purpose}</p>
+      ${d.scope ? `<p class="sop-purpose" style="margin-top:6px"><strong>Scope:</strong> ${d.scope}</p>` : ''}
+    </div>
+
+    <!-- ACTION BAR -->
+    <div class="action-bar">
+      <button class="act-btn primary" onclick="copySOP(${id})">📋 Copy SOP</button>
+      <button class="act-btn" onclick="window.print()">🖨 Print / Save PDF</button>
+      <button class="act-btn" onclick="downloadTxt(${id})">⬇ Download .txt</button>
+      <button class="act-btn" onclick="regenerateSOP(${id})">↻ Regenerate</button>
+    </div>
+
+    <!-- OVERVIEW GRID -->
+    <div class="sop-section">
+      <div class="sop-section-header" onclick="toggleSection(this)">
+        <div class="ssh-left">
+          <div class="ssh-icon" style="background:var(--teal-glow);border:1px solid var(--border-teal)">📊</div>
+          <div><div class="ssh-title">Overview</div><div class="ssh-count">Key details at a glance</div></div>
+        </div>
+        <span class="ssh-chevron">▾</span>
+      </div>
+      <div class="sop-section-body">
+        <div class="info-grid">
+          <div class="info-card"><div class="info-label">Process name</div><div class="info-val">${d.title}</div></div>
+          <div class="info-card"><div class="info-label">Owner</div><div class="info-val">${d.owner||'—'}</div></div>
+          <div class="info-card"><div class="info-label">Frequency</div><div class="info-val">${d.frequency||'—'}</div></div>
+          <div class="info-card"><div class="info-label">Est. time</div><div class="info-val">${d.estimated_time||'—'}</div></div>
+          <div class="info-card" style="grid-column:span 2"><div class="info-label">Scope</div><div class="info-val">${d.scope||'All relevant team members'}</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEPS -->
+    <div class="sop-section">
+      <div class="sop-section-header" onclick="toggleSection(this)">
+        <div class="ssh-left">
+          <div class="ssh-icon" style="background:var(--teal-glow);border:1px solid var(--border-teal)">📝</div>
+          <div><div class="ssh-title">Step-by-step procedure</div><div class="ssh-count">${(d.steps||[]).length} steps · Click checkbox to mark done</div></div>
+        </div>
+        <span class="ssh-chevron">▾</span>
+      </div>
+      <div class="sop-section-body">
+        <ul class="step-list">${stepsHTML}</ul>
+      </div>
+    </div>
+
+    <!-- QUICK CHECKLIST -->
+    ${secs.includes('checklist') ? `
+    <div class="sop-section">
+      <div class="sop-section-header" onclick="toggleSection(this)">
+        <div class="ssh-left">
+          <div class="ssh-icon" style="background:rgba(127,119,221,.12);border:1px solid rgba(127,119,221,.28)">✅</div>
+          <div><div class="ssh-title">Quick checklist</div><div class="ssh-count">${(d.checklist||[]).length} items</div></div>
+        </div>
+        <span class="ssh-chevron">▾</span>
+      </div>
+      <div class="sop-section-body">
+        <ul class="check-list">${checklistHTML}</ul>
+      </div>
+    </div>` : ''}
+
+    <!-- KPIs -->
+    ${secs.includes('kpis') && (d.kpis||[]).length ? `
+    <div class="sop-section">
+      <div class="sop-section-header" onclick="toggleSection(this)">
+        <div class="ssh-left">
+          <div class="ssh-icon" style="background:var(--amber-dim);border:1px solid rgba(240,165,0,.28)">📈</div>
+          <div><div class="ssh-title">KPIs & success metrics</div><div class="ssh-count">${(d.kpis||[]).length} metrics</div></div>
+        </div>
+        <span class="ssh-chevron">▾</span>
+      </div>
+      <div class="sop-section-body">
+        <table class="kpi-table">
+          <thead><tr><th>Metric</th><th>Target</th><th>How to measure</th></tr></thead>
+          <tbody>${kpisHTML}</tbody>
+        </table>
+      </div>
+    </div>` : ''}
+
+    <!-- AUTOMATION TIPS -->
+    ${secs.includes('automation') && (d.automation_tips||[]).length ? `
+    <div class="sop-section">
+      <div class="sop-section-header" onclick="toggleSection(this)">
+        <div class="ssh-left">
+          <div class="ssh-icon" style="background:var(--teal-glow);border:1px solid var(--border-teal)">⚡</div>
+          <div><div class="ssh-title">Automation opportunities</div><div class="ssh-count">${(d.automation_tips||[]).length} steps can be automated</div></div>
+        </div>
+        <span class="ssh-chevron">▾</span>
+      </div>
+      <div class="sop-section-body">
+        <ul class="step-list">${autoHTML}</ul>
+      </div>
+    </div>` : ''}
+
+    <!-- COMMON ERRORS -->
+    ${secs.includes('errors') && (d.common_errors||[]).length ? `
+    <div class="sop-section">
+      <div class="sop-section-header" onclick="toggleSection(this)">
+        <div class="ssh-left">
+          <div class="ssh-icon" style="background:rgba(229,85,85,.1);border:1px solid rgba(229,85,85,.25)">⚠</div>
+          <div><div class="ssh-title">Common errors to avoid</div><div class="ssh-count">${(d.common_errors||[]).length} known issues</div></div>
+        </div>
+        <span class="ssh-chevron">▾</span>
+      </div>
+      <div class="sop-section-body">
+        <ul class="step-list">${errorsHTML}</ul>
+      </div>
+    </div>` : ''}
+
+    <!-- TRAINING NOTES -->
+    ${secs.includes('training') && d.training_notes ? `
+    <div class="sop-section">
+      <div class="sop-section-header" onclick="toggleSection(this)">
+        <div class="ssh-left">
+          <div class="ssh-icon" style="background:rgba(55,138,221,.12);border:1px solid rgba(55,138,221,.28)">🎓</div>
+          <div><div class="ssh-title">Training notes</div><div class="ssh-count">For onboarding new team members</div></div>
+        </div>
+        <span class="ssh-chevron">▾</span>
+      </div>
+      <div class="sop-section-body">
+        <p style="font-size:13px;color:var(--muted);line-height:1.8;font-weight:300">${d.training_notes}</p>
+      </div>
+    </div>` : ''}
+
+    <!-- VERSION HISTORY -->
+    <div class="sop-section collapsed">
+      <div class="sop-section-header" onclick="toggleSection(this)">
+        <div class="ssh-left">
+          <div class="ssh-icon" style="background:rgba(255,255,255,.05);border:1px solid var(--border)">📁</div>
+          <div><div class="ssh-title">Version history</div><div class="ssh-count">v${d.version||'1.0'}</div></div>
+        </div>
+        <span class="ssh-chevron">▾</span>
+      </div>
+      <div class="sop-section-body">
+        <table class="kpi-table">
+          <thead><tr><th>Version</th><th>Date</th><th>Changes</th></tr></thead>
+          <tbody>${(d.version_history||[{version:'1.0',date:new Date().toLocaleDateString('en-IN'),changes:'Initial version'}]).map(v=>`<tr><td>v${v.version}</td><td>${v.date}</td><td>${v.changes}</td></tr>`).join('')}</tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta-strip">
+      <div>
+        <div class="cs-title">Want Gunjan to <em>automate this SOP</em> for you?</div>
+        <p class="cs-sub">In a free 30-min call, Gunjan will take your top SOP and show you exactly how to <strong>connect it to Make.com</strong> so it runs automatically — no manual steps, no missed actions.</p>
+      </div>
+      <a href="https://calendly.com/gunjanmathur/30min" target="_blank" class="cal-btn">Book Free Call →</a>
+    </div>
+  </div>`;
+}
+
+/* ── UI HELPERS ── */
+function showState(state) {
+  document.getElementById('stateEmpty').style.display      = state==='empty'      ? 'flex'  : 'none';
+  document.getElementById('stateGenerating').style.display = state==='generating' ? 'flex'  : 'none';
+  document.getElementById('stateResult').style.display     = state==='result'     ? 'block' : 'none';
+  if (state !== 'empty') document.getElementById('rightPanel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function toggleSection(header) {
+  header.closest('.sop-section').classList.toggle('collapsed');
+}
+
+/* ── EXPORT ── */
+function sopToText(id) {
+  const sop = sops.find(s=>s.id===id); if(!sop) return '';
+  const d = sop.data;
+  let txt = `${d.title}\n${'='.repeat(d.title.length)}\n\n`;
+  txt += `Purpose: ${d.purpose}\nOwner: ${d.owner||'—'} | Frequency: ${d.frequency||'—'} | Est. Time: ${d.estimated_time||'—'}\n\n`;
+  txt += `STEPS\n-----\n`;
+  (d.steps||[]).forEach(s => {
+    txt += `${s.num}. ${s.title}\n   ${s.detail}\n`;
+    if(s.who)     txt += `   Who: ${s.who}\n`;
+    if(s.time)    txt += `   Time: ${s.time}\n`;
+    if(s.tool)    txt += `   Tool: ${s.tool}\n`;
+    if(s.warning) txt += `   ⚠ Warning: ${s.warning}\n`;
+    txt += '\n';
+  });
+  txt += `CHECKLIST\n---------\n`;
+  (d.checklist||[]).forEach(c => txt += `☐ ${c}\n`);
+  txt += `\nGenerated by Gunjan Mathur AI SOP Tool — gunjanmathur.in\n`;
+  return txt;
+}
+
+function copySOP(id) {
+  navigator.clipboard.writeText(sopToText(id)).then(() => {
+    const btn = document.querySelector('.act-btn.primary');
+    if (btn) { btn.textContent = '✓ Copied!'; setTimeout(()=>btn.textContent='📋 Copy SOP',1800); }
+  });
+}
+
+function downloadTxt(id) {
+  const sop = sops.find(s=>s.id===id); if(!sop) return;
+  const blob = new Blob([sopToText(id)], {type:'text/plain'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = sop.title.replace(/[^a-z0-9]/gi,'_').toLowerCase() + '_SOP.txt';
+  a.click();
+}
+
+function regenerateSOP(id) {
+  const sop = sops.find(s=>s.id===id); if(!sop) return;
+  document.getElementById('f-process').value = sop.title;
+  generateSOP();
+}
+
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+</script>
+</body>
+</html>

@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Business OS Course — Gunjan Mathur</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0A0A0F;--dark:#111118;--card:#16161F;--card2:#1C1C27;
+  --teal:#1DB87A;--teal-dim:#0F6E4A;--teal-glow:rgba(29,184,122,.12);
+  --amber:#F0A500;--amber-dim:rgba(240,165,0,.15);
+  --red:#E55555;--red-dim:rgba(229,85,85,.12);
+  --white:#F5F4EF;--muted:#7A7A8A;
+  --border:rgba(255,255,255,.07);--border-teal:rgba(29,184,122,.25);
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:var(--sans);font-size:15px;line-height:1.65;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--dark)}::-webkit-scrollbar-thumb{background:var(--teal-dim);border-radius:2px}
+
+/* ── TOP BAR ── */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:300;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:rgba(10,10,15,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.tb-logo{display:flex;align-items:center;gap:8px;text-decoration:none}
+.tb-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--teal-dim),var(--teal));display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:11px;font-weight:700;color:var(--black);border:1.5px solid var(--border-teal)}
+.tb-name{font-family:var(--serif);font-size:14px;font-weight:700;color:var(--white);letter-spacing:-.02em}
+.tb-center{display:flex;align-items:center;gap:12px}
+.tb-course-name{font-size:13px;font-weight:500;color:var(--muted);max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tb-right{display:flex;align-items:center;gap:12px}
+.tb-pct{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--teal)}
+.tb-pbar{width:100px;height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.tb-pfill{height:100%;background:var(--teal);border-radius:2px;transition:width .6s ease}
+.tb-cert-btn{display:none;font-size:12px;font-weight:500;color:var(--black);background:var(--teal);padding:7px 16px;border-radius:7px;text-decoration:none;border:none;cursor:pointer;font-family:var(--sans);transition:background .2s}
+.tb-cert-btn:hover{background:#22d48e}
+.tb-cert-btn.show{display:inline-flex;align-items:center;gap:6px}
+
+/* ── LAYOUT ── */
+.app{display:grid;grid-template-columns:300px 1fr;padding-top:56px;min-height:100vh}
+
+/* ── SIDEBAR ── */
+.sidebar{background:var(--dark);border-right:1px solid var(--border);position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto;display:flex;flex-direction:column}
+.sidebar::-webkit-scrollbar{width:3px}
+.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+
+/* Overall progress in sidebar */
+.sb-progress{padding:20px 20px 16px;border-bottom:1px solid var(--border)}
+.sbp-label{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.sbp-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.sbp-fill{height:100%;background:var(--teal);border-radius:3px;transition:width .6s ease}
+.sbp-stats{display:flex;justify-content:space-between;font-size:11px}
+.sbp-done{color:var(--teal);font-family:var(--mono);font-weight:700}
+.sbp-total{color:var(--muted);font-family:var(--mono)}
+
+/* Module groups in sidebar */
+.sb-module{border-bottom:1px solid var(--border)}
+.sb-mod-header{display:flex;align-items:center;gap:10px;padding:14px 20px;cursor:pointer;transition:background .2s;user-select:none}
+.sb-mod-header:hover{background:rgba(255,255,255,.02)}
+.sb-mod-num{width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;font-weight:700;flex-shrink:0}
+.sb-mod-name{font-size:12px;font-weight:500;color:var(--white);flex:1;line-height:1.3}
+.sb-mod-pct{font-family:var(--mono);font-size:10px;color:var(--muted);flex-shrink:0}
+.sb-mod-chevron{font-size:10px;color:var(--muted);transition:transform .25s;flex-shrink:0}
+.sb-module.collapsed .sb-mod-chevron{transform:rotate(-90deg)}
+.sb-lessons{padding:0 0 6px}
+.sb-module.collapsed .sb-lessons{display:none}
+
+/* Lesson items */
+.sb-lesson{display:flex;align-items:center;gap:10px;padding:9px 20px 9px 32px;cursor:pointer;transition:background .2s;border-left:2px solid transparent}
+.sb-lesson:hover{background:rgba(255,255,255,.03)}
+.sb-lesson.active{background:var(--teal-glow);border-left-color:var(--teal)}
+.sb-lesson.completed .sl-check{background:var(--teal);border-color:var(--teal)}
+.sb-lesson.completed .sl-check::after{content:'✓';font-size:9px;color:var(--black);font-weight:700}
+.sl-check{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.sl-icon{font-size:12px;flex-shrink:0}
+.sl-name{font-size:12px;color:var(--muted);flex:1;line-height:1.3;transition:color .2s}
+.sb-lesson.active .sl-name{color:var(--teal)}
+.sb-lesson.completed .sl-name{color:rgba(245,244,239,.6)}
+.sl-dur{font-size:10px;color:var(--muted);font-family:var(--mono);flex-shrink:0}
+
+/* Sidebar cert button */
+.sb-cert{padding:16px 20px;margin-top:auto;border-top:1px solid var(--border)}
+.sb-cert-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--teal-glow);color:var(--teal);border:1px solid var(--border-teal);border-radius:9px;padding:11px;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;font-family:var(--sans);opacity:.4;pointer-events:none}
+.sb-cert-btn.ready{opacity:1;pointer-events:all;background:var(--teal);color:var(--black);border-color:var(--teal)}
+.sb-cert-btn.ready:hover{background:#22d48e}
+
+/* ── MAIN CONTENT ── */
+.main{min-height:calc(100vh - 56px);display:flex;flex-direction:column}
+
+/* Video area */
+.video-area{background:#000;position:relative;width:100%;aspect-ratio:16/9;max-height:54vh}
+.video-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#080E0B,#0A1510);position:relative;overflow:hidden}
+.vp-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:300px;height:200px;background:radial-gradient(ellipse,rgba(29,184,122,.12),transparent 65%);pointer-events:none}
+.vp-module-badge{font-family:var(--mono);font-size:10px;color:var(--teal);letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px;opacity:.8}
+.vp-title{font-family:var(--serif);font-size:clamp(18px,2.5vw,28px);font-weight:700;color:var(--white);letter-spacing:-.02em;text-align:center;max-width:600px;padding:0 20px;margin-bottom:20px;line-height:1.25}
+.play-btn{width:72px;height:72px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;margin-bottom:16px;border:none}
+.play-btn:hover{background:#22d48e;transform:scale(1.05)}
+.play-btn svg{margin-left:4px}
+.vp-dur{font-family:var(--mono);font-size:12px;color:rgba(245,244,239,.4);letter-spacing:.04em}
+/* Simulated progress bar on video */
+.video-progress{position:absolute;bottom:0;left:0;right:0;height:3px;background:rgba(255,255,255,.1)}
+.vp-fill{height:100%;background:var(--teal);transition:width .5s linear;width:0%}
+
+/* Content area below video */
+.content-area{flex:1;padding:32px 40px;max-width:900px}
+.ca-breadcrumb{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.ca-breadcrumb span{color:var(--teal)}
+.ca-title{font-family:var(--serif);font-size:clamp(22px,2.8vw,32px);font-weight:700;color:var(--white);letter-spacing:-.025em;margin-bottom:12px;line-height:1.15}
+.ca-meta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.ca-tag{font-size:11px;padding:3px 10px;border-radius:100px;font-family:var(--mono);border:1px solid;white-space:nowrap}
+.cat-teal{background:var(--teal-glow);color:var(--teal);border-color:var(--border-teal)}
+.cat-gray{background:rgba(255,255,255,.05);color:var(--muted);border-color:var(--border)}
+.cat-amber{background:var(--amber-dim);color:var(--amber);border-color:rgba(240,165,0,.28)}
+
+/* Lesson text content */
+.lesson-content{font-size:14px;color:rgba(245,244,239,.8);line-height:1.85;font-weight:300}
+.lesson-content h3{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--white);letter-spacing:-.015em;margin:24px 0 10px}
+.lesson-content p{margin-bottom:14px}
+.lesson-content strong{color:var(--white);font-weight:500}
+.lesson-content ul{list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.lesson-content ul li{display:flex;align-items:flex-start;gap:9px}
+.lesson-content ul li::before{content:'→';color:var(--teal);font-weight:700;flex-shrink:0;margin-top:1px}
+
+/* Key takeaway box */
+.takeaway-box{background:linear-gradient(135deg,#080E0B,#0C1810);border:1px solid var(--border-teal);border-radius:14px;padding:20px 22px;margin:24px 0}
+.tb-label{font-family:var(--mono);font-size:10px;color:var(--teal);letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px}
+.tb-text{font-size:14px;color:var(--white);line-height:1.7;font-weight:300}
+.tb-text strong{color:var(--teal);font-weight:500}
+
+/* Tool stack */
+.tool-stack{background:var(--card2);border-radius:12px;padding:18px;margin:20px 0}
+.ts-label{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+.ts-items{display:flex;flex-wrap:wrap;gap:8px}
+.ts-item{display:flex;align-items:center;gap:7px;font-size:12px;padding:6px 12px;background:var(--card);border:1px solid var(--border);border-radius:8px;color:var(--white)}
+.ts-item span{font-size:14px}
+
+/* Action buttons row */
+.lesson-actions{display:flex;gap:10px;align-items:center;margin-top:32px;padding-top:24px;border-top:1px solid var(--border);flex-wrap:wrap}
+.la-btn{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;padding:10px 20px;border-radius:9px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;transition:all .2s;font-family:var(--sans)}
+.la-btn:hover{border-color:var(--border-teal);color:var(--teal)}
+.la-btn.primary{background:var(--teal);color:var(--black);border-color:var(--teal)}
+.la-btn.primary:hover{background:#22d48e;color:var(--black)}
+.la-spacer{flex:1}
+
+/* ── QUIZ PANEL ── */
+.quiz-panel{background:var(--card);border:1px solid var(--border-teal);border-radius:16px;padding:28px;margin-top:28px}
+.qp-title{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--white);letter-spacing:-.015em;margin-bottom:6px}
+.qp-sub{font-size:13px;color:var(--muted);font-weight:300;margin-bottom:24px}
+.quiz-q{margin-bottom:20px}
+.qq-text{font-size:14px;font-weight:500;color:var(--white);margin-bottom:12px;line-height:1.5}
+.qq-options{display:flex;flex-direction:column;gap:8px}
+.qq-opt{display:flex;align-items:center;gap:10px;padding:11px 14px;background:var(--card2);border:1px solid var(--border);border-radius:9px;cursor:pointer;transition:all .2s;user-select:none}
+.qq-opt:hover{border-color:var(--border-teal);background:var(--teal-glow)}
+.qq-opt.selected{border-color:var(--teal);background:var(--teal-glow)}
+.qq-opt.correct{border-color:var(--teal);background:rgba(29,184,122,.15)}
+.qq-opt.wrong{border-color:var(--red);background:var(--red-dim)}
+.qq-radio{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--border);flex-shrink:0;transition:all .2s}
+.qq-opt.selected .qq-radio,.qq-opt.correct .qq-radio{background:var(--teal);border-color:var(--teal)}
+.qq-opt.wrong .qq-radio{background:var(--red);border-color:var(--red)}
+.qq-label{font-size:13px;color:var(--muted);transition:color .2s}
+.qq-opt.selected .qq-label,.qq-opt.correct .qq-label{color:var(--white)}
+.qq-opt.wrong .qq-label{color:var(--red)}
+.quiz-result{display:none;padding:16px;border-radius:10px;margin-top:16px;text-align:center}
+.quiz-result.pass{background:rgba(29,184,122,.1);border:1px solid var(--border-teal)}
+.quiz-result.fail{background:var(--red-dim);border:1px solid rgba(229,85,85,.3)}
+.qr-icon{font-size:28px;margin-bottom:8px}
+.qr-title{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--white);margin-bottom:4px}
+.qr-sub{font-size:13px;color:var(--muted);font-weight:300}
+.btn-quiz{margin-top:16px;display:inline-flex;align-items:center;gap:7px;background:var(--teal);color:var(--black);font-size:13px;font-weight:500;padding:11px 24px;border-radius:9px;border:none;cursor:pointer;transition:all .2s;font-family:var(--sans)}
+.btn-quiz:hover{background:#22d48e}
+
+/* ── COMPLETION CELEBRATION ── */
+.completion-banner{display:none;background:linear-gradient(135deg,#080E0B,#0E1A12);border:2px solid var(--border-teal);border-radius:20px;padding:40px;text-align:center;margin-top:28px;position:relative;overflow:hidden;animation:fadeIn .5s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.completion-banner::before{content:'';position:absolute;top:-80px;left:50%;transform:translateX(-50%);width:400px;height:240px;background:radial-gradient(ellipse,rgba(29,184,122,.12),transparent 65%);pointer-events:none}
+.cb-trophy{font-size:56px;margin-bottom:16px;display:block}
+.cb-title{font-family:var(--serif);font-size:clamp(24px,3.5vw,40px);font-weight:700;color:var(--white);letter-spacing:-.025em;margin-bottom:10px}
+.cb-title em{color:var(--teal);font-style:italic}
+.cb-sub{font-size:15px;color:var(--muted);line-height:1.7;max-width:480px;margin:0 auto 28px;font-weight:300}
+.cb-sub strong{color:var(--white);font-weight:500}
+.cert-gen-btn{display:inline-flex;align-items:center;gap:10px;background:var(--teal);color:var(--black);font-size:16px;font-weight:500;padding:16px 40px;border-radius:11px;border:none;cursor:pointer;transition:all .2s;font-family:var(--sans)}
+.cert-gen-btn:hover{background:#22d48e;transform:translateY(-2px)}
+.cb-note{font-size:12px;color:var(--muted);margin-top:12px}
+
+/* Confetti */
+.confetti-piece{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:9998;animation:cfall 2s ease forwards}
+@keyframes cfall{0%{opacity:1;transform:translateY(-10px) rotate(0deg)}100%{opacity:0;transform:translateY(100vh) rotate(720deg)}}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <a href="gunjan_course_landing.html" class="tb-logo">
+    <div class="tb-av">GM</div>
+    <div class="tb-name">Gunjan Mathur</div>
+  </a>
+  <div class="tb-center">
+    <span class="tb-course-name" id="tbCourseName">AI Business OS</span>
+  </div>
+  <div class="tb-right">
+    <span class="tb-pct" id="tbPct">0%</span>
+    <div class="tb-pbar"><div class="tb-pfill" id="tbPfill" style="width:0%"></div></div>
+    <button class="tb-cert-btn" id="tbCertBtn" onclick="goCertificate()">🏆 Get Certificate</button>
+  </div>
+</div>
+
+<div class="app">
+
+<!-- ══ SIDEBAR ══ -->
+<div class="sidebar" id="sidebar">
+  <div class="sb-progress">
+    <div class="sbp-label">Your progress</div>
+    <div class="sbp-bar"><div class="sbp-fill" id="sbpFill" style="width:0%"></div></div>
+    <div class="sbp-stats"><span class="sbp-done" id="sbpDone">0 / 0</span><span class="sbp-total">lessons done</span></div>
+  </div>
+  <div id="sidebarModules"></div>
+  <div class="sb-cert">
+    <button class="sb-cert-btn" id="sbCertBtn" onclick="goCertificate()">🏆 Get Your Certificate</button>
+  </div>
+</div>
+
+<!-- ══ MAIN ══ -->
+<div class="main" id="mainArea">
+  <!-- Content injected here -->
+</div>
+
+</div><!-- /app -->
+
+<script>
+/* ════════════════════ COURSE DATA ════════════════════ */
+const COURSE = {
+  title: 'AI Business OS — Complete Course',
+  modules: [
+    {
+      id: 'm1', num: 1, color: '#1DB87A',
+      title: 'AI Business OS — Framework & Foundations',
+      lessons: [
+        { id:'m1l1', type:'video', icon:'🎬', title:'Welcome & What You Will Build', dur:'8 min',
+          content:`<h3>Welcome to AI Business OS</h3><p>In this course, you're going to build a complete AI-powered operating system for your business. Not theory — actual working automations that save time and money from Day 1.</p><p>By the end of Module 1, you'll understand exactly what the AI Business OS framework is, why most Indian SMEs fail at automation, and the <strong>exact sequence</strong> in which we'll build your 6 systems.</p><h3>What is the AI Business OS?</h3><p>The AI Business OS is a set of 6 interconnected automation systems that together handle your lead capture, follow-ups, invoicing, reporting, client onboarding, and team support — without you doing it manually.</p><ul><li>System 1: Lead capture and follow-up automation</li><li>System 2: Invoice and payment management</li><li>System 3: Weekly AI-generated business reports</li><li>System 4: Client onboarding automation</li><li>System 5: Team SOPs and knowledge base</li><li>System 6: AI customer support bot</li></ul>`,
+          takeaway:`The AI Business OS is not a single tool — it's 6 connected systems that together eliminate 80% of your repetitive manual work. You're building all 6 in this course.`,
+          tools:[]
+        },
+        { id:'m1l2', type:'video', icon:'🎬', title:'Why Indian SMEs Fail at Automation', dur:'12 min',
+          content:`<h3>The 3 Reasons Automation Fails</h3><p>After working with 50+ Indian businesses, I've identified exactly why automation attempts fail. It's never the tool — it's always one of these three things.</p><h3>Reason 1: Starting too complex</h3><p>Most founders try to automate everything at once. They spend 3 months planning a system that never gets built. The correct approach: <strong>start with one automation, get it working, then expand</strong>.</p><h3>Reason 2: Using the wrong tools</h3><p>Enterprise tools designed for Western companies cost hundreds of dollars a month and are overkill for SMEs. This course uses tools that cost under ₹5,000/month total — and are specifically suited to Indian business workflows including WhatsApp.</p><h3>Reason 3: No team buy-in</h3><p>Automation that your team doesn't use is worthless. We cover team rollout in Module 6 — but the key insight is: <strong>build automations that make your team's life easier, not harder</strong>.</p>`,
+          takeaway:`Start with one automation. Get it working. Then add the next. Never try to automate everything at once.`,
+          tools:[]
+        },
+        { id:'m1l3', type:'quiz', icon:'📝', title:'Module 1 Quiz', dur:'5 min',
+          quiz:{
+            questions:[
+              { q:'How many automation systems does the AI Business OS consist of?', opts:['3','4','6','8'], answer:2 },
+              { q:'What is the primary reason automation fails in Indian SMEs?', opts:['Wrong tools','Starting too complex','Lack of budget','Poor internet'], answer:1 },
+              { q:'What is the total recommended monthly cost for the full tool stack in this course?', opts:['Under ₹1,000','Under ₹5,000','Under ₹15,000','Under ₹50,000'], answer:1 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      id:'m2', num:2, color:'#4A8EDB',
+      title:'Lead Capture & Follow-up Automation',
+      lessons:[
+        { id:'m2l1', type:'video', icon:'🎬', title:'How the Lead System Works', dur:'10 min',
+          content:`<h3>The Lead Capture Problem</h3><p>Most Indian SMEs lose 40-60% of their leads — not because they're bad at sales, but because follow-up is slow and inconsistent. A lead that waits 2 days for a response has already called your competitor.</p><p>In this module, you'll build a system where every new lead — from your website, WhatsApp, or anywhere else — is <strong>automatically captured, logged, and followed up within minutes</strong>.</p><h3>The Architecture</h3><p>Here's how the system works at a high level:</p><ul><li>Lead submits a form → Make.com detects it instantly</li><li>Lead details go into your Google Sheet CRM automatically</li><li>You get a WhatsApp notification with lead details</li><li>Lead receives an automatic WhatsApp welcome message</li><li>If no reply in 2 days → automatic follow-up #2 fires</li></ul>`,
+          takeaway:`Your leads should receive an automatic response within 5 minutes of enquiring. This one change alone increases conversion rates by 30-40%.`,
+          tools:['Make.com','Google Sheets','WhatsApp Business API']
+        },
+        { id:'m2l2', type:'video', icon:'🎬', title:'Building the Lead Capture Trigger', dur:'18 min',
+          content:`<h3>Setting Up Make.com</h3><p>In this lesson, we build Step 1: the trigger that watches for new leads and starts the automation.</p><p>We'll connect a Google Form (or your website form) to Make.com, so that every new submission automatically fires the workflow. By the end of this lesson, you'll have a live trigger running.</p><h3>What You'll Build</h3><ul><li>Create a Make.com account and your first Scenario</li><li>Add Google Sheets as the Trigger module (Watch New Rows)</li><li>Test the trigger with a real form submission</li><li>Set up error handling so nothing slips through</li></ul><h3>Time Required</h3><p>This lesson takes about 45 minutes to implement. Do not rush — get the trigger working perfectly before moving to the next lesson.</p>`,
+          takeaway:`A perfectly configured trigger is the foundation of every automation. Take the extra time to test it with 5 different form submissions before moving on.`,
+          tools:['Make.com','Google Sheets','Google Forms']
+        },
+        { id:'m2l3', type:'video', icon:'🎬', title:'Building the Follow-up Sequence', dur:'20 min',
+          content:`<h3>The 5-Message Follow-up System</h3><p>Once your trigger is live, we add the automation actions. This lesson covers building a 5-message WhatsApp sequence that fires automatically over 7 days if a lead doesn't reply.</p><h3>Message Schedule</h3><ul><li><strong>Minute 1:</strong> Welcome message + what you offer</li><li><strong>Day 1:</strong> Case study / proof message</li><li><strong>Day 3:</strong> "Quick question" follow-up</li><li><strong>Day 5:</strong> Objection handling message</li><li><strong>Day 7:</strong> Final "closing the loop" message</li></ul><p>Each message uses ChatGPT to personalise the content with the lead's name and business type — so it never feels automated.</p>`,
+          takeaway:`The 5-message sequence converts leads who wouldn't have converted with a single follow-up. Set it once — it runs forever.`,
+          tools:['Make.com','WhatsApp Business API','ChatGPT API']
+        },
+        { id:'m2l4', type:'quiz', icon:'📝', title:'Module 2 Quiz', dur:'5 min',
+          quiz:{
+            questions:[
+              { q:'How many messages are in the recommended follow-up sequence?', opts:['3','5','7','10'], answer:1 },
+              { q:'What happens on Day 1 of the follow-up sequence?', opts:['Final close','Welcome message','Case study / proof','Objection handling'], answer:2 },
+              { q:'Which tool personalises each follow-up message with the lead\'s details?', opts:['Google Sheets','Make.com','ChatGPT API','WhatsApp'], answer:2 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      id:'m3', num:3, color:'#F0A500',
+      title:'Invoice, Payment & Finance Automation',
+      lessons:[
+        { id:'m3l1', type:'video', icon:'🎬', title:'The Finance Automation System', dur:'12 min',
+          content:`<h3>Why Finance Automation First?</h3><p>Of all the automations in this course, finance automation has the clearest, most immediate ROI. Every invoice you send manually and every payment you chase manually is money spent on a task that takes less than ₹100 worth of automation to eliminate permanently.</p><h3>What You'll Build</h3><ul><li>Auto-generate invoices when a deal is marked "Won"</li><li>Auto-send invoices by email and WhatsApp</li><li>Payment due date reminders that fire automatically</li><li>Overdue payment escalation messages</li><li>Weekly finance summary on WhatsApp every Friday</li></ul>`,
+          takeaway:`Finance automation is the highest-ROI automation for most Indian SMEs. The time it saves pays for the entire course in the first month.`,
+          tools:['Make.com','Zoho Invoice','Gmail','WhatsApp']
+        },
+        { id:'m3l2', type:'video', icon:'🎬', title:'Building the Invoice Generator', dur:'22 min',
+          content:`<h3>Step-by-step Invoice Automation</h3><p>In this lesson, we build the invoice generation automation. When you mark a deal as "Won" in your CRM or Google Sheet, Make.com automatically creates a professional invoice and emails it to the client.</p><p>We use Zoho Invoice (free plan) for invoice generation — it has a Make.com integration that makes this straightforward even for beginners.</p><h3>Implementation Steps</h3><ul><li>Connect Make.com to your CRM/Sheet</li><li>Add Zoho Invoice module — create invoice action</li><li>Map client name, amount, and due date fields</li><li>Add Gmail action to email the invoice</li><li>Add WhatsApp notification with invoice details</li></ul>`,
+          takeaway:`Once this automation is live, you never manually create or send another invoice. Every closed deal triggers the entire invoice and payment sequence automatically.`,
+          tools:['Make.com','Zoho Invoice','Gmail','WhatsApp Business API']
+        },
+        { id:'m3l3', type:'quiz', icon:'📝', title:'Module 3 Quiz', dur:'5 min',
+          quiz:{
+            questions:[
+              { q:'What triggers the invoice generation automation?', opts:['Manual click','Deal marked as Won','Weekly schedule','Payment received'], answer:1 },
+              { q:'Which tool is recommended for invoice generation in this course?', opts:['QuickBooks','Tally','Zoho Invoice','FreshBooks'], answer:2 },
+              { q:'When does the weekly finance summary get sent?', opts:['Monday morning','Wednesday afternoon','Friday evening','Sunday night'], answer:2 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      id:'m4', num:4, color:'#8B7FE8',
+      title:'AI-Powered Reporting & Intelligence',
+      lessons:[
+        { id:'m4l1', type:'video', icon:'🎬', title:'Building Your Automated Business Report', dur:'25 min',
+          content:`<h3>From Manual Reporting to AI-Generated Insights</h3><p>Every Friday, most business owners spend 1-3 hours manually compiling reports — pulling numbers from different places, calculating metrics, writing summaries. This module eliminates that entirely.</p><p>By the end of this module, every Friday at 6pm your phone will receive a <strong>complete AI-generated business summary</strong> with key metrics, week-over-week trends, and specific recommendations — automatically.</p><h3>The Architecture</h3><ul><li>Make.com schedule trigger: every Friday at 6pm</li><li>Pull data from Google Sheets (leads, revenue, tasks)</li><li>Send all data to ChatGPT with a carefully crafted prompt</li><li>ChatGPT writes a professional executive summary</li><li>Send the summary to your WhatsApp</li></ul>`,
+          takeaway:`Your Friday evening should be for rest — not report writing. This automation gives you 2-3 hours back every week and delivers better insights than you'd write manually.`,
+          tools:['Make.com','ChatGPT API','Google Sheets','WhatsApp']
+        },
+        { id:'m4l2', type:'quiz', icon:'📝', title:'Module 4 Quiz', dur:'5 min',
+          quiz:{
+            questions:[
+              { q:'When does the automated weekly report trigger?', opts:['Monday morning','Wednesday noon','Friday at 6pm','Sunday night'], answer:2 },
+              { q:'Which AI model generates the business summary?', opts:['Gemini','Claude','ChatGPT','Bard'], answer:2 },
+              { q:'How much time does this automation save per week on average?', opts:['30 minutes','1-3 hours','5 hours','8 hours'], answer:1 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      id:'m5', num:5, color:'#E55555',
+      title:'Client Onboarding & Delivery Automation',
+      lessons:[
+        { id:'m5l1', type:'video', icon:'🎬', title:'Automating Client Onboarding End-to-End', dur:'28 min',
+          content:`<h3>The Onboarding Problem</h3><p>When a new client signs up, most service businesses scramble. Emails to write, folders to create, tasks to assign, calls to book. It takes 2-4 hours and often important things get missed.</p><p>In this module, you'll build a system where closing a deal automatically triggers a <strong>complete client onboarding sequence</strong> — in seconds, without you doing anything.</p><h3>What Gets Automated</h3><ul><li>Welcome email with personalised details</li><li>Google Drive project folder created automatically</li><li>Team tasks assigned in your project tool</li><li>Kickoff call booking link sent to client</li><li>Week 1 check-in message scheduled</li></ul>`,
+          takeaway:`Professional onboarding builds trust immediately. When a client receives everything within 5 minutes of signing, they know they made the right decision.`,
+          tools:['Make.com','Gmail','Google Drive','Notion or Trello','Calendly']
+        },
+        { id:'m5l2', type:'quiz', icon:'📝', title:'Module 5 Quiz', dur:'5 min',
+          quiz:{
+            questions:[
+              { q:'What triggers the client onboarding automation?', opts:['Client request','Deal closed/marked Won','Payment received','Kickoff call booked'], answer:1 },
+              { q:'Which tool is used for automatic project folder creation?', opts:['Dropbox','OneDrive','Google Drive','SharePoint'], answer:2 },
+              { q:'How long does it typically take to onboard a new client with this system?', opts:['2-4 hours manual','30 minutes','5 minutes automatic','1 day'], answer:2 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      id:'m6', num:6, color:'#1DB87A',
+      title:'Team SOPs, Knowledge Base & AI Support Bot',
+      lessons:[
+        { id:'m6l1', type:'video', icon:'🎬', title:'Building Your Team Knowledge Base', dur:'20 min',
+          content:`<h3>The Knowledge Problem</h3><p>If a question in your business can only be answered by you, that's a bottleneck. This module is about documenting everything your team needs to know — and making it searchable by AI.</p><p>You'll build a Notion-based knowledge base where all your SOPs, FAQs, processes, and checklists live — and an AI bot that any team member can ask questions to and get instant answers.</p><h3>What You'll Build</h3><ul><li>Structured Notion knowledge base with templates</li><li>SOP documentation workflow for all core processes</li><li>AI chatbot that answers team questions using the knowledge base</li><li>Customer FAQ bot for your website and WhatsApp</li></ul>`,
+          takeaway:`A knowledge base that answers questions before they're asked saves 30-60 minutes per team member per day. At scale, this is one of the highest-ROI investments you can make.`,
+          tools:['Notion','Make.com','ChatGPT API','Tidio or ManyChat']
+        },
+        { id:'m6l2', type:'video', icon:'🎬', title:'Rolling Out AI to Your Team', dur:'15 min',
+          content:`<h3>Why Rollouts Fail</h3><p>The most common reason AI implementations fail is not technical — it's human. Team members feel threatened, confused, or simply don't see why they should change how they work.</p><p>This lesson covers the exact 3-step rollout method that has worked across every business I've implemented this in.</p><h3>The 3-Step Rollout</h3><ul><li><strong>Step 1: Show the win.</strong> Demonstrate one automation live to your team. Let them see it working. Make it concrete — "this just saved us 2 hours."</li><li><strong>Step 2: Give them control.</strong> Let team members trigger automations themselves. Ownership creates adoption.</li><li><strong>Step 3: Measure publicly.</strong> Track and show time saved per week. People love seeing the number go up.</li></ul>`,
+          takeaway:`Change management is the most underrated skill in AI implementation. Use these 3 steps and your team will embrace automation instead of resisting it.`,
+          tools:['No tool needed']
+        },
+        { id:'m6l3', type:'quiz', icon:'📝', title:'Final Module Quiz', dur:'5 min',
+          quiz:{
+            questions:[
+              { q:'What is the first step of the 3-step team rollout?', opts:['Give them control','Measure publicly','Show the win','Send a memo'], answer:2 },
+              { q:'Which tool is recommended for the team knowledge base?', opts:['Google Docs','Microsoft Word','Notion','Confluence'], answer:2 },
+              { q:'What does a customer FAQ bot eliminate?', opts:['All customer service','Repetitive common questions','Complex complaints','Sales calls'], answer:1 }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+};
+
+/* ════════════════════ STATE ════════════════════ */
+const STORAGE_KEY = 'gm_course_progress';
+const USER_KEY    = 'gm_course_user';
+let progress = {};  // { lessonId: { watched: bool, quizPassed: bool } }
+let user     = {};
+let currentLessonId = null;
+let videoTimer = null;
+
+/* ════════════════════ INIT ════════════════════ */
+window.addEventListener('DOMContentLoaded', () => {
+  // Check access
+  const savedUser = localStorage.getItem(USER_KEY);
+  if (!savedUser) { window.location.href = 'gunjan_course_landing.html'; return; }
+  user = JSON.parse(savedUser);
+
+  // Load progress
+  const savedProg = localStorage.getItem(STORAGE_KEY);
+  if (savedProg) progress = JSON.parse(savedProg);
+
+  buildSidebar();
+  // Load first incomplete lesson or first lesson
+  const firstLesson = findFirstIncomplete() || COURSE.modules[0].lessons[0].id;
+  loadLesson(firstLesson);
+  updateProgress();
+});
+
+/* ════════════════════ SIDEBAR ════════════════════ */
+function buildSidebar() {
+  const container = document.getElementById('sidebarModules');
+  container.innerHTML = COURSE.modules.map((mod, mi) => {
+    const lessons = mod.lessons;
+    const done    = lessons.filter(l => isLessonComplete(l.id)).length;
+    const pct     = Math.round(done / lessons.length * 100);
+    return `
+    <div class="sb-module" id="sbmod-${mod.id}">
+      <div class="sb-mod-header" onclick="toggleSbModule('${mod.id}')">
+        <div class="sb-mod-num" style="background:rgba(${hexRgb(mod.color)},.15);color:${mod.color}">${mod.num}</div>
+        <div class="sb-mod-name">${mod.title}</div>
+        <div class="sb-mod-pct">${pct}%</div>
+        <span class="sb-mod-chevron">▾</span>
+      </div>
+      <div class="sb-lessons">
+        ${lessons.map(l => `
+          <div class="sb-lesson${isLessonComplete(l.id)?' completed':''}" id="sbl-${l.id}" onclick="loadLesson('${l.id}')">
+            <div class="sl-check" id="slchk-${l.id}"></div>
+            <span class="sl-icon">${l.icon}</span>
+            <span class="sl-name">${l.title}</span>
+            <span class="sl-dur">${l.dur}</span>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleSbModule(modId) {
+  document.getElementById('sbmod-' + modId).classList.toggle('collapsed');
+}
+
+/* ════════════════════ LESSON LOADER ════════════════════ */
+function loadLesson(lessonId) {
+  currentLessonId = lessonId;
+  const {mod, lesson} = findLesson(lessonId);
+  if (!lesson) return;
+
+  // Highlight sidebar
+  document.querySelectorAll('.sb-lesson').forEach(el => el.classList.remove('active'));
+  const sbl = document.getElementById('sbl-' + lessonId);
+  if (sbl) sbl.classList.add('active');
+
+  // Find prev/next
+  const allLessons = COURSE.modules.flatMap(m => m.lessons);
+  const idx = allLessons.findIndex(l => l.id === lessonId);
+  const prevLesson = allLessons[idx - 1];
+  const nextLesson = allLessons[idx + 1];
+
+  if (lesson.type === 'quiz') {
+    renderQuizLesson(mod, lesson, prevLesson, nextLesson);
+  } else {
+    renderVideoLesson(mod, lesson, prevLesson, nextLesson);
+  }
+
+  window.scrollTo({ top: 0, behavior:'smooth' });
+}
+
+function renderVideoLesson(mod, lesson, prev, next) {
+  const isWatched = progress[lesson.id]?.watched;
+  const toolsHTML = lesson.tools?.length
+    ? `<div class="tool-stack"><div class="ts-label">Tools used in this lesson</div><div class="ts-items">${lesson.tools.map(t=>`<div class="ts-item"><span>🔧</span>${t}</div>`).join('')}</div></div>`
+    : '';
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="video-area">
+      <div class="video-placeholder" id="videoPlaceholder">
+        <div class="vp-glow"></div>
+        <div class="vp-module-badge">Module ${mod.num} · ${mod.title}</div>
+        <div class="vp-title">${lesson.title}</div>
+        <button class="play-btn" onclick="startVideo('${lesson.id}','${lesson.dur}')">
+          <svg width="22" height="26" viewBox="0 0 22 26" fill="none"><path d="M1 1L21 13L1 25V1Z" fill="black"/></svg>
+        </button>
+        <div class="vp-dur">${lesson.dur}</div>
+        <div class="video-progress"><div class="vp-fill" id="vpFill"></div></div>
+      </div>
+    </div>
+    <div class="content-area">
+      <div class="ca-breadcrumb">Module ${mod.num} <span>→</span> ${lesson.title}</div>
+      <div class="ca-title">${lesson.title}</div>
+      <div class="ca-meta">
+        <span class="ca-tag cat-teal">🎬 Video lesson</span>
+        <span class="ca-tag cat-gray">⏱ ${lesson.dur}</span>
+        ${lesson.tools?.length?`<span class="ca-tag cat-amber">🔧 ${lesson.tools.length} tools</span>`:''}
+        ${isWatched?`<span class="ca-tag cat-teal">✓ Completed</span>`:''}
+      </div>
+      <div class="lesson-content">${lesson.content||''}${toolsHTML}</div>
+      ${lesson.takeaway?`<div class="takeaway-box"><div class="tb-label">Key takeaway</div><div class="tb-text">${lesson.takeaway}</div></div>`:''}
+      <div class="lesson-actions">
+        ${prev?`<button class="la-btn" onclick="loadLesson('${prev.id}')">← Previous</button>`:''}
+        <div class="la-spacer"></div>
+        ${isWatched
+          ? `<button class="la-btn primary" onclick="loadLesson('${next?next.id:''}')">${next?'Next lesson →':'Course complete 🏆'}</button>`
+          : `<button class="la-btn primary" onclick="markVideoWatched('${lesson.id}','${next?.id||''}')">Mark as Watched & Continue →</button>`
+        }
+      </div>
+    </div>`;
+}
+
+function renderQuizLesson(mod, lesson, prev, next) {
+  const isPass = progress[lesson.id]?.quizPassed;
+  const qs = lesson.quiz.questions;
+
+  document.getElementById('mainArea').innerHTML = `
+    <div class="content-area" style="padding-top:40px;max-width:100%">
+      <div class="ca-breadcrumb">Module ${mod.num} <span>→</span> ${lesson.title}</div>
+      <div class="ca-title">Module ${mod.num} Knowledge Check</div>
+      <div class="ca-meta">
+        <span class="ca-tag cat-amber">📝 Quiz</span>
+        <span class="ca-tag cat-gray">⏱ ${lesson.dur}</span>
+        <span class="ca-tag cat-gray">${qs.length} questions</span>
+        ${isPass?`<span class="ca-tag cat-teal">✓ Passed</span>`:''}
+      </div>
+      ${isPass
+        ? `<div style="background:var(--teal-glow);border:1px solid var(--border-teal);border-radius:14px;padding:20px 24px;margin-bottom:24px;display:flex;align-items:center;gap:12px">
+            <span style="font-size:24px">✅</span>
+            <div><div style="font-weight:500;color:var(--white)">You've already passed this quiz!</div><div style="font-size:13px;color:var(--muted)">You can retake it below or continue to the next lesson.</div></div>
+          </div>`
+        : ''}
+      <div class="quiz-panel">
+        <div class="qp-title">Test your understanding</div>
+        <div class="qp-sub">Answer all questions correctly to unlock the next module. You can retry as many times as needed.</div>
+        <div id="quizQuestions">
+          ${qs.map((q,qi)=>`
+            <div class="quiz-q" id="qq-${qi}">
+              <div class="qq-text">${qi+1}. ${q.q}</div>
+              <div class="qq-options">
+                ${q.opts.map((o,oi)=>`
+                  <div class="qq-opt" id="qopt-${qi}-${oi}" onclick="selectOpt(${qi},${oi},${qs.length})">
+                    <div class="qq-radio"></div>
+                    <span class="qq-label">${o}</span>
+                  </div>`).join('')}
+              </div>
+            </div>`).join('')}
+        </div>
+        <button class="btn-quiz" id="submitQuiz" onclick="submitQuiz('${lesson.id}','${next?.id||''}')" style="display:none">Submit Answers →</button>
+        <div class="quiz-result" id="quizResult"></div>
+      </div>
+      <div class="lesson-actions" style="margin-top:24px">
+        ${prev?`<button class="la-btn" onclick="loadLesson('${prev.id}')">← Previous</button>`:''}
+        <div class="la-spacer"></div>
+        ${isPass&&next?`<button class="la-btn primary" onclick="loadLesson('${next.id}')">Next lesson →</button>`:''}
+      </div>
+    </div>`;
+
+  window._quizAnswers = {};
+  window._quizData    = lesson.quiz;
+}
+
+/* ════════════════════ VIDEO SIMULATION ════════════════════ */
+function startVideo(lessonId, dur) {
+  const btn = document.querySelector('.play-btn');
+  if (btn) btn.style.display = 'none';
+  const fill = document.getElementById('vpFill');
+  if (!fill) return;
+  // Simulate video playing — fill progress bar over 8 seconds
+  let pct = 0;
+  clearInterval(videoTimer);
+  videoTimer = setInterval(() => {
+    pct = Math.min(100, pct + 2);
+    fill.style.width = pct + '%';
+    if (pct >= 100) {
+      clearInterval(videoTimer);
+      // Auto-mark watched after "watching"
+      setTimeout(() => {
+        const allLessons = COURSE.modules.flatMap(m => m.lessons);
+        const idx = allLessons.findIndex(l => l.id === lessonId);
+        const next = allLessons[idx + 1];
+        markVideoWatched(lessonId, next?.id||'');
+      }, 500);
+    }
+  }, 160);
+}
+
+function markVideoWatched(lessonId, nextId) {
+  if (!progress[lessonId]) progress[lessonId] = {};
+  progress[lessonId].watched = true;
+  saveProgress();
+  updateProgress();
+  updateSidebarLesson(lessonId);
+  if (nextId) loadLesson(nextId);
+  else checkCompletion();
+}
+
+/* ════════════════════ QUIZ ════════════════════ */
+let _selected = {};
+function selectOpt(qi, oi, total) {
+  // Deselect others in this question
+  for (let i = 0; i < 4; i++) {
+    const el = document.getElementById(`qopt-${qi}-${i}`);
+    if (el) el.classList.remove('selected');
+  }
+  const el = document.getElementById(`qopt-${qi}-${oi}`);
+  if (el) el.classList.add('selected');
+  _selected[qi] = oi;
+  // Show submit if all answered
+  const answered = Object.keys(_selected).length;
+  const submitBtn = document.getElementById('submitQuiz');
+  if (submitBtn) submitBtn.style.display = answered >= total ? 'inline-flex' : 'none';
+}
+
+function submitQuiz(lessonId, nextId) {
+  const qs = window._quizData.questions;
+  let correct = 0;
+  qs.forEach((q, qi) => {
+    const sel = _selected[qi];
+    const isCorrect = sel === q.answer;
+    if (isCorrect) correct++;
+    // Visual feedback
+    q.opts.forEach((_, oi) => {
+      const el = document.getElementById(`qopt-${qi}-${oi}`);
+      if (!el) return;
+      el.onclick = null;
+      if (oi === q.answer) el.classList.add('correct');
+      else if (oi === sel && sel !== q.answer) el.classList.add('wrong');
+    });
+  });
+
+  const passed = correct === qs.length;
+  const resultEl = document.getElementById('quizResult');
+  const submitBtn = document.getElementById('submitQuiz');
+  if (submitBtn) submitBtn.style.display = 'none';
+
+  if (resultEl) {
+    resultEl.style.display = 'block';
+    resultEl.className = 'quiz-result ' + (passed ? 'pass' : 'fail');
+    if (passed) {
+      resultEl.innerHTML = `<div class="qr-icon">🎉</div><div class="qr-title">Perfect score! ${correct}/${qs.length} correct</div><div class="qr-sub">You've passed this module's quiz. Unlocking the next module.</div>${nextId?`<button class="btn-quiz" onclick="loadLesson('${nextId}')">Continue to Next Lesson →</button>`:'<button class="btn-quiz" onclick="checkCompletion()">Get Your Certificate 🏆</button>'}`;
+      if (!progress[lessonId]) progress[lessonId] = {};
+      progress[lessonId].quizPassed = true;
+      saveProgress(); updateProgress(); updateSidebarLesson(lessonId);
+    } else {
+      resultEl.innerHTML = `<div class="qr-icon">😅</div><div class="qr-title">${correct}/${qs.length} correct — not quite!</div><div class="qr-sub">Review the lesson content and try again. You've got this.</div><button class="btn-quiz" onclick="loadLesson('${lessonId}')">Retry Quiz →</button>`;
+    }
+  }
+}
+
+/* ════════════════════ PROGRESS ════════════════════ */
+function isLessonComplete(lessonId) {
+  const {lesson} = findLesson(lessonId);
+  if (!lesson) return false;
+  if (lesson.type === 'quiz') return progress[lessonId]?.quizPassed;
+  return progress[lessonId]?.watched;
+}
+
+function updateProgress() {
+  const allLessons = COURSE.modules.flatMap(m => m.lessons);
+  const total = allLessons.length;
+  const done  = allLessons.filter(l => isLessonComplete(l.id)).length;
+  const pct   = total > 0 ? Math.round(done / total * 100) : 0;
+
+  document.getElementById('tbPct').textContent    = pct + '%';
+  document.getElementById('tbPfill').style.width  = pct + '%';
+  document.getElementById('sbpFill').style.width  = pct + '%';
+  document.getElementById('sbpDone').textContent  = done + ' / ' + total;
+
+  const isComplete = done >= total;
+  const certBtn = document.getElementById('tbCertBtn');
+  const sbCert  = document.getElementById('sbCertBtn');
+  if (certBtn) certBtn.classList.toggle('show', isComplete);
+  if (sbCert)  sbCert.classList.toggle('ready', isComplete);
+  if (isComplete) checkCompletion();
+}
+
+function updateSidebarLesson(lessonId) {
+  const el  = document.getElementById('sbl-' + lessonId);
+  const chk = document.getElementById('slchk-' + lessonId);
+  const done = isLessonComplete(lessonId);
+  if (el)  el.classList.toggle('completed', done);
+  if (chk) { if (done) chk.classList.add('completed'); }
+  buildSidebar(); // rebuild to update module %
+}
+
+function checkCompletion() {
+  const allLessons = COURSE.modules.flatMap(m => m.lessons);
+  const total = allLessons.length;
+  const done  = allLessons.filter(l => isLessonComplete(l.id)).length;
+  if (done < total) return;
+
+  // Show completion banner
+  const main = document.getElementById('mainArea');
+  if (main && !document.getElementById('completionBanner')) {
+    const banner = document.createElement('div');
+    banner.id = 'completionBanner';
+    banner.className = 'completion-banner';
+    banner.innerHTML = `
+      <span class="cb-trophy">🏆</span>
+      <div class="cb-title">Congratulations, <em>${user.name||'Founder'}!</em></div>
+      <p class="cb-sub">You've completed all 6 modules of <strong>AI Business OS</strong>. Your certificate is ready to be generated — with your name, completion date, and a unique verification code.</p>
+      <button class="cert-gen-btn" onclick="goCertificate()">🎓 Generate My Certificate →</button>
+      <p class="cb-note">PDF certificate · Shareable on LinkedIn · Unique verification code</p>`;
+    banner.style.display = 'block';
+    main.appendChild(banner);
+    banner.scrollIntoView({ behavior:'smooth', block:'center' });
+    shootConfetti();
+  }
+}
+
+function shootConfetti() {
+  const colors = ['#1DB87A','#F0A500','#4A8EDB','#8B7FE8','#F5F4EF','#E55555'];
+  for (let i = 0; i < 60; i++) {
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.cssText = `left:${10+Math.random()*80}%;top:${-10+Math.random()*30}%;background:${colors[Math.floor(Math.random()*colors.length)]};animation-delay:${Math.random()*.8}s;animation-duration:${1.5+Math.random()*1}s;width:${6+Math.random()*8}px;height:${6+Math.random()*8}px`;
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 3000);
+  }
+}
+
+function goCertificate() {
+  // Save completion date
+  const data = JSON.parse(localStorage.getItem(USER_KEY)||'{}');
+  data.completedDate = new Date().toISOString();
+  localStorage.setItem(USER_KEY, JSON.stringify(data));
+  window.location.href = 'gunjan_certificate.html';
+}
+
+/* ════════════════════ UTILS ════════════════════ */
+function findLesson(lessonId) {
+  for (const mod of COURSE.modules) {
+    for (const lesson of mod.lessons) {
+      if (lesson.id === lessonId) return { mod, lesson };
+    }
+  }
+  return { mod: null, lesson: null };
+}
+
+function findFirstIncomplete() {
+  for (const mod of COURSE.modules) {
+    for (const lesson of mod.lessons) {
+      if (!isLessonComplete(lesson.id)) return lesson.id;
+    }
+  }
+  return null;
+}
+
+function saveProgress() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+}
+
+function hexRgb(hex) {
+  const r = parseInt(hex.slice(1,3),16);
+  const g = parseInt(hex.slice(3,5),16);
+  const b = parseInt(hex.slice(5,7),16);
+  return `${r},${g},${b}`;
+}
+</script>
+</body>
+</html>

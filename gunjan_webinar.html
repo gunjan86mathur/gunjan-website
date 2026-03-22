@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Live Workshop: Build an AI System for Your Business in 90 Minutes | Gunjan Mathur</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:       #0A0A0F;
+  --dark:        #111118;
+  --card:        #16161F;
+  --card2:       #1C1C27;
+  --teal:        #1DB87A;
+  --teal-dim:    #0F6E4A;
+  --teal-glow:   rgba(29,184,122,0.12);
+  --amber:       #F0A500;
+  --amber-dim:   rgba(240,165,0,0.15);
+  --coral:       #FF6B6B;
+  --white:       #F5F4EF;
+  --muted:       #7A7A8A;
+  --border:      rgba(255,255,255,0.07);
+  --border-teal: rgba(29,184,122,0.25);
+  --serif:       'Playfair Display', Georgia, serif;
+  --sans:        'DM Sans', sans-serif;
+  --mono:        'DM Mono', monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--black);color:var(--white);
+  font-family:var(--sans);font-size:16px;line-height:1.65;overflow-x:hidden;
+}
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;opacity:.4;
+}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--dark)}
+::-webkit-scrollbar-thumb{background:var(--teal-dim);border-radius:2px}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  height:64px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;
+  background:rgba(10,10,15,.88);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{display:flex;align-items:center;gap:11px;text-decoration:none}
+.nav-logo-av{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal-dim),var(--teal));
+  border:2px solid var(--border-teal);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:13px;font-weight:700;color:var(--black);
+  flex-shrink:0;overflow:hidden;
+}
+.nav-logo-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.nav-logo-name{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--white);letter-spacing:-.02em;line-height:1}
+.nav-logo-sub{font-family:var(--mono);font-size:9px;color:var(--teal);letter-spacing:.07em;text-transform:uppercase;line-height:1;opacity:.8;margin-top:2px}
+.nav-back{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-back:hover{color:var(--white)}
+.nav-cta-sm{
+  background:var(--teal);color:var(--black);
+  font-size:13px;font-weight:500;padding:9px 22px;border-radius:7px;
+  text-decoration:none;transition:background .2s;
+}
+.nav-cta-sm:hover{background:#22d48e}
+
+/* ── LIVE BANNER ── */
+.live-banner{
+  margin-top:64px;
+  background:linear-gradient(135deg,rgba(29,184,122,.12),rgba(29,184,122,.06));
+  border-bottom:1px solid var(--border-teal);
+  padding:10px 48px;
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  flex-wrap:wrap;
+}
+.live-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);animation:blink 1.4s ease-in-out infinite;flex-shrink:0}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.live-banner-text{font-family:var(--mono);font-size:12px;color:var(--teal);letter-spacing:.06em}
+.live-banner-text strong{color:var(--white)}
+.live-seats{
+  font-family:var(--mono);font-size:11px;
+  padding:3px 10px;border-radius:100px;
+  background:rgba(240,165,0,.15);color:var(--amber);
+  border:1px solid rgba(240,165,0,.3);letter-spacing:.04em;
+}
+
+/* ── HERO ── */
+.hero-wrap{
+  max-width:1200px;margin:0 auto;
+  padding:60px 48px 80px;
+  display:grid;grid-template-columns:1fr 420px;
+  align-items:start;gap:64px;
+  position:relative;
+}
+.hero-glow{
+  position:absolute;top:0;right:0;
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(29,184,122,.07) 0%,transparent 65%);
+  pointer-events:none;z-index:0;
+}
+.hero-left,.hero-right{position:relative;z-index:1}
+
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--mono);font-size:11px;color:var(--teal);
+  letter-spacing:.1em;text-transform:uppercase;
+  padding:6px 14px;border-radius:100px;
+  border:1px solid var(--border-teal);background:var(--teal-glow);
+  margin-bottom:22px;
+}
+.hero-eyebrow::before{
+  content:'';width:6px;height:6px;border-radius:50%;
+  background:var(--teal);animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+
+.hero-left h1{
+  font-family:var(--serif);
+  font-size:clamp(34px,4vw,54px);
+  font-weight:900;color:var(--white);
+  line-height:1.06;letter-spacing:-.03em;margin-bottom:20px;
+}
+.hero-left h1 em{color:var(--teal);font-style:italic}
+.hero-sub{
+  font-size:16px;color:var(--muted);line-height:1.78;
+  max-width:520px;margin-bottom:32px;font-weight:300;
+}
+.hero-sub strong{color:var(--white);font-weight:500}
+
+/* meta chips row */
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:36px}
+.meta-chip{
+  display:flex;align-items:center;gap:7px;
+  font-size:13px;font-weight:500;color:var(--white);
+  padding:8px 16px;border-radius:9px;
+  background:var(--card);border:1px solid var(--border);
+}
+.meta-chip-icon{font-size:15px}
+.meta-chip.highlight{
+  background:var(--teal-glow);
+  border-color:var(--border-teal);color:var(--teal);
+}
+
+/* what you'll learn bullets */
+.learn-list{
+  list-style:none;display:flex;flex-direction:column;gap:10px;
+  margin-bottom:36px;
+}
+.learn-list li{
+  display:flex;align-items:flex-start;gap:10px;
+  font-size:14px;color:var(--white);line-height:1.55;
+}
+.learn-check{
+  width:20px;height:20px;border-radius:50%;
+  background:var(--teal-glow);border:1px solid var(--border-teal);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:1px;font-size:10px;color:var(--teal);font-weight:700;
+}
+
+/* ── REGISTRATION CARD ── */
+.reg-card{
+  background:var(--card);
+  border:1px solid var(--border-teal);
+  border-radius:22px;padding:32px;
+  position:sticky;top:82px;
+}
+.reg-card-header{
+  text-align:center;
+  padding-bottom:24px;margin-bottom:24px;
+  border-bottom:1px solid var(--border);
+}
+.reg-free-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--teal);
+  padding:5px 14px;border-radius:100px;
+  background:var(--teal-glow);border:1px solid var(--border-teal);
+  margin-bottom:12px;
+}
+.reg-price{
+  font-family:var(--serif);font-size:44px;
+  font-weight:700;color:var(--teal);line-height:1;
+  margin-bottom:6px;
+}
+.reg-price-sub{font-size:13px;color:var(--muted);font-weight:300}
+
+/* session details inside reg card */
+.reg-session{
+  background:var(--card2);border-radius:12px;
+  padding:16px 18px;margin-bottom:20px;
+}
+.rs-row{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:13px;padding:6px 0;
+  border-bottom:1px solid var(--border);
+}
+.rs-row:last-child{border-bottom:none}
+.rs-label{color:var(--muted)}
+.rs-val{color:var(--white);font-weight:500;text-align:right}
+.rs-val.teal{color:var(--teal)}
+
+/* form */
+.reg-form{display:flex;flex-direction:column;gap:12px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-label{font-size:12px;font-weight:500;color:var(--muted);font-family:var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.form-input{
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--border);border-radius:8px;
+  padding:12px 16px;font-family:var(--sans);font-size:14px;
+  color:var(--white);outline:none;transition:border-color .2s;
+  width:100%;
+}
+.form-input::placeholder{color:var(--muted)}
+.form-input:focus{border-color:var(--border-teal)}
+.form-select{
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--border);border-radius:8px;
+  padding:12px 16px;font-family:var(--sans);font-size:14px;
+  color:var(--white);outline:none;transition:border-color .2s;
+  width:100%;appearance:none;cursor:pointer;
+}
+.form-select:focus{border-color:var(--border-teal)}
+.form-select option{background:var(--card2);color:var(--white)}
+
+.btn-register{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--teal);color:var(--black);
+  font-family:var(--sans);font-size:15px;font-weight:500;
+  padding:15px 28px;border-radius:9px;
+  border:none;cursor:pointer;width:100%;
+  transition:all .2s;margin-top:4px;
+}
+.btn-register:hover{background:#22d48e;transform:translateY(-1px)}
+
+.reg-guarantee{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:11px;color:var(--muted);margin-top:12px;text-align:center;
+}
+.reg-social-proof{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:16px;padding-top:16px;
+  border-top:1px solid var(--border);
+  font-size:12px;color:var(--muted);
+}
+.avatars-row{display:flex}
+.mini-av{
+  width:24px;height:24px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal-dim),var(--teal));
+  border:2px solid var(--card);margin-left:-6px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:8px;font-weight:700;color:var(--black);
+}
+.mini-av:first-child{margin-left:0}
+
+/* ── DIVIDER ── */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);max-width:1200px;margin:0 auto}
+
+/* ── SECTIONS ── */
+.sec{max-width:1200px;margin:0 auto;padding:80px 48px}
+.sec-dark{background:var(--dark)}
+.sec-eyebrow{font-family:var(--mono);font-size:11px;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.sec-title{font-family:var(--serif);font-size:clamp(28px,3.5vw,44px);font-weight:700;color:var(--white);line-height:1.1;letter-spacing:-.025em;margin-bottom:14px}
+.sec-sub{font-size:15px;color:var(--muted);line-height:1.75;font-weight:300;max-width:560px}
+
+/* ── FOR WHO ── */
+.forwhom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.forwhom-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:24px;
+  transition:border-color .3s,transform .3s;
+}
+.forwhom-card:hover{border-color:var(--border-teal);transform:translateY(-3px)}
+.fw-icon{
+  width:44px;height:44px;border-radius:11px;
+  background:var(--teal-glow);border:1px solid var(--border-teal);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;margin-bottom:14px;
+}
+.forwhom-card h3{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--white);letter-spacing:-.015em;margin-bottom:8px}
+.forwhom-card p{font-size:12px;color:var(--muted);line-height:1.65;font-weight:300}
+
+/* ── AGENDA ── */
+.agenda-list{margin-top:44px;display:flex;flex-direction:column;gap:0}
+.agenda-row{
+  display:grid;grid-template-columns:100px 1fr;
+  gap:24px;align-items:start;
+  padding:22px 0;border-bottom:1px solid var(--border);
+  position:relative;
+}
+.agenda-row:last-child{border-bottom:none}
+.agenda-row::before{
+  content:'';position:absolute;left:49px;top:44px;bottom:-22px;
+  width:1px;background:var(--border);
+}
+.agenda-row:last-child::before{display:none}
+.agenda-time{
+  text-align:right;
+  font-family:var(--mono);font-size:11px;color:var(--muted);
+  letter-spacing:.04em;padding-top:4px;
+}
+.agenda-dot-wrap{position:relative;display:flex;justify-content:center}
+.agenda-step{display:flex;gap:20px;align-items:flex-start}
+.agenda-dot{
+  width:32px;height:32px;border-radius:50%;flex-shrink:0;
+  background:var(--teal-glow);border:1px solid var(--border-teal);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:10px;font-weight:700;color:var(--teal);
+  position:relative;z-index:1;
+}
+.agenda-dot.live{
+  background:var(--teal);color:var(--black);
+  animation:glow-pulse 2s ease-in-out infinite;
+}
+@keyframes glow-pulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(29,184,122,.3)}
+  50%{box-shadow:0 0 0 8px rgba(29,184,122,0)}
+}
+.agenda-body h3{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--white);letter-spacing:-.015em;margin-bottom:6px}
+.agenda-body p{font-size:13px;color:var(--muted);line-height:1.65;font-weight:300}
+.agenda-tag{
+  display:inline-block;margin-top:8px;
+  font-family:var(--mono);font-size:9px;
+  padding:3px 9px;border-radius:100px;
+  letter-spacing:.04em;
+}
+.tag-live{background:rgba(29,184,122,.1);color:var(--teal);border:1px solid var(--border-teal)}
+.tag-demo{background:rgba(240,165,0,.1);color:var(--amber);border:1px solid rgba(240,165,0,.25)}
+.tag-qa{background:rgba(83,74,183,.12);color:#9F99E8;border:1px solid rgba(83,74,183,.28)}
+.tag-bonus{background:rgba(255,107,107,.1);color:#FF8080;border:1px solid rgba(255,107,107,.25)}
+
+/* ── PAST RESULTS ── */
+.results-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.result-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:22px;text-align:center;
+  transition:border-color .3s;
+}
+.result-card:hover{border-color:var(--border-teal)}
+.result-num{
+  font-family:var(--serif);font-size:36px;font-weight:700;
+  color:var(--white);line-height:1;margin-bottom:4px;
+}
+.result-num span{color:var(--teal)}
+.result-label{font-size:12px;color:var(--muted);line-height:1.4}
+
+/* ── TESTIMONIALS ── */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.testi-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:18px;padding:26px;
+  display:flex;flex-direction:column;transition:border-color .3s;
+}
+.testi-card:hover{border-color:var(--border-teal)}
+.testi-stars{color:var(--amber);font-size:13px;margin-bottom:14px}
+.testi-text{
+  font-family:var(--serif);font-style:italic;
+  font-size:14px;color:var(--white);line-height:1.7;flex:1;margin-bottom:20px;
+}
+.testi-author{display:flex;align-items:center;gap:10px;padding-top:16px;border-top:1px solid var(--border)}
+.testi-av{
+  width:38px;height:38px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal-dim),var(--teal));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:13px;font-weight:700;color:var(--black);
+  border:1.5px solid var(--border-teal);flex-shrink:0;
+}
+.testi-name{font-size:13px;font-weight:500;color:var(--white)}
+.testi-role{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* ── HOST SECTION ── */
+.host-grid{display:grid;grid-template-columns:280px 1fr;gap:64px;align-items:start}
+.host-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:20px;padding:30px;position:relative;overflow:hidden;
+}
+.host-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),transparent)}
+.host-av{
+  width:68px;height:68px;border-radius:50%;
+  background:linear-gradient(135deg,var(--teal-dim),var(--teal));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:22px;font-weight:700;color:var(--black);
+  margin-bottom:14px;border:2px solid var(--border-teal);overflow:hidden;
+}
+.host-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.host-name{font-family:var(--serif);font-size:17px;font-weight:700;color:var(--white);margin-bottom:3px}
+.host-role{font-family:var(--mono);font-size:9px;color:var(--teal);letter-spacing:.05em;text-transform:uppercase;margin-bottom:14px}
+.host-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px}
+.host-tag{font-size:10px;padding:3px 9px;border-radius:100px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--muted)}
+.host-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.hs{background:var(--card2);border-radius:9px;padding:10px 12px}
+.hs-n{font-family:var(--serif);font-size:19px;font-weight:700;color:var(--white);line-height:1}
+.hs-n span{color:var(--teal)}
+.hs-l{font-size:10px;color:var(--muted);margin-top:2px}
+.host-body h2{font-family:var(--serif);font-size:clamp(22px,2.6vw,34px);font-weight:700;color:var(--white);line-height:1.15;letter-spacing:-.02em;margin-bottom:18px}
+.host-body h2 em{color:var(--teal);font-style:italic}
+.host-body p{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:14px;font-weight:300}
+.host-body p strong{color:var(--white);font-weight:500}
+
+/* ── FAQ ── */
+.faq-list{max-width:720px;margin:44px auto 0;display:flex;flex-direction:column;gap:10px}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.faq-q{
+  width:100%;background:transparent;border:none;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 22px;cursor:pointer;gap:16px;
+  font-family:var(--serif);font-size:15px;font-weight:700;
+  color:var(--white);text-align:left;transition:color .2s;
+}
+.faq-q:hover{color:var(--teal)}
+.faq-icon{
+  width:24px;height:24px;border-radius:50%;
+  background:rgba(255,255,255,.05);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;color:var(--muted);flex-shrink:0;transition:all .3s;
+}
+.faq-item.open .faq-icon{background:var(--teal-glow);border-color:var(--border-teal);color:var(--teal);transform:rotate(45deg)}
+.faq-a{
+  max-height:0;overflow:hidden;
+  transition:max-height .35s ease,padding .3s;
+  font-size:13px;color:var(--muted);line-height:1.8;font-weight:300;padding:0 22px;
+}
+.faq-item.open .faq-a{max-height:220px;padding:0 22px 18px}
+
+/* ── BOTTOM CTA ── */
+.bottom-cta{background:var(--dark);border-top:1px solid var(--border);padding:80px 48px}
+.bottom-cta-inner{max-width:760px;margin:0 auto;text-align:center}
+.bottom-cta h2{font-family:var(--serif);font-size:clamp(30px,4vw,50px);font-weight:700;color:var(--white);line-height:1.1;letter-spacing:-.025em;margin-bottom:14px}
+.bottom-cta h2 em{color:var(--teal);font-style:italic}
+.bottom-cta p{font-size:16px;color:var(--muted);line-height:1.7;margin-bottom:36px;font-weight:300}
+
+/* bottom register form */
+.bottom-form{
+  background:var(--card);border:1px solid var(--border-teal);
+  border-radius:20px;padding:36px;
+  display:grid;grid-template-columns:1fr 1fr auto;gap:12px;
+  align-items:end;max-width:700px;margin:0 auto 16px;
+}
+.bottom-form .form-group{margin:0}
+.bottom-chips{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.bottom-chip{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px}
+
+/* ── FOOTER ── */
+footer{background:var(--black);border-top:1px solid var(--border);padding:30px 48px}
+.foot-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.foot-logo{display:flex;align-items:center;gap:10px}
+.foot-logo-av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--teal-dim),var(--teal));display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:10px;font-weight:700;color:var(--black);border:1.5px solid var(--border-teal)}
+.foot-logo-name{font-family:var(--serif);font-size:14px;font-weight:700;color:var(--white);letter-spacing:-.02em}
+.foot-logo-sub{font-family:var(--mono);font-size:8px;color:var(--teal);letter-spacing:.07em;text-transform:uppercase;margin-top:2px;opacity:.8}
+.foot-links{display:flex;gap:20px;list-style:none;flex-wrap:wrap}
+.foot-links a{font-size:12px;color:var(--muted);text-decoration:none;font-weight:500;transition:color .2s}
+.foot-links a:hover{color:var(--teal)}
+.foot-copy{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.03em}
+
+/* ── STICKY BAR ── */
+.sticky-bar{
+  position:fixed;bottom:0;left:0;right:0;z-index:300;
+  background:rgba(10,10,15,.95);backdrop-filter:blur(20px);
+  border-top:1px solid var(--border-teal);
+  padding:12px 48px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  transform:translateY(100%);transition:transform .4s ease;
+}
+.sticky-bar.visible{transform:translateY(0)}
+.sticky-left h3{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--white);letter-spacing:-.01em}
+.sticky-left p{font-size:12px;color:var(--muted)}
+.sticky-meta{display:flex;gap:14px;flex-wrap:wrap}
+.sticky-chip{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.sticky-chip strong{color:var(--white)}
+.sticky-btn{background:var(--teal);color:var(--black);font-size:14px;font-weight:500;padding:12px 28px;border-radius:8px;text-decoration:none;transition:background .2s;white-space:nowrap;border:none;cursor:pointer}
+.sticky-btn:hover{background:#22d48e}
+
+/* ── ANIMATIONS ── */
+.fade-up{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.fade-up.in{opacity:1;transform:none}
+
+/* countdown timer */
+.countdown-wrap{
+  display:flex;gap:8px;margin-bottom:24px;
+}
+.cd-block{
+  background:var(--card2);border:1px solid var(--border);
+  border-radius:10px;padding:10px 14px;text-align:center;min-width:62px;
+}
+.cd-num{
+  font-family:var(--serif);font-size:26px;font-weight:700;
+  color:var(--white);line-height:1;
+}
+.cd-label{font-family:var(--mono);font-size:9px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;margin-top:3px}
+.cd-sep{
+  font-family:var(--serif);font-size:26px;font-weight:700;
+  color:var(--muted);align-self:center;padding-bottom:10px;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="gunjan_website_final.html" class="nav-logo">
+    <div class="nav-logo-av">
+      <!-- <img src="your-photo.jpg" alt="Gunjan Mathur"> -->
+      GM
+    </div>
+    <div>
+      <div class="nav-logo-name">Gunjan Mathur</div>
+      <div class="nav-logo-sub">AI-Powered Business Builder</div>
+    </div>
+  </a>
+  <div style="display:flex;align-items:center;gap:20px">
+    <a href="gunjan_website_final.html" class="nav-back">← Back to main site</a>
+    <a href="#register" class="nav-cta-sm">Reserve Free Seat</a>
+  </div>
+</nav>
+
+<!-- LIVE BANNER -->
+<div class="live-banner">
+  <span class="live-dot"></span>
+  <span class="live-banner-text">Next session: <strong>This Thursday, 8:00 PM IST</strong> · Topic: Automating client onboarding for a 10-person service business</span>
+  <span class="live-seats">Only 14 seats left</span>
+</div>
+
+<!-- HERO -->
+<div class="hero-wrap">
+  <div class="hero-glow"></div>
+
+  <!-- LEFT -->
+  <div class="hero-left fade-up">
+    <div class="hero-eyebrow">Free Live Workshop · 90 Minutes</div>
+    <h1>Build an <em>AI System</em> for Your Business — Live, in 90 Minutes</h1>
+    <p class="hero-sub">
+      Join Gunjan Mathur live every Thursday — he picks a <strong>real Indian business</strong>,
+      identifies the automation gaps, and builds one complete working workflow
+      on screen. You leave with a system you can copy immediately.
+    </p>
+
+    <div class="meta-row">
+      <div class="meta-chip highlight">
+        <span class="meta-chip-icon">📅</span>Every Thursday
+      </div>
+      <div class="meta-chip highlight">
+        <span class="meta-chip-icon">🕗</span>8:00 PM IST
+      </div>
+      <div class="meta-chip">
+        <span class="meta-chip-icon">💻</span>Live on Zoom
+      </div>
+      <div class="meta-chip">
+        <span class="meta-chip-icon">🪑</span>Max 50 seats
+      </div>
+      <div class="meta-chip">
+        <span class="meta-chip-icon">🎁</span>Free templates on attend
+      </div>
+    </div>
+
+    <ul class="learn-list">
+      <li><span class="learn-check">✓</span>How to run a 10-minute AI audit on any business and find the top 3 automation opportunities</li>
+      <li><span class="learn-check">✓</span>Watch a real workflow being built live in Make.com — from scratch, no code</li>
+      <li><span class="learn-check">✓</span>The exact INR tool stack under ₹5,000/month that runs the whole system</li>
+      <li><span class="learn-check">✓</span>How to roll it out to your team without resistance</li>
+      <li><span class="learn-check">✓</span>Live Q&A — ask Gunjan about your specific business</li>
+    </ul>
+
+    <!-- Countdown -->
+    <div style="margin-bottom:8px;font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase">Next session starts in</div>
+    <div class="countdown-wrap">
+      <div class="cd-block"><div class="cd-num" id="cd-d">03</div><div class="cd-label">Days</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-block"><div class="cd-num" id="cd-h">14</div><div class="cd-label">Hours</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-block"><div class="cd-num" id="cd-m">22</div><div class="cd-label">Mins</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-block"><div class="cd-num" id="cd-s">09</div><div class="cd-label">Secs</div></div>
+    </div>
+  </div>
+
+  <!-- RIGHT: REGISTRATION CARD -->
+  <div class="hero-right fade-up" id="register">
+    <div class="reg-card">
+      <div class="reg-card-header">
+        <div class="reg-free-badge"><span style="width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite"></span>100% Free</div>
+        <div class="reg-price">₹0</div>
+        <div class="reg-price-sub">No credit card · No catch · Pure value</div>
+      </div>
+
+      <div class="reg-session">
+        <div class="rs-row"><span class="rs-label">Next session</span><span class="rs-val">This Thursday</span></div>
+        <div class="rs-row"><span class="rs-label">Time</span><span class="rs-val">8:00 PM IST</span></div>
+        <div class="rs-row"><span class="rs-label">Duration</span><span class="rs-val">90 minutes</span></div>
+        <div class="rs-row"><span class="rs-label">Format</span><span class="rs-val">Live Zoom</span></div>
+        <div class="rs-row"><span class="rs-label">Seats remaining</span><span class="rs-val teal">14 left</span></div>
+        <div class="rs-row"><span class="rs-label">Replay</span><span class="rs-val">Sent after session</span></div>
+      </div>
+
+      <div class="reg-form">
+        <div class="form-group">
+          <label class="form-label">Full name</label>
+          <input type="text" class="form-input" placeholder="Aapka naam">
+        </div>
+        <div class="form-group">
+          <label class="form-label">WhatsApp number</label>
+          <input type="tel" class="form-input" placeholder="+91 98765 43210">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email address</label>
+          <input type="email" class="form-input" placeholder="aap@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Business type</label>
+          <select class="form-select">
+            <option value="" disabled selected>Apna business type chunein</option>
+            <option>Service business (agency, consulting, freelance)</option>
+            <option>Manufacturing / production</option>
+            <option>E-commerce / retail</option>
+            <option>Healthcare / clinic</option>
+            <option>Real estate</option>
+            <option>Education / coaching</option>
+            <option>Restaurant / food</option>
+            <option>IT / software</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <button class="btn-register" onclick="handleRegister()">
+          Reserve My Free Seat →
+        </button>
+      </div>
+
+      <div class="reg-guarantee">
+        🎁 Bonus: Automation template pack sent to all attendees after the session
+      </div>
+
+      <div class="reg-social-proof">
+        <div class="avatars-row">
+          <div class="mini-av">RK</div>
+          <div class="mini-av">PS</div>
+          <div class="mini-av">AM</div>
+          <div class="mini-av">VB</div>
+          <div class="mini-av">+</div>
+        </div>
+        <span>2,800+ founders have attended so far</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- WHO IS THIS FOR -->
+<div class="sec-dark">
+<div class="sec fade-up">
+  <div class="sec-eyebrow">Who should attend</div>
+  <h2 class="sec-title">This session is built for you if…</h2>
+  <p class="sec-sub">You don't need to be technical. You just need a business that runs on repetitive tasks.</p>
+  <div class="forwhom-grid">
+    <div class="forwhom-card">
+      <div class="fw-icon">🏢</div>
+      <h3>You run a 5–50 person business</h3>
+      <p>Service firms, manufacturers, e-commerce stores, agencies — any business where ops take too much of your time.</p>
+    </div>
+    <div class="forwhom-card">
+      <div class="fw-icon">⏰</div>
+      <h3>You're spending 10+ hours on manual tasks</h3>
+      <p>Follow-ups, data entry, invoicing, reporting, WhatsApp replies — tasks you know should be automated but haven't yet.</p>
+    </div>
+    <div class="forwhom-card">
+      <div class="fw-icon">🤔</div>
+      <h3>You don't know where to start with AI</h3>
+      <p>You've heard about ChatGPT and Make.com but don't know how to apply them to your specific business operations.</p>
+    </div>
+    <div class="forwhom-card">
+      <div class="fw-icon">💰</div>
+      <h3>You're working with an Indian budget</h3>
+      <p>Every tool shown costs in rupees. Total stack under ₹5,000/month. No USD subscriptions, no enterprise pricing.</p>
+    </div>
+    <div class="forwhom-card">
+      <div class="fw-icon">📱</div>
+      <h3>Your team runs on WhatsApp</h3>
+      <p>Most Indian businesses do. Gunjan builds automations that work inside WhatsApp — not around it.</p>
+    </div>
+    <div class="forwhom-card">
+      <div class="fw-icon">🚀</div>
+      <h3>You want to scale without hiring</h3>
+      <p>Adding headcount costs money and time. Automation is the way to grow output without growing your payroll.</p>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- AGENDA -->
+<div class="sec fade-up">
+  <div class="sec-eyebrow">Session agenda</div>
+  <h2 class="sec-title">What happens in 90 minutes</h2>
+  <p class="sec-sub">Every session follows the same proven structure — but the live demo business changes each week.</p>
+  <div class="agenda-list">
+    <div class="agenda-row">
+      <div class="agenda-time">0:00 – 0:15</div>
+      <div class="agenda-step">
+        <div class="agenda-dot">01</div>
+        <div class="agenda-body">
+          <h3>The 10-minute AI audit framework</h3>
+          <p>Gunjan runs a live audit on this week's featured business. You learn the exact 3-question framework to identify your own top automation opportunities.</p>
+          <span class="agenda-tag tag-live">Framework</span>
+        </div>
+      </div>
+    </div>
+    <div class="agenda-row">
+      <div class="agenda-time">0:15 – 0:55</div>
+      <div class="agenda-step">
+        <div class="agenda-dot live">02</div>
+        <div class="agenda-body">
+          <h3>Live build — one complete automation, from scratch</h3>
+          <p>Gunjan opens Make.com live and builds one working automation on screen — showing every step, every decision, and every connection. You watch it go from zero to running.</p>
+          <span class="agenda-tag tag-demo">Live demo</span>
+        </div>
+      </div>
+    </div>
+    <div class="agenda-row">
+      <div class="agenda-time">0:55 – 1:10</div>
+      <div class="agenda-step">
+        <div class="agenda-dot">03</div>
+        <div class="agenda-body">
+          <h3>Tool stack + cost breakdown</h3>
+          <p>The full INR tool stack shown on screen. What each tool does, what it costs, and which ones you can start with today for free.</p>
+          <span class="agenda-tag tag-live">Tools</span>
+        </div>
+      </div>
+    </div>
+    <div class="agenda-row">
+      <div class="agenda-time">1:10 – 1:25</div>
+      <div class="agenda-step">
+        <div class="agenda-dot">04</div>
+        <div class="agenda-body">
+          <h3>Your questions — live Q&A with Gunjan</h3>
+          <p>Open Q&A. Ask about your specific business, your specific ops challenge, your specific industry. Gunjan answers every question live.</p>
+          <span class="agenda-tag tag-qa">Q&A</span>
+        </div>
+      </div>
+    </div>
+    <div class="agenda-row">
+      <div class="agenda-time">After session</div>
+      <div class="agenda-step">
+        <div class="agenda-dot">🎁</div>
+        <div class="agenda-body">
+          <h3>Free automation template pack — emailed to all attendees</h3>
+          <p>The Make.com template from today's live build + 3 bonus templates sent to everyone who attended. Copy and use in your own business immediately.</p>
+          <span class="agenda-tag tag-bonus">Bonus</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PAST RESULTS -->
+<div class="sec-dark">
+<div class="sec fade-up">
+  <div class="sec-eyebrow">Past session results</div>
+  <h2 class="sec-title">What attendees have implemented</h2>
+  <p class="sec-sub">Numbers from founders who attended and implemented the workflow shown in the session.</p>
+  <div class="results-grid">
+    <div class="result-card">
+      <div class="result-num">2,800<span>+</span></div>
+      <div class="result-label">Total founders attended across all sessions</div>
+    </div>
+    <div class="result-card">
+      <div class="result-num">4.9<span>★</span></div>
+      <div class="result-label">Average session rating from attendee feedback</div>
+    </div>
+    <div class="result-card">
+      <div class="result-num">68<span>%</span></div>
+      <div class="result-label">Attendees who implemented within 7 days of the session</div>
+    </div>
+    <div class="result-card">
+      <div class="result-num">12<span>hrs</span></div>
+      <div class="result-label">Average weekly time saved after implementing first workflow</div>
+    </div>
+  </div>
+  <div class="testi-grid" style="margin-top:20px">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I came skeptical — left with a working lead capture system running inside WhatsApp. Gunjan built it live in front of me. Took me 40 minutes to copy it for my own business the next day."</p>
+      <div class="testi-author">
+        <div class="testi-av">VB</div>
+        <div><div class="testi-name">Vikram Bhatia</div><div class="testi-role">Founder, Bhatia Consulting · Delhi</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"The live Q&A at the end is what makes it different. I described my manufacturing business problem and Gunjan gave me a specific answer in under 3 minutes. No other workshop does that."</p>
+      <div class="testi-author">
+        <div class="testi-av">SK</div>
+        <div><div class="testi-name">Sunita Kapoor</div><div class="testi-role">MD, Kapoor Textiles · Surat</div></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"I have attended 4 sessions now — different topic each time. Each one I implement something new. The free template pack is genuinely useful. I have referred 6 people from my network."</p>
+      <div class="testi-author">
+        <div class="testi-av">NR</div>
+        <div><div class="testi-name">Nikhil Rao</div><div class="testi-role">CEO, RapidTech Solutions · Pune</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- HOST -->
+<div class="sec fade-up">
+  <div class="sec-eyebrow">Your host</div>
+  <div class="host-grid">
+    <div class="host-card">
+      <div class="host-av">
+        <!-- <img src="your-photo.jpg" alt="Gunjan Mathur"> -->
+        GM
+      </div>
+      <div class="host-name">Gunjan Mathur</div>
+      <div class="host-role">// Founder & CEO · Coderlab Services</div>
+      <div class="host-tags">
+        <span class="host-tag">AI Systems</span>
+        <span class="host-tag">SaaS</span>
+        <span class="host-tag">IoT</span>
+        <span class="host-tag">ERP</span>
+        <span class="host-tag">Make.com</span>
+        <span class="host-tag">Jodhpur</span>
+      </div>
+      <div class="host-stats">
+        <div class="hs"><div class="hs-n">10<span>+</span></div><div class="hs-l">Yrs building tech</div></div>
+        <div class="hs"><div class="hs-n">50<span>+</span></div><div class="hs-l">Businesses automated</div></div>
+        <div class="hs"><div class="hs-n">3<span>K+</span></div><div class="hs-l">LinkedIn followers</div></div>
+        <div class="hs"><div class="hs-n">4.9<span>★</span></div><div class="hs-l">Workshop rating</div></div>
+      </div>
+    </div>
+    <div class="host-body">
+      <h2>Not a coach. A <em>builder</em> who also teaches.</h2>
+      <p>Gunjan runs <strong>Coderlab Services</strong> — a technology company in Jodhpur that builds SaaS products, IoT systems, and AI automations for Indian businesses. He's not teaching AI theory from YouTube research. He's teaching from 10+ years of actually building systems for companies.</p>
+      <p>Every Thursday's live build is a real automation — built live, not pre-recorded, not prepared beforehand. The business featured each week is chosen from attendee submissions the week prior. When things go wrong during the build, they stay in — because that's how you actually learn.</p>
+      <p>After the session, Gunjan personally responds to DMs from attendees who have questions. He has done this since the first session and has no plans to stop. <strong>3,383 LinkedIn followers and growing</strong> — because the content is real.</p>
+      <a href="https://linkedin.com/in/gunjanmathur86" style="display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-size:13px;font-weight:500;color:var(--teal);text-decoration:none;">Follow on LinkedIn →</a>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<div class="sec-dark">
+<div class="sec fade-up" id="faq">
+  <div style="text-align:center;max-width:560px;margin:0 auto">
+    <div class="sec-eyebrow">FAQ</div>
+    <h2 class="sec-title">Got questions?</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="faq(this)">Is this actually free? What's the catch?<span class="faq-icon">+</span></button>
+      <div class="faq-a">Completely free. No credit card. No upsell during the session. Gunjan runs this because it builds his audience and demonstrates his expertise. At the end he mentions his paid courses — that's it. The workshop itself is 100% value, zero pitch.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faq(this)">Do I need any technical background?<span class="faq-icon">+</span></button>
+      <div class="faq-a">None at all. Every session uses no-code tools — primarily Make.com which is entirely drag-and-drop. If you can use WhatsApp, you can follow along and implement what you see. The session is designed for business owners, not developers.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faq(this)">Will I get a recording if I can't attend live?<span class="faq-icon">+</span></button>
+      <div class="faq-a">Yes — a replay link is sent to all registered attendees within 24 hours of the session ending. However, the live Q&A is only available in the live session, so attending live is strongly recommended if your schedule allows.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faq(this)">What tools do I need to have before attending?<span class="faq-icon">+</span></button>
+      <div class="faq-a">Nothing required before the session. Gunjan builds everything from scratch live so you can follow every step. After the session, if you want to implement, a free Make.com account (₹0/month for basic) is all you need to start.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faq(this)">How is each week's topic chosen?<span class="faq-icon">+</span></button>
+      <div class="faq-a">Topics are chosen from two sources — the business type most represented in registrations that week, and DMs from the LinkedIn community. If you want a specific business type covered, DM Gunjan on LinkedIn with your request.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="faq(this)">Can I attend multiple sessions?<span class="faq-icon">+</span></button>
+      <div class="faq-a">Absolutely — and many attendees do. Each session covers a different business type and builds a different automation. Many attendees attend 3–4 sessions before implementing, using each session to understand how the framework applies to their specific context.</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- BOTTOM CTA -->
+<div class="bottom-cta" id="bottom-register">
+  <div class="bottom-cta-inner fade-up">
+    <div class="sec-eyebrow" style="text-align:center">Reserve your seat</div>
+    <h2>90 minutes that could save you <em>10 hours every week.</em></h2>
+    <p>Free. Live. No fluff. This Thursday, 8:00 PM IST. 14 seats remaining.</p>
+    <div class="bottom-form">
+      <div class="form-group">
+        <label class="form-label">Your name</label>
+        <input type="text" class="form-input" placeholder="Full name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email / WhatsApp</label>
+        <input type="email" class="form-input" placeholder="Email address">
+      </div>
+      <button class="btn-register" style="white-space:nowrap;padding:12px 24px" onclick="handleRegister()">
+        Reserve Seat →
+      </button>
+    </div>
+    <div class="bottom-chips">
+      <div class="bottom-chip">✓ Instant Zoom link sent</div>
+      <div class="bottom-chip">✓ Reminder 1 hour before</div>
+      <div class="bottom-chip">✓ Replay link after session</div>
+      <div class="bottom-chip">✓ Free template pack on attend</div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-logo">
+      <div class="foot-logo-av">GM</div>
+      <div>
+        <div class="foot-logo-name">Gunjan Mathur</div>
+        <div class="foot-logo-sub">AI · Automation · Business</div>
+      </div>
+    </div>
+    <ul class="foot-links">
+      <li><a href="gunjan_website_final.html">Main website</a></li>
+      <li><a href="gunjan_ebook_landing.html">Free eBook</a></li>
+      <li><a href="gunjan_website_final.html#courses">Courses</a></li>
+      <li><a href="https://linkedin.com/in/gunjanmathur86">LinkedIn</a></li>
+      <li><a href="#">Privacy policy</a></li>
+    </ul>
+    <div class="foot-copy">© 2025 Gunjan Mathur · Coderlab Services · Jodhpur</div>
+  </div>
+</footer>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="sticky-left">
+    <h3>Free Live Workshop — This Thursday</h3>
+    <p>Build an AI system for your business · 90 minutes · Live on Zoom</p>
+  </div>
+  <div class="sticky-meta">
+    <div class="sticky-chip">📅 <strong>Thursday, 8 PM IST</strong></div>
+    <div class="sticky-chip">🪑 <strong>14 seats left</strong></div>
+  </div>
+  <a href="#register" class="sticky-btn" onclick="document.getElementById('register').scrollIntoView({behavior:'smooth'});return false">
+    Reserve Free Seat →
+  </a>
+</div>
+
+<script>
+/* FAQ */
+function faq(btn){
+  const item=btn.closest('.faq-item');
+  const open=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!open)item.classList.add('open');
+}
+
+/* Scroll reveal */
+const ro=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')});
+},{threshold:.08});
+document.querySelectorAll('.fade-up').forEach(el=>ro.observe(el));
+
+/* Sticky bar */
+const heroEl=document.querySelector('.hero-wrap');
+const stickyBar=document.getElementById('stickyBar');
+window.addEventListener('scroll',()=>{
+  if(!heroEl||!stickyBar)return;
+  stickyBar.classList.toggle('visible',heroEl.getBoundingClientRect().bottom<0);
+});
+
+/* Countdown timer — counts to next Thursday 8PM IST */
+function nextThursday8PM(){
+  const now=new Date();
+  const ist=new Date(now.getTime()+330*60000); /* +5:30 */
+  const day=ist.getDay(); /* 0=Sun,4=Thu */
+  let daysUntil=(4-day+7)%7;
+  if(daysUntil===0&&(ist.getHours()>20||(ist.getHours()===20&&ist.getMinutes()>0)))daysUntil=7;
+  const target=new Date(ist);
+  target.setDate(ist.getDate()+daysUntil);
+  target.setHours(20,0,0,0);
+  return new Date(target.getTime()-330*60000);
+}
+function updateCountdown(){
+  const diff=nextThursday8PM()-new Date();
+  if(diff<=0)return;
+  const d=Math.floor(diff/86400000);
+  const h=Math.floor((diff%86400000)/3600000);
+  const m=Math.floor((diff%3600000)/60000);
+  const s=Math.floor((diff%60000)/1000);
+  document.getElementById('cd-d').textContent=String(d).padStart(2,'0');
+  document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent=String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+/* Register handler — replace with actual form submission */
+function handleRegister(){
+  const btn=event.currentTarget;
+  btn.textContent='Registering…';
+  btn.disabled=true;
+  setTimeout(()=>{
+    btn.textContent='✓ You\'re registered! Check WhatsApp/Email';
+    btn.style.background='var(--teal-dim)';
+  },1200);
+}
+</script>
+</body>
+</html>

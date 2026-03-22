@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gunjan Mathur — AI-Powered Business Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #0A0A0F;
+  --dark: #111118;
+  --card: #16161F;
+  --card2: #1C1C27;
+  --teal: #1DB87A;
+  --teal-dim: #0F6E4A;
+  --teal-glow: rgba(29,184,122,0.12);
+  --amber: #F0A500;
+  --amber-dim: rgba(240,165,0,0.15);
+  --white: #F5F4EF;
+  --muted: #7A7A8A;
+  --border: rgba(255,255,255,0.07);
+  --border-teal: rgba(29,184,122,0.25);
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'DM Sans', sans-serif;
+  --mono: 'DM Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--teal-dim); border-radius: 2px; }
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.4;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 0 48px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(10,10,15,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nav-logo-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal-dim), var(--teal));
+  border: 2px solid var(--border-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--black);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.nav-logo-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.nav-logo-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.nav-logo-name {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.nav-logo-role {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--teal);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--white); }
+
+.nav-cta {
+  background: var(--teal);
+  color: var(--black) !important;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-weight: 500 !important;
+  transition: all 0.2s !important;
+}
+
+.nav-cta:hover {
+  background: #22d48e !important;
+  color: var(--black) !important;
+}
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  padding: 64px 48px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 80px;
+  max-width: 1280px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.hero-bg-glow {
+  position: absolute;
+  top: 20%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(29,184,122,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--teal);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  padding: 6px 14px;
+  border: 1px solid var(--border-teal);
+  border-radius: 100px;
+}
+
+.hero-eyebrow::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--teal);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(42px, 5vw, 68px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--white);
+  margin-bottom: 24px;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--teal);
+}
+
+.hero-sub {
+  font-size: 17px;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 480px;
+  margin-bottom: 40px;
+  font-weight: 300;
+}
+
+.hero-sub strong { color: var(--white); font-weight: 500; }
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--teal);
+  color: var(--black);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 14px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.2s;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #22d48e;
+  transform: translateY(-1px);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 14px 28px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  text-decoration: none;
+  transition: all 0.2s;
+  background: transparent;
+  cursor: pointer;
+}
+
+.btn-ghost:hover { border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.04); }
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+
+.hero-stat-num {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1;
+}
+
+.hero-stat-num span { color: var(--teal); }
+.hero-stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; font-weight: 400; }
+
+/* ── HERO IMAGE SIDE ── */
+.hero-right {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-photo-frame {
+  position: relative;
+  width: 380px;
+  height: 460px;
+}
+
+.hero-photo-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--card) 0%, var(--card2) 100%);
+  border-radius: 24px;
+  border: 1px solid var(--border);
+}
+
+.hero-photo-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal-dim), var(--teal));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--black);
+  margin-bottom: 20px;
+  border: 3px solid rgba(29,184,122,0.3);
+}
+
+.hero-name-card {
+  text-align: center;
+  padding: 0 30px;
+}
+
+.hero-name-card h3 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.hero-name-card p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.hero-floating-card {
+  position: absolute;
+  background: var(--card2);
+  border: 1px solid var(--border-teal);
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 12px;
+}
+
+.hero-card-tl {
+  top: -20px;
+  left: -40px;
+  min-width: 160px;
+}
+
+.hero-card-br {
+  bottom: 30px;
+  right: -40px;
+  min-width: 170px;
+}
+
+.floating-card-label { color: var(--muted); font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+.floating-card-val { color: var(--teal); font-weight: 500; font-size: 18px; }
+.floating-card-sub { color: var(--muted); font-size: 11px; margin-top: 2px; }
+
+.teal-line {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal), transparent);
+  border-radius: 0 0 24px 24px;
+}
+
+/* ── SECTION COMMON ── */
+section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 100px 48px;
+}
+
+.section-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--teal);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: clamp(32px, 3.5vw, 48px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+
+.section-sub {
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 560px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ── LEAD MAGNETS ── */
+.lead-magnets-section {
+  background: var(--dark);
+  padding: 100px 0;
+}
+
+.lead-magnets-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 48px;
+}
+
+.lm-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 56px;
+}
+
+.lm-cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+/* EBOOK CARD */
+.lm-card {
+  border-radius: 20px;
+  padding: 36px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: transform 0.3s, border-color 0.3s;
+  cursor: pointer;
+}
+
+.lm-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-teal);
+}
+
+.lm-card-ebook { background: var(--card); }
+.lm-card-webinar { background: var(--card); }
+.lm-card-featured {
+  grid-column: span 2;
+  background: linear-gradient(135deg, #0F1A14 0%, #0A1510 100%);
+  border-color: var(--border-teal);
+}
+
+.lm-card-glow {
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.lm-card-ebook .lm-card-glow { background: radial-gradient(circle, rgba(29,184,122,0.1) 0%, transparent 70%); }
+.lm-card-webinar .lm-card-glow { background: radial-gradient(circle, rgba(240,165,0,0.1) 0%, transparent 70%); }
+.lm-card-featured .lm-card-glow { background: radial-gradient(circle, rgba(29,184,122,0.15) 0%, transparent 70%); width: 400px; height: 400px; top: -100px; right: -100px; }
+
+.lm-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 5px 12px;
+  border-radius: 100px;
+  margin-bottom: 24px;
+}
+
+.badge-free { background: var(--teal-glow); color: var(--teal); border: 1px solid var(--border-teal); }
+.badge-live { background: rgba(240,165,0,0.12); color: var(--amber); border: 1px solid rgba(240,165,0,0.25); }
+.badge-paid { background: rgba(255,255,255,0.05); color: var(--white); border: 1px solid var(--border); }
+
+.badge-dot { width: 6px; height: 6px; border-radius: 50%; }
+.badge-free .badge-dot { background: var(--teal); }
+.badge-live .badge-dot { background: var(--amber); animation: pulse 1.5s infinite; }
+.badge-paid .badge-dot { background: var(--white); }
+
+.lm-card h3 {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.lm-card-featured h3 { font-size: 32px; }
+
+.lm-card p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 24px;
+  font-weight: 300;
+}
+
+.lm-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.lm-features li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: rgba(245,244,239,0.7);
+}
+
+.lm-features li::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--teal-glow);
+  border: 1px solid var(--border-teal);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 5l2 2 4-4' stroke='%231DB87A' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-size: 10px;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.lm-price {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.price-free {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.price-original {
+  font-size: 16px;
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.price-paid {
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.price-paid span { font-size: 16px; color: var(--muted); font-family: var(--sans); font-weight: 300; }
+
+.lm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s;
+  cursor: pointer;
+  border: none;
+  font-family: var(--sans);
+}
+
+.lm-btn-teal { background: var(--teal); color: var(--black); }
+.lm-btn-teal:hover { background: #22d48e; }
+.lm-btn-amber { background: var(--amber); color: var(--black); }
+.lm-btn-amber:hover { background: #ffb820; }
+.lm-btn-white { background: rgba(255,255,255,0.08); color: var(--white); border: 1px solid var(--border); }
+.lm-btn-white:hover { background: rgba(255,255,255,0.12); }
+
+.lm-card-featured .lm-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.webinar-meta {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.webinar-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.webinar-meta-item strong { color: var(--white); }
+
+/* ── COURSES SECTION ── */
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 56px;
+}
+
+.course-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.course-card:hover {
+  border-color: var(--border-teal);
+  transform: translateY(-4px);
+}
+
+.course-thumb {
+  height: 180px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.course-thumb-1 { background: linear-gradient(135deg, #0A1A14, #0F2A1E); }
+.course-thumb-2 { background: linear-gradient(135deg, #0F0F1A, #1A1528); }
+.course-thumb-3 { background: linear-gradient(135deg, #1A0F08, #2A1A0A); }
+
+.course-thumb-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+}
+
+.course-thumb-1 .course-thumb-icon { background: var(--teal-glow); border: 1px solid var(--border-teal); }
+.course-thumb-2 .course-thumb-icon { background: rgba(83,74,183,0.15); border: 1px solid rgba(83,74,183,0.3); }
+.course-thumb-3 .course-thumb-icon { background: rgba(240,165,0,0.12); border: 1px solid rgba(240,165,0,0.25); }
+
+.course-level {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 100px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.level-beginner { background: var(--teal-glow); color: var(--teal); border: 1px solid var(--border-teal); }
+.level-intermediate { background: rgba(83,74,183,0.15); color: #9F99E8; border: 1px solid rgba(83,74,183,0.3); }
+.level-advanced { background: rgba(240,165,0,0.12); color: var(--amber); border: 1px solid rgba(240,165,0,0.25); }
+
+.course-body { padding: 24px; }
+
+.course-body h3 {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.3;
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+
+.course-body p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 20px;
+  font-weight: 300;
+}
+
+.course-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.course-info {
+  display: flex;
+  gap: 16px;
+}
+
+.course-info-item {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.course-price {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.course-price .currency { font-family: var(--sans); font-size: 13px; color: var(--muted); font-weight: 300; }
+
+/* ── BLOG SECTION ── */
+.blog-section { background: var(--dark); padding: 100px 0; }
+.blog-inner { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 20px;
+  margin-top: 56px;
+}
+
+.blog-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.blog-card:hover { border-color: var(--border-teal); transform: translateY(-3px); }
+.blog-card-featured { grid-row: span 2; }
+
+.blog-thumb {
+  height: 220px;
+  background: linear-gradient(135deg, #0A1A14, #0F2A1E);
+  display: flex;
+  align-items: flex-end;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.blog-card-featured .blog-thumb { height: 100%; min-height: 280px; }
+
+.blog-thumb-glow {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(29,184,122,0.15), transparent 70%);
+  pointer-events: none;
+}
+
+.blog-category {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--teal);
+  padding: 4px 10px;
+  background: var(--teal-glow);
+  border: 1px solid var(--border-teal);
+  border-radius: 100px;
+  position: relative;
+  z-index: 1;
+}
+
+.blog-body { padding: 24px; }
+
+.blog-body h3 {
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.3;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+
+.blog-card-featured .blog-body h3 { font-size: 22px; }
+
+.blog-body p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+  margin-bottom: 16px;
+  font-weight: 300;
+}
+
+.blog-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.blog-read-time { font-family: var(--mono); }
+
+.blog-arrow {
+  color: var(--teal);
+  font-size: 16px;
+  transition: transform 0.2s;
+}
+
+.blog-card:hover .blog-arrow { transform: translateX(4px); }
+
+/* ── ABOUT / PROFILE SECTION ── */
+.about-section {
+  padding: 100px 48px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 80px;
+  align-items: start;
+}
+
+.about-profile-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-profile-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal), transparent);
+}
+
+.about-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal-dim), var(--teal));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--black);
+  margin-bottom: 20px;
+  border: 2px solid rgba(29,184,122,0.3);
+}
+
+.about-profile-card h3 {
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+
+.about-profile-card .role {
+  font-size: 13px;
+  color: var(--teal);
+  margin-bottom: 20px;
+  font-family: var(--mono);
+}
+
+.about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 28px;
+}
+
+.about-tag {
+  font-size: 11px;
+  padding: 5px 12px;
+  border-radius: 100px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  color: rgba(245,244,239,0.6);
+  font-family: var(--mono);
+}
+
+.about-socials {
+  display: flex;
+  gap: 10px;
+}
+
+.social-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: transparent;
+}
+
+.social-btn:hover { border-color: var(--border-teal); color: var(--teal); }
+.social-btn.linkedin { background: var(--teal-glow); border-color: var(--border-teal); color: var(--teal); }
+
+.about-content h2 {
+  font-family: var(--serif);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+
+.about-content p {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-bottom: 16px;
+  font-weight: 300;
+}
+
+.about-content p strong { color: var(--white); font-weight: 500; }
+
+.expertise-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.expertise-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  transition: all 0.2s;
+}
+
+.expertise-item:hover { border-color: var(--border-teal); }
+
+.expertise-item .label {
+  font-size: 12px;
+  color: var(--teal);
+  font-family: var(--mono);
+  margin-bottom: 4px;
+}
+
+.expertise-item .value {
+  font-size: 14px;
+  color: var(--white);
+  font-weight: 500;
+}
+
+/* ── PUBLICATIONS ── */
+.pub-section {
+  background: var(--dark);
+  padding: 100px 0;
+}
+
+.pub-inner { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+
+.pub-list {
+  margin-top: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.pub-item {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 28px;
+  background: var(--card);
+  cursor: pointer;
+  transition: background 0.2s;
+  border-bottom: 1px solid var(--border);
+}
+
+.pub-item:last-child { border-bottom: none; }
+.pub-item:hover { background: var(--card2); }
+
+.pub-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+.pub-title {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 4px;
+  letter-spacing: -0.01em;
+}
+
+.pub-meta {
+  font-size: 12px;
+  color: var(--muted);
+  display: flex;
+  gap: 16px;
+}
+
+.pub-tag {
+  font-size: 11px;
+  padding: 4px 12px;
+  border-radius: 100px;
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+
+.pub-tag-case { background: var(--teal-glow); color: var(--teal); border: 1px solid var(--border-teal); }
+.pub-tag-guide { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(240,165,0,0.25); }
+.pub-tag-talk { background: rgba(83,74,183,0.15); color: #9F99E8; border: 1px solid rgba(83,74,183,0.3); }
+
+/* ── NEWSLETTER / CTA ── */
+.newsletter-section {
+  padding: 100px 48px;
+  max-width: 1280px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.newsletter-card {
+  background: var(--card);
+  border: 1px solid var(--border-teal);
+  border-radius: 32px;
+  padding: 72px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+.newsletter-card::before {
+  content: '';
+  position: absolute;
+  top: -100px; left: 50%;
+  transform: translateX(-50%);
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(29,184,122,0.1), transparent 70%);
+  pointer-events: none;
+}
+
+.newsletter-card h2 {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+
+.newsletter-card h2 em { color: var(--teal); font-style: italic; }
+
+.newsletter-card p {
+  font-size: 16px;
+  color: var(--muted);
+  max-width: 500px;
+  margin: 0 auto 40px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+.email-form {
+  display: flex;
+  gap: 12px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.email-input {
+  flex: 1;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 20px;
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--white);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.email-input::placeholder { color: var(--muted); }
+.email-input:focus { border-color: var(--border-teal); }
+
+.newsletter-note {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+
+/* ── FOOTER ── */
+footer {
+  background: var(--dark);
+  border-top: 1px solid var(--border);
+  padding: 48px;
+}
+
+.footer-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-logo-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal-dim), var(--teal));
+  border: 1.5px solid var(--border-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--serif);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--black);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.footer-logo-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.footer-logo-name {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.footer-logo-role {
+  font-family: var(--mono);
+  font-size: 8px;
+  color: var(--teal);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-top: 2px;
+  opacity: 0.8;
+}
+
+.footer-logo span { color: var(--teal); }
+
+.footer-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+.footer-links a {
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover { color: var(--teal); }
+
+.footer-copy {
+  font-size: 12px;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+
+/* ── ANIMATIONS ── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fadeUp 0.7s ease forwards;
+}
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in:nth-child(1) { animation-delay: 0.1s; }
+.fade-in:nth-child(2) { animation-delay: 0.2s; }
+.fade-in:nth-child(3) { animation-delay: 0.3s; }
+.fade-in:nth-child(4) { animation-delay: 0.4s; }
+.fade-in:nth-child(5) { animation-delay: 0.5s; }
+
+/* ── SECTION DIVIDER ── */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* ── WHY DIFFERENT ── */
+.why-section { background: var(--dark); padding: 100px 0; }
+.why-inner { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+.why-intro { text-align: center; max-width: 600px; margin: 0 auto 56px; }
+.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.why-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 20px; padding: 32px;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.why-card:hover { border-color: var(--border-teal); transform: translateY(-4px); }
+.why-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: var(--teal-glow); border: 1px solid var(--border-teal);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 20px;
+}
+.why-card h3 {
+  font-family: var(--serif); font-size: 19px; font-weight: 700;
+  color: var(--white); line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 10px;
+}
+.why-card > p { font-size: 13px; color: var(--muted); line-height: 1.7; margin-bottom: 20px; font-weight: 300; }
+.why-list { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.why-list li {
+  display: flex; align-items: flex-start; gap: 9px;
+  font-size: 13px; color: rgba(245,244,239,0.7); line-height: 1.5;
+}
+.why-list li::before { content: '✓'; color: var(--teal); font-weight: 700; font-size: 11px; flex-shrink: 0; margin-top: 1px; }
+
+/* ── TESTIMONIALS ── */
+.testi-section { padding: 100px 0; }
+.testi-inner { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+.testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 52px; }
+.testi-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 20px; padding: 30px;
+  display: flex; flex-direction: column; transition: border-color 0.3s;
+}
+.testi-card:hover { border-color: var(--border-teal); }
+.testi-stars { display: flex; gap: 3px; margin-bottom: 16px; }
+.testi-star { color: var(--amber); font-size: 14px; }
+.testi-quote {
+  font-family: var(--serif); font-style: italic;
+  font-size: 15px; color: var(--white); line-height: 1.7; flex: 1; margin-bottom: 22px;
+}
+.testi-author {
+  display: flex; align-items: center; gap: 12px;
+  padding-top: 18px; border-top: 1px solid var(--border);
+}
+.testi-av {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--teal-dim), var(--teal));
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-size: 14px; font-weight: 700;
+  color: var(--black); flex-shrink: 0; border: 1.5px solid var(--border-teal);
+}
+.testi-name { font-size: 14px; font-weight: 500; color: var(--white); }
+.testi-role { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+/* ── FAQ ── */
+.faq-section { background: var(--dark); padding: 100px 0; }
+.faq-inner { max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+.faq-wrap { max-width: 760px; margin: 52px auto 0; display: flex; flex-direction: column; gap: 10px; }
+.faq-item { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.faq-q {
+  width: 100%; background: transparent; border: none;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 24px; cursor: pointer; gap: 16px;
+  font-family: var(--serif); font-size: 16px; font-weight: 700;
+  color: var(--white); text-align: left; transition: color 0.2s;
+}
+.faq-q:hover { color: var(--teal); }
+.faq-icon {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; color: var(--muted); flex-shrink: 0; transition: all 0.3s;
+}
+.faq-item.open .faq-icon { background: var(--teal-glow); border-color: var(--border-teal); color: var(--teal); transform: rotate(45deg); }
+.faq-a {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.35s ease, padding 0.3s;
+  font-size: 14px; color: var(--muted); line-height: 1.8; font-weight: 300; padding: 0 24px;
+}
+.faq-item.open .faq-a { max-height: 260px; padding: 0 24px 20px; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-avatar">
+      <!-- Replace src below with your actual photo URL when ready -->
+      <!-- <img src="your-photo.jpg" alt="Gunjan Mathur"> -->
+      GM
+    </div>
+    <div class="nav-logo-text">
+      <span class="nav-logo-name">Gunjan Mathur</span>
+      <span class="nav-logo-role">AI-Powered Business Builder</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#freebies">Free Resources</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#blog">Blog</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#newsletter" class="nav-cta">Get Free Audit</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding-top: 64px;">
+  <div class="hero-bg-glow"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow fade-in">AI-Powered Business Builder</div>
+    <h1 class="fade-in">Automate your <em>business.</em> Reclaim your time.</h1>
+    <p class="hero-sub fade-in">I help <strong>Indian SME founders</strong> build AI-powered operating systems — saving 10+ hours/week, cutting costs, and scaling without hiring. Real systems. Real results.</p>
+    <div class="hero-actions fade-in">
+      <a href="#freebies" class="btn-primary">
+        Get Free AI Audit →
+      </a>
+      <a href="#courses" class="btn-ghost">
+        Explore Courses
+      </a>
+    </div>
+    <div class="hero-stats fade-in">
+      <div>
+        <div class="hero-stat-num">10<span>+</span></div>
+        <div class="hero-stat-label">Years building tech</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">3<span>K+</span></div>
+        <div class="hero-stat-label">Founders following</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">50<span>+</span></div>
+        <div class="hero-stat-label">Businesses automated</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right fade-in">
+    <div class="hero-photo-frame">
+      <div class="hero-photo-bg"></div>
+      <div class="hero-photo-placeholder">
+        <div class="profile-avatar">GM</div>
+        <div class="hero-name-card">
+          <h3>Gunjan Mathur</h3>
+          <p>Founder & CEO, Coderlab Services · Jodhpur</p>
+        </div>
+      </div>
+      <div class="teal-line"></div>
+    </div>
+    <div class="hero-floating-card hero-card-tl">
+      <div class="floating-card-label">This week's workshop</div>
+      <div class="floating-card-val">AI Ops Masterclass</div>
+      <div class="floating-card-sub">Free · 90 min · Live on Zoom</div>
+    </div>
+    <div class="hero-floating-card hero-card-br">
+      <div class="floating-card-label">Latest audit score</div>
+      <div class="floating-card-val">9 / 30</div>
+      <div class="floating-card-sub">Avg. Indian SME baseline</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- LEAD MAGNETS — FREE RESOURCES -->
+<div class="lead-magnets-section" id="freebies">
+  <div class="lead-magnets-inner">
+    <div class="lm-header">
+      <div>
+        <div class="section-eyebrow">Free resources</div>
+        <h2 class="section-title">Start here — it's all free</h2>
+      </div>
+      <p class="section-sub" style="max-width:340px;font-size:14px">Download, attend, learn. No credit card. No catch. Just the frameworks I use with real clients.</p>
+    </div>
+
+    <div class="lm-cards">
+
+      <!-- EBOOK 1 -->
+      <div class="lm-card lm-card-ebook">
+        <div class="lm-card-glow"></div>
+        <span class="lm-type-badge badge-free"><span class="badge-dot"></span>Free eBook</span>
+        <h3>The AI Business OS: 7 Automation Workflows Every SME Needs</h3>
+        <p>A step-by-step playbook to automate your lead capture, follow-ups, reporting, invoicing and team ops — using tools under ₹5,000/month.</p>
+        <ul class="lm-features">
+          <li>7 ready-to-copy Make.com workflows</li>
+          <li>Tool stack under ₹5,000/month</li>
+          <li>Real cost & time savings per workflow</li>
+          <li>30-page illustrated PDF guide</li>
+        </ul>
+        <div class="lm-price">
+          <span class="price-free">Free</span>
+          <span class="price-original">₹999 value</span>
+        </div>
+        <a href="#newsletter" class="lm-btn lm-btn-teal">Download Free eBook →</a>
+      </div>
+
+      <!-- EBOOK 2 -->
+      <div class="lm-card lm-card-ebook">
+        <div class="lm-card-glow"></div>
+        <span class="lm-type-badge badge-free"><span class="badge-dot"></span>Free Audit</span>
+        <h3>AI Readiness Audit: 10 Questions That Reveal Your Automation Gap</h3>
+        <p>The exact audit framework I use with every client in the first session. Complete it in 5 minutes — get a score and personalised next steps.</p>
+        <ul class="lm-features">
+          <li>10 diagnostic questions across 4 business areas</li>
+          <li>Score 0–30 with clear band explanations</li>
+          <li>Personalised DM feedback from Gunjan</li>
+          <li>Printable PDF format</li>
+        </ul>
+        <div class="lm-price">
+          <span class="price-free">Free</span>
+          <span class="price-original">₹499 value</span>
+        </div>
+        <a href="#newsletter" class="lm-btn lm-btn-teal">Get Free Audit →</a>
+      </div>
+
+      <!-- WEBINAR — FEATURED FULL WIDTH -->
+      <div class="lm-card lm-card-featured">
+        <div class="lm-card-glow"></div>
+        <div class="lm-content">
+          <div>
+            <span class="lm-type-badge badge-live"><span class="badge-dot"></span>Live Webinar — Free</span>
+            <h3>How to Build an AI Operating System for Your Business — in 90 Minutes</h3>
+            <p>Join me live every week. I walk through a real business, identify the automation opportunities, and build one workflow live on screen. You leave with a working system.</p>
+            <div class="webinar-meta">
+              <div class="webinar-meta-item">
+                <strong>Every Thursday</strong>
+              </div>
+              <div class="webinar-meta-item">
+                <strong>8:00 PM IST</strong>
+              </div>
+              <div class="webinar-meta-item">
+                <strong>Live on Zoom</strong>
+              </div>
+              <div class="webinar-meta-item">
+                <strong>Max 50 seats</strong>
+              </div>
+            </div>
+            <a href="#newsletter" class="lm-btn lm-btn-amber">Reserve My Free Seat →</a>
+          </div>
+          <div>
+            <ul class="lm-features">
+              <li>Live demo — build a real automation in front of you</li>
+              <li>Q&A with Gunjan directly</li>
+              <li>Replay link sent to all registrants</li>
+              <li>Free automation template pack on attend</li>
+              <li>No pitch — pure value workshop</li>
+            </ul>
+            <div style="margin-top:28px;padding:20px;background:rgba(29,184,122,0.06);border:1px solid var(--border-teal);border-radius:12px;">
+              <div class="floating-card-label" style="margin-bottom:8px">Next session</div>
+              <div style="font-family:var(--serif);font-size:22px;font-weight:700;color:var(--white)">This Thursday</div>
+              <div style="font-size:13px;color:var(--muted);margin-top:4px">Topic: Automating client onboarding for a 10-person service business</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- COURSES -->
+<section id="courses">
+  <div class="section-eyebrow">Paid programs</div>
+  <h2 class="section-title">Go deeper with a structured course</h2>
+  <p class="section-sub">Self-paced and cohort programs built for founders who want to implement, not just learn.</p>
+
+  <div class="courses-grid">
+    <div class="course-card">
+      <div class="course-thumb course-thumb-1">
+        <span class="course-level level-beginner">Beginner</span>
+        <div class="course-thumb-icon">⚡</div>
+      </div>
+      <div class="course-body">
+        <h3>AI Starter Kit for Business Founders</h3>
+        <p>The first 5 AI tools every Indian business owner should set up — with walkthroughs, templates and real examples.</p>
+        <div class="course-meta">
+          <div class="course-info">
+            <span class="course-info-item">4 weeks</span>
+            <span class="course-info-item">Self-paced</span>
+            <span class="course-info-item">Hindi + English</span>
+          </div>
+          <div class="course-price"><span class="currency">₹</span>2,999</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-thumb course-thumb-2">
+        <span class="course-level level-intermediate">Intermediate</span>
+        <div class="course-thumb-icon">🤖</div>
+      </div>
+      <div class="course-body">
+        <h3>AI Business OS — Build Your Automation Stack</h3>
+        <p>Build a complete AI operating system for your business. Lead gen, ops, delivery and reporting — all automated.</p>
+        <div class="course-meta">
+          <div class="course-info">
+            <span class="course-info-item">6 weeks</span>
+            <span class="course-info-item">Live cohort</span>
+            <span class="course-info-item">Batch 1</span>
+          </div>
+          <div class="course-price"><span class="currency">₹</span>9,999</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="course-card">
+      <div class="course-thumb course-thumb-3">
+        <span class="course-level level-advanced">Advanced</span>
+        <div class="course-thumb-icon">🚀</div>
+      </div>
+      <div class="course-body">
+        <h3>SaaS Builder Accelerator — AI-First Products</h3>
+        <p>Build and launch your first AI-powered SaaS product in 90 days. Designed for founders with a software idea and no team.</p>
+        <div class="course-meta">
+          <div class="course-info">
+            <span class="course-info-item">90 days</span>
+            <span class="course-info-item">Cohort + 1:1</span>
+            <span class="course-info-item">Limited seats</span>
+          </div>
+          <div class="course-price"><span class="currency">₹</span>24,999</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY DIFFERENT (from Navin's site — core section) -->
+<div class="why-section" id="why">
+  <div class="why-inner">
+    <div class="why-intro">
+      <div class="section-eyebrow">Why this training feels different</div>
+      <h2 class="section-title">This is not theory.<br>You build live.</h2>
+      <p class="section-sub" style="margin: 0 auto; text-align: center;">Real workflows, real tools, real Indian business context — not slides copied from a Western course.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">⚡</div>
+        <h3>AI + Automation that actually converts</h3>
+        <p>Learn to use AI tools to build high-performance business workflows fast — while keeping your strategy human-led and your costs under ₹5,000/month.</p>
+        <ul class="why-list">
+          <li>Real automations built live in every session</li>
+          <li>Indian tool stack — INR pricing, local context</li>
+          <li>Before/after results shown with real numbers</li>
+        </ul>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🔧</div>
+        <h3>Systems over random tactics</h3>
+        <p>Get a repeatable operating system for your business — not one-off hacks that stop working in 3 weeks. Every framework is built to run without you.</p>
+        <ul class="why-list">
+          <li>Lead gen → follow-up → delivery → reporting</li>
+          <li>AI automation for ops, sales and service</li>
+          <li>Designed to run even when you're offline</li>
+        </ul>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🏭</div>
+        <h3>Taught by a builder, not a marketer</h3>
+        <p>Gunjan has built SaaS, IoT and ERP systems for real Indian companies — he knows automation from the inside, not from a YouTube playlist.</p>
+        <ul class="why-list">
+          <li>10+ years building tech for Indian businesses</li>
+          <li>Founder of Coderlab Services, Jodhpur</li>
+          <li>Only teaches what he has personally built</li>
+        </ul>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top: 44px;">
+      <p style="font-size: 14px; color: var(--muted); margin-bottom: 20px;">Want deeper guidance beyond the free workshop?</p>
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a href="#courses" class="btn-primary">Explore AI Accelerator →</a>
+        <a href="#about" class="btn-ghost">Know Gunjan</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- BLOG -->
+<div class="blog-section" id="blog">
+  <div class="blog-inner">
+    <div class="lm-header">
+      <div>
+        <div class="section-eyebrow">Blog & Insights</div>
+        <h2 class="section-title">Weekly frameworks &amp; case studies</h2>
+      </div>
+      <a href="#blog" class="btn-ghost" style="white-space:nowrap">View all posts →</a>
+    </div>
+
+    <div class="blog-grid">
+      <!-- Featured post -->
+      <div class="blog-card blog-card-featured">
+        <div class="blog-thumb" style="min-height:300px;">
+          <div class="blog-thumb-glow"></div>
+          <span class="blog-category">Case Study</span>
+        </div>
+        <div class="blog-body">
+          <h3>How a 15-Person Manufacturing Company Saved 240 Hours/Month Using 3 Automations</h3>
+          <p>A deep-dive into the exact system we built — the tools, the workflows, the cost, and the results. Real numbers, no fluff.</p>
+          <div class="blog-foot">
+            <span>March 12, 2025</span>
+            <span class="blog-read-time">8 min read</span>
+            <span class="blog-arrow">→</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post 2 -->
+      <div class="blog-card">
+        <div class="blog-thumb" style="height:160px; background: linear-gradient(135deg,#0F0F1A,#1A152A);">
+          <div class="blog-thumb-glow" style="background:radial-gradient(circle,rgba(240,165,0,0.1),transparent 70%)"></div>
+          <span class="blog-category" style="background:var(--amber-dim);color:var(--amber);border-color:rgba(240,165,0,0.25)">Framework</span>
+        </div>
+        <div class="blog-body">
+          <h3>The 3-Step AI Audit Framework I Use With Every Client</h3>
+          <p>Before automating anything, I run this exact 3-step diagnosis. Here's how.</p>
+          <div class="blog-foot">
+            <span>March 8, 2025</span>
+            <span class="blog-read-time">5 min read</span>
+            <span class="blog-arrow">→</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post 3 -->
+      <div class="blog-card">
+        <div class="blog-thumb" style="height:160px; background: linear-gradient(135deg,#1A0A0A,#2A1010);">
+          <div class="blog-thumb-glow" style="background:radial-gradient(circle,rgba(220,80,60,0.1),transparent 70%)"></div>
+          <span class="blog-category" style="background:rgba(220,80,60,0.1);color:#E87060;border-color:rgba(220,80,60,0.25)">Opinion</span>
+        </div>
+        <div class="blog-body">
+          <h3>Why 94% of Indian SMEs Are Still Not Using AI — And What to Do About It</h3>
+          <p>The real blockers aren't tech. They're mindset and misinformation.</p>
+          <div class="blog-foot">
+            <span>March 3, 2025</span>
+            <span class="blog-read-time">4 min read</span>
+            <span class="blog-arrow">→</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Post 4 -->
+      <div class="blog-card">
+        <div class="blog-thumb" style="height:160px; background: linear-gradient(135deg,#0A1218,#0F1E2A);">
+          <div class="blog-thumb-glow" style="background:radial-gradient(circle,rgba(29,184,122,0.08),transparent 70%)"></div>
+          <span class="blog-category">Tool Review</span>
+        </div>
+        <div class="blog-body">
+          <h3>Make.com vs Zapier — Which One Is Better for Indian Small Businesses?</h3>
+          <p>I've used both extensively. Here's the honest breakdown for INR budgets.</p>
+          <div class="blog-foot">
+            <span>Feb 26, 2025</span>
+            <span class="blog-read-time">6 min read</span>
+            <span class="blog-arrow">→</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS (not on Navin's site — added for social proof) -->
+<div class="testi-section" id="testimonials">
+  <div class="testi-inner">
+    <div class="section-eyebrow">Student Results</div>
+    <h2 class="section-title">What founders are saying</h2>
+    <p class="section-sub">Real outcomes from Indian business owners who attended the workshops and implemented the systems.</p>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars"><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span></div>
+        <p class="testi-quote">Gunjan's workshop changed how I run my business. Within 2 weeks of implementing the lead automation, we stopped losing follow-ups completely. My sales team saved 8 hours every single week.</p>
+        <div class="testi-author">
+          <div class="testi-av">RK</div>
+          <div><div class="testi-name">Rajesh Kumar</div><div class="testi-role">Founder, RK Interior Solutions · Jaipur</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars"><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span></div>
+        <p class="testi-quote">I attended thinking it would be theory. Instead, Gunjan built an actual Make.com workflow for my exact business live on screen. I copied it and had it running by Sunday evening.</p>
+        <div class="testi-author">
+          <div class="testi-av">PS</div>
+          <div><div class="testi-name">Priya Sharma</div><div class="testi-role">E-commerce Founder · Jodhpur</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars"><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span><span class="testi-star">★</span></div>
+        <p class="testi-quote">The AI Readiness Audit alone was eye-opening. We scored 7 out of 30 — embarrassing but honest. Three months later we're at 19. Our reporting is now fully automated and my ops manager loves it.</p>
+        <div class="testi-author">
+          <div class="testi-av">AM</div>
+          <div><div class="testi-name">Ankit Mehta</div><div class="testi-role">MD, Mehta Packaging · Ahmedabad</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-section" style="padding:0">
+    <div class="section-eyebrow">About Gunjan</div>
+    <div class="about-grid" style="margin-top:48px">
+      <div>
+        <div class="about-profile-card">
+          <div class="about-avatar">GM</div>
+          <h3>Gunjan Mathur</h3>
+          <div class="role">// Founder & CEO @ Coderlab Services</div>
+          <div class="about-tags">
+            <span class="about-tag">AI Systems</span>
+            <span class="about-tag">SaaS</span>
+            <span class="about-tag">IoT</span>
+            <span class="about-tag">ERP</span>
+            <span class="about-tag">Automation</span>
+            <span class="about-tag">Jodhpur</span>
+          </div>
+          <div class="about-socials">
+            <a href="https://linkedin.com/in/gunjanmathur86" class="social-btn linkedin">LinkedIn</a>
+            <a href="#" class="social-btn">Twitter</a>
+            <a href="#" class="social-btn">YouTube</a>
+          </div>
+          <div style="margin-top:24px;padding-top:24px;border-top:1px solid var(--border)">
+            <div class="expertise-grid">
+              <div class="expertise-item"><div class="label">Experience</div><div class="value">10+ years</div></div>
+              <div class="expertise-item"><div class="label">Location</div><div class="value">Jodhpur, RJ</div></div>
+              <div class="expertise-item"><div class="label">Company</div><div class="value">Coderlab</div></div>
+              <div class="expertise-item"><div class="label">Audience</div><div class="value">3,383 followers</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <h2>The builder who also teaches builders.</h2>
+        <p>I've spent 10+ years building technology that makes businesses run better — <strong>SaaS products, IoT systems, ERP implementations, and AI-powered workflows</strong> for companies across India.</p>
+        <p>At Coderlab Services in Jodhpur, we don't just build software. We rebuild how businesses operate. And in that process, I kept seeing the same problem: <strong>founders drowning in manual work that AI could handle in seconds.</strong></p>
+        <p>In 2024, I automated Coderlab's own operations — cutting 15+ hours/week of my own time. That experience is what I now teach. Not theory from a textbook, but systems I've built, tested, and run myself.</p>
+        <p>My background spans <strong>AI tools, business automation, SaaS building, IoT and smart manufacturing, ERP and digital transformation</strong> — which means I can see automation opportunities that most coaches can't even recognise.</p>
+        <a href="#newsletter" class="btn-primary" style="margin-top:16px;display:inline-flex">Work with me →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<div class="pub-section">
+  <div class="pub-inner">
+    <div class="section-eyebrow">Publications & Talks</div>
+    <h2 class="section-title">Featured work</h2>
+    <div class="pub-list">
+      <div class="pub-item">
+        <div class="pub-num">01</div>
+        <div>
+          <div class="pub-title">AI Business OS — The Complete Automation Playbook for Indian SMEs</div>
+          <div class="pub-meta"><span>eBook · 2025</span><span>30 pages</span><span>Free download</span></div>
+        </div>
+        <span class="pub-tag pub-tag-guide">Guide</span>
+      </div>
+      <div class="pub-item">
+        <div class="pub-num">02</div>
+        <div>
+          <div class="pub-title">How We Saved a Manufacturing Client 240 Hours/Month with 3 Workflows</div>
+          <div class="pub-meta"><span>Case Study · 2025</span><span>Deep dive</span><span>gunjanmathur.com</span></div>
+        </div>
+        <span class="pub-tag pub-tag-case">Case Study</span>
+      </div>
+      <div class="pub-item">
+        <div class="pub-num">03</div>
+        <div>
+          <div class="pub-title">AI Automation for Founders — Live Workshop Series (Weekly)</div>
+          <div class="pub-meta"><span>Workshop · Ongoing</span><span>Free · 90 mins</span><span>Zoom</span></div>
+        </div>
+        <span class="pub-tag pub-tag-talk">Workshop</span>
+      </div>
+      <div class="pub-item">
+        <div class="pub-num">04</div>
+        <div>
+          <div class="pub-title">The 3-Step AI Readiness Framework for Indian Business Owners</div>
+          <div class="pub-meta"><span>Framework · 2024</span><span>LinkedIn Article</span><span>4.2K views</span></div>
+        </div>
+        <span class="pub-tag pub-tag-guide">Framework</span>
+      </div>
+      <div class="pub-item">
+        <div class="pub-num">05</div>
+        <div>
+          <div class="pub-title">Building IoT Systems for Smart Manufacturing — Lessons from the Field</div>
+          <div class="pub-meta"><span>Talk · 2024</span><span>Industry event · Jaipur</span></div>
+        </div>
+        <span class="pub-tag pub-tag-talk">Talk</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FAQ (from Navin's site — Got Questions section) -->
+<div class="faq-section" id="faq">
+  <div class="faq-inner">
+    <div style="text-align: center; max-width: 560px; margin: 0 auto;">
+      <div class="section-eyebrow">FAQ</div>
+      <h2 class="section-title">Got Questions?<br>We've Got You Covered.</h2>
+    </div>
+    <div class="faq-wrap">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Are the workshops beginner-friendly?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Yes — every session is designed for business owners with zero prior AI experience. We use simple frameworks and live implementation steps you can follow along in real time. No technical background needed whatsoever.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Will I get recordings of the workshops?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Workshops are live-only sessions — this keeps the quality and interaction high. However, all registered attendees receive detailed notes, key takeaways, and the automation templates used in the session after it ends.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          What if I miss a workshop session?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">No problem — simply register for the next available batch. Workshops run every week so you won't have to wait long. All formats repeat regularly throughout the month.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Are the courses taught in Hindi or English?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">All content is delivered in Hinglish — a natural mix of Hindi and English — making it accessible for Indian business owners across Tier 1, 2 and 3 cities. Written materials and templates are in English.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How is this different from other AI courses in India?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Gunjan is a working builder — he runs Coderlab Services and has built real AI, SaaS, IoT and ERP systems for Indian companies. Everything taught comes from actual implementation, not theory. The Indian SME context, INR pricing and local business realities are built into every session.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How do I get personalised help for my specific business?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-a">Download the free AI Readiness Audit above and DM Gunjan on LinkedIn with your score. He personally reviews every score and gives you a customised first action step. For deeper, ongoing guidance the AI Accelerator program offers 1:1 coaching over 90 days with direct access to Gunjan.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- NEWSLETTER CTA -->
+<section id="newsletter">
+  <div class="newsletter-section" style="padding:0">
+    <div class="newsletter-card">
+      <h2>Join 3,000+ founders getting<br><em>weekly AI systems</em> in their inbox</h2>
+      <p>Every Tuesday — one real automation framework, one tool breakdown, one case study. No fluff. Unsubscribe anytime.</p>
+      <div class="email-form">
+        <input type="email" class="email-input" placeholder="your@email.com">
+        <button class="btn-primary" style="white-space:nowrap">Get Free Audit + Subscribe →</button>
+      </div>
+      <p class="newsletter-note">You'll also receive the AI Readiness Audit PDF instantly on sign-up.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <div class="footer-logo-avatar">
+        <!-- <img src="your-photo.jpg" alt="Gunjan Mathur"> -->
+        GM
+      </div>
+      <div>
+        <div class="footer-logo-name">Gunjan Mathur</div>
+        <div class="footer-logo-role">AI-Powered Business Builder</div>
+      </div>
+    </div>
+    <ul class="footer-links">
+      <li><a href="#freebies">Free Resources</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="https://linkedin.com/in/gunjanmathur86">LinkedIn</a></li>
+    </ul>
+    <div class="footer-copy">© 2025 Gunjan Mathur · Coderlab Services</div>
+  </div>
+</footer>
+
+<script>
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+</script>
+</body>
+</html>

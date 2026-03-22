@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Business OS — Complete Course | Gunjan Mathur</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0A0A0F;--dark:#111118;--card:#16161F;--card2:#1C1C27;
+  --teal:#1DB87A;--teal-dim:#0F6E4A;--teal-glow:rgba(29,184,122,.12);
+  --amber:#F0A500;--amber-dim:rgba(240,165,0,.15);
+  --white:#F5F4EF;--muted:#7A7A8A;
+  --border:rgba(255,255,255,.07);--border-teal:rgba(29,184,122,.25);
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:var(--sans);font-size:16px;line-height:1.65;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:.4}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--dark)}::-webkit-scrollbar-thumb{background:var(--teal-dim);border-radius:2px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 48px;background:rgba(10,10,15,.9);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--teal-dim),var(--teal));border:2px solid var(--border-teal);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:12px;font-weight:700;color:var(--black)}
+.nav-name{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--white);letter-spacing:-.02em;line-height:1}
+.nav-sub{font-family:var(--mono);font-size:9px;color:var(--teal);letter-spacing:.07em;text-transform:uppercase;opacity:.8;margin-top:2px}
+.nav-cta{background:var(--teal);color:var(--black);font-size:13px;font-weight:500;padding:9px 22px;border-radius:7px;text-decoration:none;transition:background .2s}
+.nav-cta:hover{background:#22d48e}
+
+/* PAGE */
+.page{max-width:1100px;margin:0 auto;padding:0 40px}
+
+/* HERO */
+.hero{padding:120px 0 80px;display:grid;grid-template-columns:1fr 400px;gap:72px;align-items:start;position:relative}
+.hero-glow{position:absolute;top:10%;right:-5%;width:500px;height:500px;background:radial-gradient(circle,rgba(29,184,122,.07),transparent 65%);pointer-events:none}
+.hero-left{position:relative;z-index:1}
+.hero-eye{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--teal);letter-spacing:.1em;text-transform:uppercase;padding:6px 14px;border-radius:100px;border:1px solid var(--border-teal);background:var(--teal-glow);margin-bottom:22px}
+.hero-eye::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--teal);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+.hero h1{font-family:var(--serif);font-size:clamp(36px,4.5vw,60px);font-weight:900;color:var(--white);line-height:1.05;letter-spacing:-.03em;margin-bottom:18px}
+.hero h1 em{color:var(--teal);font-style:italic}
+.hero-sub{font-size:17px;color:var(--muted);line-height:1.75;max-width:500px;margin-bottom:28px;font-weight:300}
+.hero-sub strong{color:var(--white);font-weight:500}
+.outcome-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.op{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;padding:7px 14px;border-radius:9px;background:var(--card);border:1px solid var(--border)}
+.op::before{content:'✓';color:var(--teal);font-weight:700;font-size:11px}
+.hero-social{display:flex;align-items:center;gap:14px;margin-top:28px}
+.hs-avs{display:flex}
+.hs-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--teal-dim),var(--teal));border:2px solid var(--black);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:11px;font-weight:700;color:var(--black);margin-left:-8px}
+.hs-av:first-child{margin-left:0}
+.hs-text{font-size:13px;color:var(--muted)}
+.hs-text strong{color:var(--white);font-weight:500}
+
+/* PURCHASE CARD */
+.buy-card{background:var(--card);border:1px solid var(--border-teal);border-radius:22px;padding:32px;position:sticky;top:84px}
+.bc-head{text-align:center;padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid var(--border)}
+.bc-badge{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--teal);letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:100px;background:var(--teal-glow);border:1px solid var(--border-teal);margin-bottom:12px}
+.bc-price{font-family:var(--serif);font-size:52px;font-weight:700;color:var(--white);line-height:1;margin-bottom:4px}
+.bc-price sub{font-size:22px;vertical-align:middle;color:var(--muted);font-family:var(--sans);font-weight:300}
+.bc-old{font-size:18px;color:var(--muted);text-decoration:line-through;font-weight:300}
+.bc-save{display:inline-block;font-size:11px;padding:3px 10px;border-radius:100px;background:var(--amber-dim);color:var(--amber);border:1px solid rgba(240,165,0,.3);font-family:var(--mono);letter-spacing:.04em;margin-left:8px}
+.bc-includes{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.bci{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--muted)}
+.bci-icon{font-size:15px;flex-shrink:0}
+.bci strong{color:var(--white);font-weight:500}
+.btn-buy{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--teal);color:var(--black);font-family:var(--sans);font-size:15px;font-weight:500;padding:15px;border-radius:10px;border:none;cursor:pointer;transition:all .2s;text-decoration:none;margin-bottom:12px}
+.btn-buy:hover{background:#22d48e;transform:translateY(-1px)}
+.bc-guarantee{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:var(--muted);text-align:center}
+.bc-access{margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.bca-row{display:flex;justify-content:space-between;font-size:12px;padding:4px 0}
+.bca-label{color:var(--muted)}
+.bca-val{color:var(--white);font-weight:500;font-family:var(--mono)}
+
+/* DIVIDER */
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent)}
+
+/* SECTIONS */
+.sec{padding:80px 0}
+.sec-dark{background:var(--dark)}
+.se{font-family:var(--mono);font-size:11px;color:var(--teal);letter-spacing:.12em;text-transform:uppercase;margin-bottom:14px}
+.st{font-family:var(--serif);font-size:clamp(28px,3.5vw,44px);font-weight:700;color:var(--white);line-height:1.1;letter-spacing:-.025em;margin-bottom:14px}
+.st em{color:var(--teal);font-style:italic}
+.ss{font-size:15px;color:var(--muted);line-height:1.75;font-weight:300;max-width:560px}
+
+/* MODULES */
+.modules-grid{display:flex;flex-direction:column;gap:0;margin-top:44px;border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.module-row{display:grid;grid-template-columns:60px 1fr auto;gap:20px;align-items:center;padding:20px 24px;background:var(--card);border-bottom:1px solid var(--border);transition:background .2s}
+.module-row:last-child{border-bottom:none}
+.module-row:hover{background:var(--card2)}
+.mod-num{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--teal);background:var(--teal-glow);border:1px solid var(--border-teal);flex-shrink:0}
+.mod-info{}
+.mod-title{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--white);letter-spacing:-.01em;margin-bottom:3px}
+.mod-desc{font-size:12px;color:var(--muted);font-weight:300}
+.mod-meta{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.mod-tag{font-size:10px;padding:2px 8px;border-radius:100px;font-family:var(--mono);border:1px solid;white-space:nowrap}
+.mt-teal{background:var(--teal-glow);color:var(--teal);border-color:var(--border-teal)}
+.mt-gray{background:rgba(255,255,255,.05);color:var(--muted);border-color:var(--border)}
+.mt-amber{background:var(--amber-dim);color:var(--amber);border-color:rgba(240,165,0,.28)}
+
+/* WHAT YOU GET GRID */
+.get-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.get-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;transition:border-color .3s,transform .3s}
+.get-card:hover{border-color:var(--border-teal);transform:translateY(-3px)}
+.get-icon{width:44px;height:44px;border-radius:11px;background:var(--teal-glow);border:1px solid var(--border-teal);display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:14px}
+.get-card h3{font-family:var(--serif);font-size:16px;font-weight:700;color:var(--white);letter-spacing:-.015em;margin-bottom:8px}
+.get-card p{font-size:12px;color:var(--muted);line-height:1.65;font-weight:300}
+
+/* TESTIMONIALS */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+.testi-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:26px;display:flex;flex-direction:column;transition:border-color .3s}
+.testi-card:hover{border-color:var(--border-teal)}
+.testi-stars{color:var(--amber);font-size:13px;margin-bottom:14px}
+.testi-q{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--white);line-height:1.7;flex:1;margin-bottom:20px}
+.testi-a{display:flex;align-items:center;gap:10px;padding-top:16px;border-top:1px solid var(--border)}
+.tav{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--teal-dim),var(--teal));display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:12px;font-weight:700;color:var(--black);border:1.5px solid var(--border-teal);flex-shrink:0}
+.ta-name{font-size:13px;font-weight:500;color:var(--white)}
+.ta-role{font-size:11px;color:var(--muted);margin-top:2px}
+
+/* INSTRUCTOR */
+.instructor-grid{display:grid;grid-template-columns:280px 1fr;gap:60px;align-items:start;margin-top:44px}
+.ins-card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:30px;position:relative;overflow:hidden}
+.ins-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),transparent)}
+.ins-av{width:68px;height:68px;border-radius:50%;background:linear-gradient(135deg,var(--teal-dim),var(--teal));display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:22px;font-weight:700;color:var(--black);margin-bottom:14px;border:2px solid var(--border-teal)}
+.ins-name{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--white);margin-bottom:3px}
+.ins-role{font-family:var(--mono);font-size:9px;color:var(--teal);letter-spacing:.05em;text-transform:uppercase;margin-bottom:14px}
+.ins-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.is{background:var(--card2);border-radius:9px;padding:10px 12px}
+.is-n{font-family:var(--serif);font-size:20px;font-weight:700;color:var(--white);line-height:1}
+.is-n span{color:var(--teal)}
+.is-l{font-size:10px;color:var(--muted);margin-top:2px}
+.ins-body h2{font-family:var(--serif);font-size:clamp(22px,2.8vw,34px);font-weight:700;color:var(--white);line-height:1.15;letter-spacing:-.02em;margin-bottom:18px}
+.ins-body h2 em{color:var(--teal);font-style:italic}
+.ins-body p{font-size:14px;color:var(--muted);line-height:1.8;margin-bottom:14px;font-weight:300}
+.ins-body p strong{color:var(--white);font-weight:500}
+
+/* FAQ */
+.faq-list{max-width:720px;margin:44px auto 0;display:flex;flex-direction:column;gap:10px}
+.faq-item{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.faq-q{width:100%;background:transparent;border:none;display:flex;align-items:center;justify-content:space-between;padding:18px 22px;cursor:pointer;gap:16px;font-family:var(--serif);font-size:15px;font-weight:700;color:var(--white);text-align:left;transition:color .2s}
+.faq-q:hover{color:var(--teal)}
+.faq-icon{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.05);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--muted);flex-shrink:0;transition:all .3s}
+.faq-item.open .faq-icon{background:var(--teal-glow);border-color:var(--border-teal);color:var(--teal);transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .3s;font-size:13px;color:var(--muted);line-height:1.8;font-weight:300;padding:0 22px}
+.faq-item.open .faq-a{max-height:200px;padding:0 22px 18px}
+
+/* BOTTOM CTA */
+.bottom-cta{background:var(--dark);border-top:1px solid var(--border);padding:80px 0;text-align:center}
+.bottom-cta h2{font-family:var(--serif);font-size:clamp(30px,4vw,50px);font-weight:700;color:var(--white);line-height:1.1;letter-spacing:-.025em;margin-bottom:14px}
+.bottom-cta h2 em{color:var(--teal);font-style:italic}
+.bottom-cta p{font-size:16px;color:var(--muted);line-height:1.7;margin-bottom:36px;font-weight:300}
+
+/* STICKY BAR */
+.sticky-bar{position:fixed;bottom:0;left:0;right:0;z-index:300;background:rgba(10,10,15,.96);backdrop-filter:blur(20px);border-top:1px solid var(--border-teal);padding:12px 48px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;transform:translateY(100%);transition:transform .4s ease}
+.sticky-bar.visible{transform:translateY(0)}
+.sb-left h3{font-family:var(--serif);font-size:15px;font-weight:700;color:var(--white);letter-spacing:-.01em}
+.sb-left p{font-size:12px;color:var(--muted)}
+.sb-price{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--white)}
+.sb-price small{font-size:14px;color:var(--muted);text-decoration:line-through;font-family:var(--sans);font-weight:300;margin-left:6px}
+
+/* PURCHASE MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);z-index:500;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{background:var(--card);border:1px solid var(--border-teal);border-radius:22px;padding:36px;width:100%;max-width:480px;position:relative;animation:modalIn .3s ease}
+@keyframes modalIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+.modal-close{position:absolute;top:16px;right:16px;width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--muted);font-size:14px;transition:all .2s}
+.modal-close:hover{background:rgba(255,255,255,.12);color:var(--white)}
+.modal h2{font-family:var(--serif);font-size:24px;font-weight:700;color:var(--white);letter-spacing:-.02em;margin-bottom:6px}
+.modal h2 em{color:var(--teal);font-style:italic}
+.modal-sub{font-size:13px;color:var(--muted);margin-bottom:22px;font-weight:300}
+.m-field{margin-bottom:14px}
+.m-lbl{display:block;font-size:11px;font-weight:500;color:var(--muted);font-family:var(--mono);letter-spacing:.05em;text-transform:uppercase;margin-bottom:5px}
+.m-inp{width:100%;background:var(--card2);border:1px solid var(--border);border-radius:9px;padding:12px 14px;font-family:var(--sans);font-size:14px;color:var(--white);outline:none;transition:border-color .2s}
+.m-inp:focus{border-color:var(--border-teal)}
+.m-inp::placeholder{color:var(--muted)}
+.payment-methods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px}
+.pm-btn{background:var(--card2);border:1px solid var(--border);border-radius:9px;padding:10px;text-align:center;cursor:pointer;transition:all .2s;user-select:none}
+.pm-btn:hover,.pm-btn.active{border-color:var(--border-teal);background:var(--teal-glow)}
+.pm-icon{font-size:18px;margin-bottom:3px}
+.pm-name{font-size:10px;color:var(--muted);font-family:var(--mono)}
+.pm-btn.active .pm-name{color:var(--teal)}
+.m-total{background:var(--card2);border-radius:10px;padding:14px;display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.mt-label{font-size:13px;color:var(--muted)}
+.mt-price{font-family:var(--serif);font-size:22px;font-weight:700;color:var(--teal)}
+.btn-pay{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;background:var(--teal);color:var(--black);font-family:var(--sans);font-size:15px;font-weight:500;padding:14px;border-radius:10px;border:none;cursor:pointer;transition:all .2s}
+.btn-pay:hover{background:#22d48e;transform:translateY(-1px)}
+.m-note{font-size:11px;color:var(--muted);text-align:center;margin-top:10px}
+.fade-up{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+.fade-up.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="gunjan_website_final.html" class="nav-logo">
+    <div class="nav-av">GM</div>
+    <div><div class="nav-name">Gunjan Mathur</div><div class="nav-sub">AI-Powered Business Builder</div></div>
+  </a>
+  <a href="#buy" class="nav-cta">Enroll Now — ₹2,999</a>
+</nav>
+
+<div class="page">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-left fade-up">
+    <div class="hero-eye">New · 2025 Cohort · 6 modules</div>
+    <h1>AI Business OS:<br>The <em>Complete Course</em></h1>
+    <p class="hero-sub">Build a fully automated AI-powered operating system for your Indian SME — from <strong>zero to running in 30 days</strong>. Real tools. Real workflows. Certificate on completion.</p>
+    <div class="outcome-pills">
+      <span class="op">6 complete automation systems</span>
+      <span class="op">Make.com + ChatGPT + WhatsApp</span>
+      <span class="op">INR tool stack under ₹5K/month</span>
+      <span class="op">Certificate on completion</span>
+      <span class="op">Lifetime access</span>
+    </div>
+    <div class="hero-social">
+      <div class="hs-avs">
+        <div class="hs-av">RK</div><div class="hs-av">PS</div><div class="hs-av">AM</div><div class="hs-av">VB</div>
+      </div>
+      <div class="hs-text"><strong>840+ founders</strong> enrolled · 4.9★ average rating</div>
+    </div>
+  </div>
+  <div class="fade-up" id="buy">
+    <div class="buy-card">
+      <div class="bc-head">
+        <div class="bc-badge">🎓 Complete course</div>
+        <div class="bc-price"><sub>₹</sub>2,999</div>
+        <div style="margin-top:4px"><span class="bc-old">₹7,999</span><span class="bc-save">63% OFF</span></div>
+      </div>
+      <div class="bc-includes">
+        <div class="bci"><span class="bci-icon">🎬</span><div><strong>6 video modules</strong> — 4+ hours of content</div></div>
+        <div class="bci"><span class="bci-icon">⚡</span><div><strong>18 automation templates</strong> — ready to use</div></div>
+        <div class="bci"><span class="bci-icon">📋</span><div><strong>30-day implementation planner</strong></div></div>
+        <div class="bci"><span class="bci-icon">💬</span><div><strong>Private community</strong> — WhatsApp group</div></div>
+        <div class="bci"><span class="bci-icon">🏆</span><div><strong>Certificate</strong> — auto-generated on completion</div></div>
+        <div class="bci"><span class="bci-icon">♾</span><div><strong>Lifetime access</strong> — including future updates</div></div>
+      </div>
+      <button class="btn-buy" onclick="openModal()">Enroll Now — ₹2,999 →</button>
+      <div class="bc-guarantee">🔒 7-day money-back guarantee · No questions asked</div>
+      <div class="bc-access">
+        <div class="bca-row"><span class="bca-label">Format</span><span class="bca-val">Self-paced online</span></div>
+        <div class="bca-row"><span class="bca-label">Duration</span><span class="bca-val">30 days recommended</span></div>
+        <div class="bca-row"><span class="bca-label">Language</span><span class="bca-val">English + Hinglish</span></div>
+        <div class="bca-row"><span class="bca-label">Access</span><span class="bca-val">Instant on payment</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- MODULES -->
+<div class="sec-dark">
+<div class="page sec fade-up">
+  <div class="se">Course curriculum</div>
+  <h2 class="st">6 modules. <em>Zero fluff.</em></h2>
+  <p class="ss">Every module ends with a working automation live in your business — not just theory. Build as you learn.</p>
+  <div class="modules-grid">
+    <div class="module-row">
+      <div class="mod-num">01</div>
+      <div class="mod-info">
+        <div class="mod-title">AI Business OS — Framework & Foundations</div>
+        <div class="mod-desc">What the AI Business OS is, why most SMEs fail at automation, and the exact framework behind all 6 systems you'll build.</div>
+      </div>
+      <div class="mod-meta"><span class="mod-tag mt-teal">45 min</span><span class="mod-tag mt-gray">Foundation</span></div>
+    </div>
+    <div class="module-row">
+      <div class="mod-num">02</div>
+      <div class="mod-info">
+        <div class="mod-title">Lead Capture & Follow-up Automation</div>
+        <div class="mod-desc">Build a system where new leads automatically enter your CRM, trigger WhatsApp notifications, and start a 5-message follow-up sequence — all without you touching anything.</div>
+      </div>
+      <div class="mod-meta"><span class="mod-tag mt-teal">55 min</span><span class="mod-tag mt-amber">Build</span></div>
+    </div>
+    <div class="module-row">
+      <div class="mod-num">03</div>
+      <div class="mod-info">
+        <div class="mod-title">Invoice, Payment & Finance Automation</div>
+        <div class="mod-desc">Auto-generate invoices, send payment reminders, reconcile payments, and get a weekly finance summary on WhatsApp — using tools under ₹2,000/month.</div>
+      </div>
+      <div class="mod-meta"><span class="mod-tag mt-teal">50 min</span><span class="mod-tag mt-amber">Build</span></div>
+    </div>
+    <div class="module-row">
+      <div class="mod-num">04</div>
+      <div class="mod-info">
+        <div class="mod-title">AI-Powered Reporting & Business Intelligence</div>
+        <div class="mod-desc">Build a system that pulls data from all your tools every Friday, uses ChatGPT to write an executive summary, and delivers it to your WhatsApp automatically.</div>
+      </div>
+      <div class="mod-meta"><span class="mod-tag mt-teal">60 min</span><span class="mod-tag mt-amber">Build</span></div>
+    </div>
+    <div class="module-row">
+      <div class="mod-num">05</div>
+      <div class="mod-info">
+        <div class="mod-title">Client Onboarding & Delivery Automation</div>
+        <div class="mod-desc">When a deal closes, automatically send welcome emails, create project folders, assign tasks to your team, and schedule the kickoff call — zero manual work.</div>
+      </div>
+      <div class="mod-meta"><span class="mod-tag mt-teal">55 min</span><span class="mod-tag mt-amber">Build</span></div>
+    </div>
+    <div class="module-row">
+      <div class="mod-num">06</div>
+      <div class="mod-info">
+        <div class="mod-title">Team SOPs, Knowledge Base & AI Support Bot</div>
+        <div class="mod-desc">Document your processes into a searchable knowledge base, build an AI bot that answers customer FAQs automatically, and create a team dashboard everyone can use.</div>
+      </div>
+      <div class="mod-meta"><span class="mod-tag mt-teal">50 min</span><span class="mod-tag mt-amber">Build</span></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- WHAT YOU GET -->
+<div class="page sec fade-up">
+  <div class="se">Everything included</div>
+  <h2 class="st">What you get <em>inside</em></h2>
+  <p class="ss">One price. Everything you need to go from zero to fully automated in 30 days.</p>
+  <div class="get-grid">
+    <div class="get-card"><div class="get-icon">🎬</div><h3>6 video modules</h3><p>4+ hours of implementation-first content. Each module builds one complete working automation in your business.</p></div>
+    <div class="get-card"><div class="get-icon">⚡</div><h3>18 Make.com templates</h3><p>Every automation from the course as a ready-to-import Make.com template. Copy and use in 10 minutes.</p></div>
+    <div class="get-card"><div class="get-icon">📋</div><h3>Module quizzes</h3><p>Short knowledge checks after each module to ensure you've understood the concepts before implementing.</p></div>
+    <div class="get-card"><div class="get-icon">🏆</div><h3>Verified certificate</h3><p>Auto-generated PDF certificate with your name on completion of all 6 modules. Share directly on LinkedIn.</p></div>
+    <div class="get-card"><div class="get-icon">💬</div><h3>Private WhatsApp group</h3><p>Join 840+ enrolled founders. Share wins, get help, ask Gunjan questions directly in the group.</p></div>
+    <div class="get-card"><div class="get-icon">♾</div><h3>Lifetime access</h3><p>Access forever including all future module updates. When tools change, the course updates — at no extra cost.</p></div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- TESTIMONIALS -->
+<div class="sec-dark">
+<div class="page sec fade-up">
+  <div class="se">Student results</div>
+  <h2 class="st">What founders are <em>saying</em></h2>
+  <div class="testi-grid">
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-q">"I implemented the lead capture automation from Module 2 on a Saturday and by Monday it was saving me 2 hours a day. The ROI was immediate. Best ₹2,999 I've ever spent."</p><div class="testi-a"><div class="tav">RK</div><div><div class="ta-name">Rajesh Kumar</div><div class="ta-role">Interior Design Studio · Jaipur</div></div></div></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-q">"Module 3 alone was worth the entire price. I was manually chasing payments every week. Now the system does it. Gunjan explains everything in a way that even my accountant could follow."</p><div class="testi-a"><div class="tav">PS</div><div><div class="ta-name">Priya Sharma</div><div class="ta-role">E-commerce Founder · Jodhpur</div></div></div></div>
+    <div class="testi-card"><div class="testi-stars">★★★★★</div><p class="testi-q">"I've done 3 other automation courses. This is the only one built specifically for Indian businesses with INR pricing. The certificate looks genuinely professional on my LinkedIn profile."</p><div class="testi-a"><div class="tav">AM</div><div><div class="ta-name">Ankit Mehta</div><div class="ta-role">Manufacturing · Ahmedabad</div></div></div></div>
+  </div>
+</div>
+</div>
+
+<div class="divider"></div>
+
+<!-- INSTRUCTOR -->
+<div class="page sec fade-up">
+  <div class="se">Your instructor</div>
+  <div class="instructor-grid">
+    <div class="ins-card">
+      <div class="ins-av">GM</div>
+      <div class="ins-name">Gunjan Mathur</div>
+      <div class="ins-role">// Founder & CEO · Coderlab Services</div>
+      <div class="ins-stats">
+        <div class="is"><div class="is-n">10<span>+</span></div><div class="is-l">Yrs building tech</div></div>
+        <div class="is"><div class="is-n">50<span>+</span></div><div class="is-l">Businesses automated</div></div>
+        <div class="is"><div class="is-n">840<span>+</span></div><div class="is-l">Course students</div></div>
+        <div class="is"><div class="is-n">4.9<span>★</span></div><div class="is-l">Course rating</div></div>
+      </div>
+    </div>
+    <div class="ins-body">
+      <h2>Built by someone who <em>actually does this</em> for a living.</h2>
+      <p>Gunjan runs <strong>Coderlab Services</strong> in Jodhpur — a technology company that builds SaaS, IoT, and AI automation systems for Indian businesses. Every workflow in this course comes from real client implementations.</p>
+      <p>This is not YouTube-research-turned-course. Every automation in these 6 modules has been built, tested, and refined across 50+ real Indian businesses — manufacturing companies, service firms, e-commerce stores, and clinics.</p>
+      <p>After this course, you'll have the same systems running in your business that Gunjan charges ₹1-2 lakh to build for clients.</p>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- FAQ -->
+<div class="sec-dark">
+<div class="page sec fade-up">
+  <div style="text-align:center;max-width:560px;margin:0 auto">
+    <div class="se">FAQ</div>
+    <h2 class="st">Got questions?</h2>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item"><button class="faq-q" onclick="faq(this)">Do I need technical skills?<span class="faq-icon">+</span></button><div class="faq-a">Zero technical background needed. Every automation uses Make.com which is entirely drag-and-drop. If you can use WhatsApp, you can build these systems. Module 1 starts from absolute basics.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="faq(this)">How long does the course take?<span class="faq-icon">+</span></button><div class="faq-a">The 6 modules total 4+ hours of video. We recommend 1 module per week over 6 weeks, spending an extra hour implementing each week's automation. Most students complete in 4-6 weeks.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="faq(this)">What tools do I need to buy?<span class="faq-icon">+</span></button><div class="faq-a">The full tool stack costs ₹2,000-5,000/month. The course shows you exactly what to buy in which order, starting with free tiers. You can implement Module 2 completely for free.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="faq(this)">Is there a money-back guarantee?<span class="faq-icon">+</span></button><div class="faq-a">Yes — 7-day full refund, no questions asked. If you complete Module 1 and don't feel the course is right for you, email us within 7 days for an instant refund.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="faq(this)">How does the certificate work?<span class="faq-icon">+</span></button><div class="faq-a">After completing all 6 modules and their quizzes, a personalised PDF certificate is automatically generated with your name, completion date, and a unique verification code. Download it and add it to your LinkedIn profile instantly.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- BOTTOM CTA -->
+<div class="bottom-cta">
+  <div class="page">
+    <h2>Start automating your <em>business</em> today.</h2>
+    <p>6 modules. 30 days. One price. Certificate on completion. 7-day money-back guarantee.</p>
+    <div style="display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap">
+      <div style="font-family:var(--serif);font-size:52px;font-weight:700;color:var(--white)"><sub style="font-size:22px;color:var(--muted)">₹</sub>2,999</div>
+      <div><div style="font-size:18px;color:var(--muted);text-decoration:line-through">₹7,999</div><div style="font-size:12px;padding:3px 10px;border-radius:100px;background:var(--amber-dim);color:var(--amber);font-family:var(--mono);display:inline-block">63% OFF</div></div>
+    </div>
+    <button onclick="openModal()" class="btn-buy" style="max-width:440px;margin:24px auto 14px">Enroll Now — Get Instant Access →</button>
+    <p style="font-size:12px;color:var(--muted)">🔒 Secure payment · Instant access · 7-day money-back</p>
+  </div>
+</div>
+
+<!-- STICKY BAR -->
+<div class="sticky-bar" id="stickyBar">
+  <div class="sb-left"><h3>AI Business OS — Complete Course</h3><p>6 modules · Certificate on completion · Lifetime access</p></div>
+  <div class="sb-price">₹2,999 <small>₹7,999</small></div>
+  <button onclick="openModal()" class="nav-cta" style="border:none;cursor:pointer;font-size:14px;padding:11px 26px">Enroll Now →</button>
+</div>
+
+<!-- PURCHASE MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-close" onclick="closeModal()">×</div>
+    <h2>Enroll in <em>AI Business OS</em></h2>
+    <p class="modal-sub">Complete the form below to get instant access to all 6 modules.</p>
+    <div class="m-field"><label class="m-lbl">Full name *</label><input class="m-inp" id="m-name" placeholder="Your full name"></div>
+    <div class="m-field"><label class="m-lbl">Email address *</label><input class="m-inp" id="m-email" type="email" placeholder="your@email.com"></div>
+    <div class="m-field"><label class="m-lbl">WhatsApp number</label><input class="m-inp" id="m-phone" placeholder="+91 98765 43210"></div>
+    <div class="m-field"><label class="m-lbl">Payment method</label>
+      <div class="payment-methods">
+        <div class="pm-btn active" onclick="setPM(this)"><div class="pm-icon">📱</div><div class="pm-name">UPI</div></div>
+        <div class="pm-btn" onclick="setPM(this)"><div class="pm-icon">💳</div><div class="pm-name">Card</div></div>
+        <div class="pm-btn" onclick="setPM(this)"><div class="pm-icon">🏦</div><div class="pm-name">Net Banking</div></div>
+      </div>
+    </div>
+    <div class="m-total"><span class="mt-label">Total · 63% off applied</span><span class="mt-price">₹2,999</span></div>
+    <button class="btn-pay" onclick="completePurchase()">🔒 Complete Enrollment</button>
+    <p class="m-note">7-day money-back guarantee · Instant access after payment</p>
+  </div>
+</div>
+
+<script>
+// Scroll reveal
+const ro=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.08});
+document.querySelectorAll('.fade-up').forEach(el=>ro.observe(el));
+// Sticky bar
+const hero=document.querySelector('.hero');
+const sb=document.getElementById('stickyBar');
+window.addEventListener('scroll',()=>{if(hero&&sb)sb.classList.toggle('visible',hero.getBoundingClientRect().bottom<0)});
+// FAQ
+function faq(btn){const item=btn.closest('.faq-item');const open=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));if(!open)item.classList.add('open')}
+// Payment method
+function setPM(el){document.querySelectorAll('.pm-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active')}
+// Modal
+function openModal(){document.getElementById('modalOverlay').classList.add('open')}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open')}
+function closeModalOutside(e){if(e.target===document.getElementById('modalOverlay'))closeModal()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+// Purchase
+function completePurchase(){
+  const name=document.getElementById('m-name').value.trim();
+  const email=document.getElementById('m-email').value.trim();
+  if(!name){alert('Please enter your name');return}
+  if(!email||!email.includes('@')){alert('Please enter a valid email');return}
+  // Save to localStorage — simulate purchase
+  localStorage.setItem('gm_course_user',JSON.stringify({name,email,enrolled:true,enrollDate:new Date().toISOString()}));
+  localStorage.setItem('gm_course_progress',JSON.stringify({}));
+  // Redirect to course reader
+  window.location.href='gunjan_course_reader.html';
+}
+</script>
+</body>
+</html>
